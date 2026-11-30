@@ -7,17 +7,18 @@ beforeEach(function () {
     $this->seed();
 });
 
-test('public registration is disabled and redirects to login', function () {
+test('public registration requires admin approval via account request', function () {
     $response = $this->get('/register');
-    $response->assertRedirect('/login');
+    $response->assertOk();
+    $response->assertSee('Request a B-READY Account');
 
     $postResponse = $this->post('/register', [
         'name' => 'Stranger',
-        'email' => 'stranger@example.com',
-        'password' => 'password123',
-        'password_confirmation' => 'password123',
+        'email' => 'stranger@gmail.com',
+        'role' => 'teacher',
     ]);
-    $postResponse->assertRedirect('/login');
+    $postResponse->assertSessionHas('request_submitted');
+    $this->assertGuest();
 });
 
 test('login page displays clean login form and does not show public register link or hardcoded demo credentials', function () {

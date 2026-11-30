@@ -1,20 +1,20 @@
 <?php
 
-test('registration screen redirects to login because self-registration is disabled', function () {
+test('registration screen can be rendered for account request', function () {
     $response = $this->get('/register');
 
-    $response->assertRedirect('/login');
+    $response->assertOk();
+    $response->assertSee('Request a B-READY Account');
 });
 
-test('new user self-registration attempts redirect to login', function () {
+test('new user registration creates pending account request', function () {
     $response = $this->post('/register', [
         'name' => 'Self Registering User',
-        'email' => 'selfreg@example.com',
-        'password' => 'password123!',
-        'password_confirmation' => 'password123!',
+        'email' => 'selfreg@gmail.com',
         'role' => 'teacher',
+        'id_number' => 'DEPED-TEST-999',
     ]);
 
-    $response->assertRedirect('/login');
+    $response->assertSessionHas('request_submitted');
     $this->assertGuest();
 });

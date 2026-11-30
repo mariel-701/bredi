@@ -25,6 +25,7 @@ use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
 
 class DatabaseSeeder extends Seeder
 {
@@ -59,10 +60,6 @@ class DatabaseSeeder extends Seeder
         // Remove any @example.com dummy accounts
         User::where('email', 'like', '%@example.com')->delete();
 
-<<<<<<< HEAD
-        // Keep primary system accounts available
-        User::updateOrCreate(
-=======
         $pdfContent = "%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj 3 0 obj<</Type/Page/MediaBox[0 0 612 792]/Parent 2 0 R>>endobj\nxref\n0 4\n0000000000 65535 f \ntrailer<</Size 4/Root 1 0 R>>\nstartxref\n9\n%%EOF";
         Storage::disk('public')->put('materials/hazard_mapping_checklist.pdf', $pdfContent);
         Storage::disk('public')->put('materials/evacuation_manual.pdf', $pdfContent);
@@ -110,7 +107,6 @@ class DatabaseSeeder extends Seeder
 
         // 2. Primary System Accounts (Super Admin, Master Trainer, Lead Teacher)
         $superAdmin = User::updateOrCreate(
->>>>>>> 99fa03c6556c4a5eeb9bf0bc2e1b07ca897c176a
             ['email' => 'adminbready@gmail.com'],
             [
                 'name' => 'Administrator',
@@ -138,7 +134,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        User::updateOrCreate(
+        $primaryTeacher = User::updateOrCreate(
             ['email' => 'teacherbready@gmail.com'],
             [
                 'name' => 'Teacher Lead',
@@ -151,8 +147,6 @@ class DatabaseSeeder extends Seeder
                 'verification_status' => 'approved',
             ]
         );
-<<<<<<< HEAD
-=======
 
         // Also keep test user
         User::updateOrCreate(
@@ -968,6 +962,5 @@ class DatabaseSeeder extends Seeder
                 'joined_at' => now()->subDays(2),
             ]);
         }
->>>>>>> 99fa03c6556c4a5eeb9bf0bc2e1b07ca897c176a
     }
 }
