@@ -200,6 +200,7 @@ Route::middleware(['auth', 'verified', 'role:admin', 'trainer.password'])->prefi
     // User & Role Access Management
     Route::resource('users', AdminUserController::class)->except(['show']);
     Route::patch('users/{user}/toggle-status', [AdminUserController::class, 'toggleStatus'])->name('users.toggle-status');
+    Route::post('users/{user}/send-invite', [AdminUserController::class, 'sendInvitationLink'])->name('users.send-invite');
 
     // Permissions Matrix
     Route::get('/permissions', [PermissionController::class, 'index'])->name('permissions.index');

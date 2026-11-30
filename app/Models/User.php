@@ -29,6 +29,8 @@ class User extends Authenticatable
         'verification_status',
         'must_change_password',
         'email_verified_at',
+        'invitation_token',
+        'invitation_sent_at',
     ];
     
     /**
@@ -46,6 +48,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'invitation_sent_at' => 'datetime',
             'password' => 'hashed',
             'must_change_password' => 'boolean',
             'permissions' => 'array',

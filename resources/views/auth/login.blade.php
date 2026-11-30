@@ -52,5 +52,16 @@
                 {{ __('Log in') }}
             </x-primary-button>
         </div>
+
+        <div class="mt-6 pt-5 border-t border-slate-200 text-center">
+            <p class="text-xs text-slate-600 mb-2">Don't have a B-READY Teacher or Trainer account yet?</p>
+            <a href="{{ route('account.request.create') }}"
+               class="inline-flex items-center justify-center gap-2 w-full px-4 py-2.5 rounded-xl border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-emerald-800 text-xs font-bold transition">
+                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                </svg>
+                <span>Request Account from DRR via Gmail</span>
+            </a>
+        </div>
     </form>
 </x-guest-layout>

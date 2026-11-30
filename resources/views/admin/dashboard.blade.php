@@ -163,10 +163,26 @@
                                         @endif
                                     </td>
                                     <td class="py-3 px-4 text-right">
+<<<<<<< HEAD
+                                        <div class="inline-flex items-center gap-1.5">
+                                            <form method="POST" action="{{ route('admin.users.send-invite', $user) }}" class="inline">
+                                                @csrf
+                                                <button type="submit"
+                                                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-[11px] transition cursor-pointer">
+                                                    <span>{{ $user->verification_status === 'pending' ? 'Approve & Send Link' : 'Send Invite Link' }}</span>
+                                                </button>
+                                            </form>
+                                            <a href="{{ route('admin.users.edit', $user) }}" 
+                                               class="inline-flex items-center px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-[11px] shadow-2xs transition">
+                                                Edit Role & Perms
+                                            </a>
+                                        </div>
+=======
                                         <a href="{{ route('admin.users.edit', $user) }}" 
                                            class="inline-flex items-center px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-[11px] shadow-2xs transition">
                                             Edit
                                         </a>
+>>>>>>> 99fa03c6556c4a5eeb9bf0bc2e1b07ca897c176a
                                     </td>
                                 </tr>
                             @endforeach

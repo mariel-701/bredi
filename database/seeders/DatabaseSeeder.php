@@ -16,23 +16,24 @@ use App\Models\Module;
 use App\Models\ModuleProgress;
 use App\Models\Question;
 use App\Models\StudentResult;
+use App\Models\TeacherAssessmentResult;
 use App\Models\User;
 use App\Models\Workshop;
 use App\Models\WorkshopModule;
 use App\Models\WorkshopTeacher;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Facades\Storage;
 
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Seed the application's database with comprehensive DRR demo data.
+     * Seed the application's database without any dummy courses, workshops, or sample records.
      */
     public function run(): void
     {
-        // Reset existing course/workshop/progress data while keeping user accounts intact
+        // Erase all dummy course/workshop/module/quiz/package/progress data while keeping real user accounts intact
         Schema::disableForeignKeyConstraints();
         StudentResult::truncate();
         ClassroomImplementation::truncate();
@@ -44,6 +45,7 @@ class DatabaseSeeder extends Seeder
         Choice::truncate();
         Question::truncate();
         Assessment::truncate();
+        TeacherAssessmentResult::truncate();
         ModuleProgress::truncate();
         WorkshopTeacher::truncate();
         WorkshopModule::truncate();
@@ -51,16 +53,16 @@ class DatabaseSeeder extends Seeder
         Material::truncate();
         Module::truncate();
         Course::truncate();
+        DB::table('notifications')->truncate();
         Schema::enableForeignKeyConstraints();
 
-        // Ensure downloadable sample MP4 and PDF files exist in storage/app/public
-        Storage::disk('public')->makeDirectory('materials');
-        Storage::disk('public')->makeDirectory('classroom_packages');
-        $mp4Bytes = hex2bin('00000018667479706d703432000000006d70343269736f6d000000086d646174');
-        Storage::disk('public')->put('materials/earthquake_drill_demo.mp4', $mp4Bytes);
-        Storage::disk('public')->put('materials/typhoon_early_warning_briefing.mp4', $mp4Bytes);
-        Storage::disk('public')->put('materials/fire_extinguisher_pass_demo.mp4', $mp4Bytes);
+        // Remove any @example.com dummy accounts
+        User::where('email', 'like', '%@example.com')->delete();
 
+<<<<<<< HEAD
+        // Keep primary system accounts available
+        User::updateOrCreate(
+=======
         $pdfContent = "%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj 3 0 obj<</Type/Page/MediaBox[0 0 612 792]/Parent 2 0 R>>endobj\nxref\n0 4\n0000000000 65535 f \ntrailer<</Size 4/Root 1 0 R>>\nstartxref\n9\n%%EOF";
         Storage::disk('public')->put('materials/hazard_mapping_checklist.pdf', $pdfContent);
         Storage::disk('public')->put('materials/evacuation_manual.pdf', $pdfContent);
@@ -108,6 +110,7 @@ class DatabaseSeeder extends Seeder
 
         // 2. Primary System Accounts (Super Admin, Master Trainer, Lead Teacher)
         $superAdmin = User::updateOrCreate(
+>>>>>>> 99fa03c6556c4a5eeb9bf0bc2e1b07ca897c176a
             ['email' => 'adminbready@gmail.com'],
             [
                 'name' => 'Administrator',
@@ -117,10 +120,11 @@ class DatabaseSeeder extends Seeder
                 'permissions' => array_keys(User::allAvailablePermissions()),
                 'email_verified_at' => now(),
                 'must_change_password' => false,
+                'verification_status' => 'approved',
             ]
         );
 
-        $primaryTrainer = User::updateOrCreate(
+        User::updateOrCreate(
             ['email' => 'trainerbready@gmail.com'],
             [
                 'name' => 'Master Trainer',
@@ -130,10 +134,11 @@ class DatabaseSeeder extends Seeder
                 'permissions' => User::defaultPermissionsForRole('trainer'),
                 'email_verified_at' => now(),
                 'must_change_password' => false,
+                'verification_status' => 'approved',
             ]
         );
 
-        $primaryTeacher = User::updateOrCreate(
+        User::updateOrCreate(
             ['email' => 'teacherbready@gmail.com'],
             [
                 'name' => 'Teacher Lead',
@@ -143,8 +148,11 @@ class DatabaseSeeder extends Seeder
                 'permissions' => User::defaultPermissionsForRole('teacher'),
                 'email_verified_at' => now(),
                 'must_change_password' => false,
+                'verification_status' => 'approved',
             ]
         );
+<<<<<<< HEAD
+=======
 
         // Also keep test user
         User::updateOrCreate(
@@ -960,5 +968,6 @@ class DatabaseSeeder extends Seeder
                 'joined_at' => now()->subDays(2),
             ]);
         }
+>>>>>>> 99fa03c6556c4a5eeb9bf0bc2e1b07ca897c176a
     }
 }
