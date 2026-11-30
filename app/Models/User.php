@@ -71,6 +71,10 @@ class User extends Authenticatable
      */
     public function accessibleTrainerIds(): array
     {
+        if ($this->isAdmin()) {
+            return static::where('role', 'trainer')->pluck('id')->all() ?: [$this->id];
+        }
+
         $demoTrainerEmails = ['trainerbready@gmail.com', 'trainer@example.com'];
         if (in_array(strtolower($this->email), $demoTrainerEmails, true)) {
             $ids = static::whereIn('email', $demoTrainerEmails)->pluck('id')->all();

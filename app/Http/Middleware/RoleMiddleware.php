@@ -15,7 +15,16 @@ class RoleMiddleware
     {
         $roles = array_merge(...array_map(fn ($role) => explode(',', $role), $roles));
 
-        if (! $request->user() || ! in_array($request->user()->role, $roles, true)) {
+        if (! $request->user()) {
+            abort(403);
+        }
+
+        // Administrators have full oversight across all platform workspaces
+        if ($request->user()->isAdmin()) {
+            return $next($request);
+        }
+
+        if (! in_array($request->user()->role, $roles, true)) {
             abort(403);
         }
 

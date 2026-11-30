@@ -165,7 +165,7 @@
                                 <td class="py-3.5 px-4">
                                     <div class="flex items-center gap-3">
                                         <span class="h-8 w-8 rounded-xl font-bold flex items-center justify-center text-xs shrink-0 
-                                            {{ $user->role === 'admin' ? 'bg-slate-900 text-emerald-400' : ($user->role === 'trainer' ? 'bg-emerald-100 text-emerald-700 border border-emerald-200' : 'bg-sky-100 text-sky-700 border border-sky-200') }}">
+                                            {{ $user->role === 'admin' ? 'bg-indigo-100 text-indigo-700 border border-indigo-200' : ($user->role === 'trainer' ? 'bg-emerald-100 text-emerald-700 border border-emerald-200' : 'bg-sky-100 text-sky-700 border border-sky-200') }}">
                                             {{ strtoupper(substr($user->name, 0, 1)) }}
                                         </span>
                                         <div class="min-w-0">
@@ -176,7 +176,7 @@
                                 </td>
                                 <td class="py-3.5 px-4">
                                     @if ($user->role === 'admin')
-                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-900 text-emerald-400">
+                                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">
                                             Super Admin
                                         </span>
                                     @elseif ($user->role === 'trainer')
