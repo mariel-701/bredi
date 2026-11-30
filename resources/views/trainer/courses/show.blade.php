@@ -74,19 +74,6 @@
                     Edit Course Details
                 </a>
 
-                <form method="POST" action="{{ route('trainer.courses.duplicate', $course->id) }}"
-                      onsubmit="return confirm('Create a new version draft from this course? Your current version will remain completely safe and untouched.');">
-                    @csrf
-                    <button type="submit"
-                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-indigo-200 bg-indigo-50 text-xs font-semibold text-indigo-700 hover:bg-indigo-100 transition shadow-sm"
-                            title="Create a new draft version without modifying this original version">
-                        <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
-                        </svg>
-                        <span>Clone as New Version</span>
-                    </button>
-                </form>
-
                 @if ($course->status === 'published')
                     <form method="POST" action="{{ route('trainer.courses.unpublish', $course->id) }}"
                           onsubmit="return confirm('Unpublish this course? Teachers will no longer be able to access it.');">

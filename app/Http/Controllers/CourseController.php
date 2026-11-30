@@ -13,7 +13,7 @@ class CourseController extends Controller
     public function index()
     {
         $courses = Course::forTrainer()
-            ->with('modules')
+            ->with(['modules', 'parentCourse', 'subVersions'])
             ->latest()
             ->get();
 
@@ -25,7 +25,12 @@ class CourseController extends Controller
      */
     public function create()
     {
-        return view('trainer.courses.create');
+        $mainCourses = Course::forTrainer()
+            ->whereNull('parent_id')
+            ->with(['modules.materials', 'modules.quiz.questions.choices'])
+            ->get();
+
+        return view('trainer.courses.create', compact('mainCourses'));
     }
 
     /**
@@ -34,19 +39,65 @@ class CourseController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
+            'parent_id' => ['nullable', 'exists:courses,id'],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
             'learning_objectives' => ['required', 'string'],
             'target_participants' => ['required', 'string'],
             'estimated_duration' => ['required', 'integer', 'min:1'],
             'version' => ['nullable', 'string', 'max:50'],
+            'copy_modules' => ['nullable', 'boolean'],
         ]);
 
         $validated['trainer_id'] = auth()->id();
         $validated['status'] = 'draft';
-        $validated['version'] = $validated['version'] ?? '1.0';
+        $validated['version'] = $validated['version'] ?? ($request->filled('parent_id') ? '2.0' : '1.0');
+
+        $copyModules = $request->boolean('copy_modules');
+        $parentId = $validated['parent_id'] ?? null;
+        unset($validated['copy_modules']);
 
         $course = Course::create($validated);
+
+        if ($parentId && $copyModules) {
+            $parent = Course::with(['modules.materials', 'modules.quiz.questions.choices'])->find($parentId);
+            if ($parent) {
+                foreach ($parent->modules as $mod) {
+                    $newMod = $mod->replicate(['course_id']);
+                    $newMod->course_id = $course->id;
+                    $newMod->save();
+
+                    foreach ($mod->materials as $mat) {
+                        $newMat = $mat->replicate(['module_id']);
+                        $newMat->module_id = $newMod->id;
+                        $newMat->save();
+                    }
+
+                    if ($mod->quiz) {
+                        $newQuiz = $mod->quiz->replicate(['module_id', 'workshop_id']);
+                        $newQuiz->module_id = $newMod->id;
+                        $newQuiz->workshop_id = null;
+                        $newQuiz->save();
+
+                        foreach ($mod->quiz->questions as $q) {
+                            $newQ = $q->replicate(['assessment_id']);
+                            $newQ->assessment_id = $newQuiz->id;
+                            $newQ->save();
+
+                            foreach ($q->choices as $c) {
+                                $newC = $c->replicate(['question_id']);
+                                $newC->question_id = $newQ->id;
+                                $newC->save();
+                            }
+                        }
+                    }
+                }
+            }
+
+            return redirect()
+                ->route('trainer.courses.show', $course->id)
+                ->with('success', "Sub-version {$course->version} created from {$parent->title}! Modules and quizzes have been pre-populated.");
+        }
 
         return redirect()
             ->route('trainer.modules.create', $course->id)

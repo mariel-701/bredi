@@ -69,8 +69,100 @@
                         </div>
                     @endif
 
-                    <form method="POST" action="{{ route('trainer.courses.store') }}" id="createCourseForm">
+                    <form method="POST" action="{{ route('trainer.courses.store') }}" id="createCourseForm"
+                          x-data="{
+                              mode: '{{ old('parent_id') ? 'sub' : 'new' }}',
+                              selectedParentId: '{{ old('parent_id', '') }}',
+                              parents: {{ Js::from($mainCourses ?? []) }},
+                              selectParent(id) {
+                                  this.selectedParentId = id;
+                                  if (!id) return;
+                                  const p = this.parents.find(item => item.id == id);
+                                  if (p) {
+                                      const nextVer = (parseFloat(p.version || 1.0) + 1.0).toFixed(1);
+                                      const cleanTitle = p.title.replace(/\s*\(v[0-9.]+\)$/i, '');
+                                      document.getElementById('title').value = cleanTitle + ' (v' + nextVer + ')';
+                                      document.getElementById('version').value = nextVer;
+                                      document.getElementById('description').value = p.description || '';
+                                      document.getElementById('learning_objectives').value = p.learning_objectives || '';
+                                      document.getElementById('target_participants').value = p.target_participants || '';
+                                      document.getElementById('estimated_duration').value = p.estimated_duration || '';
+                                  }
+                              }
+                          }">
                         @csrf
+
+                        <!-- Card 0: Curriculum Mode (Main Course vs Sub-Version) -->
+                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-7 space-y-5 mb-6">
+                            <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
+                                <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-lg shadow-xs">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h3 class="text-base font-bold text-slate-900">Curriculum Structure &amp; Versioning</h3>
+                                    <p class="text-xs text-slate-500">Choose whether to author a brand new master subject or release an updated version of an existing course.</p>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <label class="relative flex flex-col p-4 rounded-xl border-2 cursor-pointer transition"
+                                       :class="mode === 'new' ? 'border-emerald-500 bg-emerald-50/40 shadow-xs' : 'border-slate-200 hover:border-slate-300 bg-white'">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-2.5">
+                                            <input type="radio" name="course_mode" value="new" x-model="mode" @change="selectedParentId = ''; document.getElementById('parent_id').value = '';" class="text-emerald-600 focus:ring-emerald-500">
+                                            <span class="text-sm font-bold text-slate-900">Brand New Master Course</span>
+                                        </div>
+                                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">v1.0</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-2 pl-6">
+                                        Start with a blank curriculum for a completely new disaster preparedness subject.
+                                    </p>
+                                </label>
+
+                                <label class="relative flex flex-col p-4 rounded-xl border-2 cursor-pointer transition"
+                                       :class="mode === 'sub' ? 'border-indigo-500 bg-indigo-50/40 shadow-xs' : 'border-slate-200 hover:border-slate-300 bg-white'">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center gap-2.5">
+                                            <input type="radio" name="course_mode" value="sub" x-model="mode" class="text-indigo-600 focus:ring-indigo-500">
+                                            <span class="text-sm font-bold text-slate-900">New Sub-Version / Revision</span>
+                                        </div>
+                                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-700">v2.0+</span>
+                                    </div>
+                                    <p class="text-xs text-slate-500 mt-2 pl-6">
+                                        Branch from an existing course (e.g. Campus Fire, Earthquake) so the previous version stays safe and untouched.
+                                    </p>
+                                </label>
+                            </div>
+
+                            <!-- Dropdown for Main Course Selection (When Sub-version selected) -->
+                            <div x-show="mode === 'sub'" x-transition class="space-y-4 pt-3 border-t border-slate-100">
+                                <div>
+                                    <label for="parent_id" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                        Select Main Course to Update <span class="text-red-500">*</span>
+                                    </label>
+                                    <select id="parent_id" name="parent_id" x-model="selectedParentId" @change="selectParent($event.target.value)"
+                                            class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-indigo-500 focus:ring-indigo-500/20 py-2.5 px-3.5 transition">
+                                        <option value="">-- Choose Main Course (e.g. Fire, Earthquake, Typhoon) --</option>
+                                        @foreach ($mainCourses ?? [] as $parent)
+                                            <option value="{{ $parent->id }}">
+                                                {{ $parent->title }} (Currently v{{ $parent->version ?? '1.0' }} &bull; {{ $parent->modules->count() }} modules)
+                                            </option>
+                                        @endforeach
+                                    </select>
+                                    <p class="text-xs text-slate-500 mt-1">Selecting a main course will auto-fill its information and allow you to release Version 2 without touching Version 1.</p>
+                                </div>
+
+                                <div class="flex items-center gap-2.5 p-3 rounded-xl bg-indigo-50/70 border border-indigo-200/80">
+                                    <input type="checkbox" id="copy_modules" name="copy_modules" value="1" checked
+                                           class="h-4 w-4 rounded text-indigo-600 focus:ring-indigo-500 border-slate-300">
+                                    <label for="copy_modules" class="text-xs font-semibold text-indigo-950 cursor-pointer">
+                                        Pre-populate all modules, uploaded presentation materials, and quizzes from the Main Course into this new version
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
 
                         <!-- Card 1: Course Essentials -->
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-7 space-y-6 mb-6">
@@ -82,16 +174,16 @@
                                 </div>
                                 <div>
                                     <h3 class="text-base font-bold text-slate-900">Course Essentials</h3>
-                                    <p class="text-xs text-slate-500">Provide the title and summary description for this training curriculum.</p>
+                                    <p class="text-xs text-slate-500">Provide the title, version, and summary description for this training curriculum.</p>
                                 </div>
                             </div>
 
-                            {{-- Course Title --}}
-                            <div>
-                                <label for="title" class="block text-sm font-semibold text-slate-800 mb-1.5">
-                                    Course Title <span class="text-red-500">*</span>
-                                </label>
-                                <div class="relative">
+                            {{-- Course Title & Version Grid --}}
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div class="sm:col-span-2">
+                                    <label for="title" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                        Course Title <span class="text-red-500">*</span>
+                                    </label>
                                     <input
                                         type="text"
                                         id="title"
@@ -102,9 +194,19 @@
                                         class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 placeholder:text-slate-400 transition"
                                     >
                                 </div>
-                                <p class="mt-1.5 text-xs text-slate-500">
-                                    Choose a clear, specific name that highlights the disaster preparedness subject.
-                                </p>
+                                <div>
+                                    <label for="version" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                        Version
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="version"
+                                        name="version"
+                                        value="{{ old('version', '1.0') }}"
+                                        placeholder="1.0"
+                                        class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 font-mono transition"
+                                    >
+                                </div>
                             </div>
 
                             {{-- Description --}}

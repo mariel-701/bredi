@@ -16,6 +16,7 @@ class Course extends Model
 
     protected $fillable = [
         'trainer_id',
+        'parent_id',
         'title',
         'description',
         'learning_objectives',
@@ -24,6 +25,21 @@ class Course extends Model
         'status',
         'version',
     ];
+
+    public function parentCourse()
+    {
+        return $this->belongsTo(Course::class, 'parent_id');
+    }
+
+    public function subVersions()
+    {
+        return $this->hasMany(Course::class, 'parent_id')->orderBy('version', 'desc');
+    }
+
+    public function isMainCourse(): bool
+    {
+        return is_null($this->parent_id);
+    }
 
     public function scopePublished(Builder $query): Builder
     {

@@ -40,17 +40,37 @@
                             @foreach ($courses as $course)
                                 <tr class="hover:bg-slate-50/60 transition">
                                     <td class="px-6 py-4">
-                                        <div class="flex items-center gap-2">
+                                        <div class="flex items-center gap-2 flex-wrap">
                                             <a href="{{ route('trainer.courses.show', $course->id) }}" class="font-bold text-slate-900 text-base hover:text-emerald-700 hover:underline transition">
                                                 {{ $course->title }}
                                             </a>
                                             <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
                                                 v{{ $course->version ?? '1.0' }}
                                             </span>
+                                            @if ($course->parent_id)
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200" title="Sub-version of {{ $course->parentCourse->title ?? '' }}">
+                                                    Sub-Version
+                                                </span>
+                                            @else
+                                                <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                                    Main Course
+                                                </span>
+                                            @endif
                                         </div>
                                         <div class="text-xs text-slate-500 line-clamp-1 mt-1">
                                             {{ Str::limit($course->description, 100) }}
                                         </div>
+                                        @if ($course->subVersions->isNotEmpty())
+                                            <div class="mt-2 flex items-center gap-1.5 flex-wrap">
+                                                <span class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Sub-Versions:</span>
+                                                @foreach ($course->subVersions as $sub)
+                                                    <a href="{{ route('trainer.courses.show', $sub->id) }}"
+                                                       class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[10px] font-bold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 transition">
+                                                        v{{ $sub->version }} ({{ ucfirst($sub->status) }}) &rarr;
+                                                    </a>
+                                                @endforeach
+                                            </div>
+                                        @endif
                                     </td>
                                     <td class="px-6 py-4 text-slate-700 font-medium">
                                         {{ $course->estimated_duration }} minutes

@@ -190,3 +190,33 @@ test('trainers can duplicate a course into a new version draft without modifying
 
     $response->assertRedirect(route('trainer.courses.show', $newCourse->id));
 });
+
+test('trainers can author a new sub version from an existing main course in create form', function () {
+    $trainer = User::where('email', 'trainer@example.com')->firstOrFail();
+    $main = Course::where('title', 'School Earthquake & Fire Readiness Protocol')->firstOrFail();
+    $main->update(['version' => '1.0']);
+
+    $response = $this->actingAs($trainer)
+        ->post(route('trainer.courses.store'), [
+            'parent_id' => $main->id,
+            'title' => 'School Earthquake & Fire Readiness Protocol (v2.0)',
+            'description' => 'Updated syllabus for 2026',
+            'learning_objectives' => 'Updated emergency responses',
+            'target_participants' => 'Teachers',
+            'estimated_duration' => 60,
+            'version' => '2.0',
+            'copy_modules' => '1',
+        ]);
+
+    $sub = Course::where('title', 'School Earthquake & Fire Readiness Protocol (v2.0)')->firstOrFail();
+    expect($sub->parent_id)->toBe($main->id);
+    expect($sub->version)->toBe('2.0');
+    expect($sub->status)->toBe('draft');
+    expect($sub->modules->count())->toBe($main->modules->count());
+
+    // Main course remains intact
+    expect($main->fresh()->version)->toBe('1.0');
+    expect($main->fresh()->status)->toBe('published');
+
+    $response->assertRedirect(route('trainer.courses.show', $sub->id));
+});
