@@ -8,6 +8,7 @@ use App\Services\BrevoMailService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -40,6 +41,8 @@ class UserController extends Controller
                 $query->where('is_active', true);
             } elseif ($request->status === 'inactive') {
                 $query->where('is_active', false);
+            } elseif ($request->status === 'pending') {
+                $query->where('verification_status', 'pending');
             }
         }
 
@@ -52,6 +55,7 @@ class UserController extends Controller
             'teachers' => User::where('role', 'teacher')->count(),
             'active' => User::where('is_active', true)->count(),
             'inactive' => User::where('is_active', false)->count(),
+            'pending' => User::where('verification_status', 'pending')->count(),
         ];
 
         return view('admin.users.index', compact('users', 'stats'));
@@ -90,6 +94,8 @@ class UserController extends Controller
             ? $allPermKeys
             : ($validated['permissions'] ?? User::defaultPermissionsForRole($validated['role']));
 
+        $token = Str::random(48);
+
         $user = User::create([
             'name' => $validated['name'],
             'email' => $validated['email'],
@@ -99,13 +105,18 @@ class UserController extends Controller
             'permissions' => $permissions,
             'email_verified_at' => now(),
             'must_change_password' => true,
+            'verification_status' => 'approved',
+            'invitation_token' => $token,
+            'invitation_sent_at' => now(),
         ]);
+
+        $invitationUrl = route('invitation.accept', $token);
 
         if ($request->boolean('send_gmail', true)) {
             $mailResult = $this->brevoMailService->sendInvitation(
                 $user,
                 $validated['password'],
-                route('login')
+                $invitationUrl
             );
         } else {
             $mailResult = [
@@ -122,6 +133,7 @@ class UserController extends Controller
                 'password' => $validated['password'],
                 'role' => $user->role,
                 'login_url' => route('login'),
+                'invitation_url' => $invitationUrl,
                 'mail_sent' => $mailResult['success'],
                 'mail_message' => $mailResult['message'],
             ]);
@@ -200,6 +212,36 @@ class UserController extends Controller
         $statusLabel = $user->is_active ? 'activated' : 'deactivated';
 
         return back()->with('success', "User '{$user->name}' has been {$statusLabel}.");
+    }
+
+    /**
+     * Generate/refresh a unique DRR Invitation Link for a user and send it to their Gmail.
+     */
+    public function sendInvitationLink(User $user): RedirectResponse
+    {
+        $token = $user->invitation_token ?: Str::random(48);
+        $tempPassword = 'BReady-' . Str::upper(Str::random(4)) . '!';
+
+        $user->update([
+            'invitation_token' => $token,
+            'invitation_sent_at' => now(),
+        ]);
+
+        $invitationUrl = route('invitation.accept', $token);
+        $mailResult = $this->brevoMailService->sendInvitation($user, $tempPassword, $invitationUrl);
+
+        return redirect()->route('admin.users.index')
+            ->with('new_user_provisioned', [
+                'name' => $user->name,
+                'email' => $user->email,
+                'password' => $tempPassword,
+                'role' => $user->role,
+                'login_url' => route('login'),
+                'invitation_url' => $invitationUrl,
+                'mail_sent' => $mailResult['success'],
+                'mail_message' => $mailResult['message'],
+            ])
+            ->with('success', "Generated DRR Invitation Link for '{$user->name}' ({$user->email}). You can copy the link or send it directly via Gmail below!");
     }
 
     /**

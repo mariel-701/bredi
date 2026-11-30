@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\AccountRequestController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 use App\Http\Controllers\Auth\ConfirmablePasswordController;
 use App\Http\Controllers\Auth\EmailVerificationNotificationController;
@@ -12,6 +13,12 @@ use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 
+// Invitation Link Setup routes (Accessible even if another account is currently logged in)
+Route::get('invite/accept/{token}', [AccountRequestController::class, 'showAcceptForm'])
+    ->name('invitation.accept');
+Route::post('invite/accept/{token}', [AccountRequestController::class, 'acceptInvitation'])
+    ->name('invitation.accept.submit');
+
 Route::middleware('guest')->group(function () {
     Route::get('auth/google', [GoogleAuthController::class, 'redirect'])
         ->name('auth.google');
@@ -19,11 +26,16 @@ Route::middleware('guest')->group(function () {
     Route::post('auth/google/select', [GoogleAuthController::class, 'select'])
         ->name('auth.google.select');
 
-    // Public self-registration is disabled; new accounts are provisioned by the Super Admin
-    Route::get('register', fn () => redirect()->route('login'))
+    // Account Request Flow
+    Route::get('request-account', [AccountRequestController::class, 'create'])
+        ->name('account.request.create');
+    Route::post('request-account', [AccountRequestController::class, 'store'])
+        ->name('account.request.store');
+
+    Route::get('register', [AccountRequestController::class, 'create'])
         ->name('register');
 
-    Route::post('register', fn () => redirect()->route('login'));
+    Route::post('register', [AccountRequestController::class, 'store']);
 
     Route::get('login', [AuthenticatedSessionController::class, 'create'])
         ->name('login');

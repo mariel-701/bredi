@@ -1,27 +1,18 @@
 <x-dynamic-component component="layouts.teacher">
-    <x-slot name="title">Workshop Packages — B-READY</x-slot>
+    <x-slot name="title">Teaching Package — B-READY</x-slot>
 
     <!-- Header Banner (Full Width) -->
     <div class="bg-white border-b border-slate-200/80">
         <div class="w-full px-4 py-7 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-                <div class="flex items-center gap-2">
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
-                        Classroom Resources
-                    </span>
-                </div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">
-                    Workshop Packages &amp; Teaching Kits
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                    Teaching Package
                 </h1>
                 <p class="text-slate-500 text-sm mt-1">
                     Once you earn your badge and approved certificate, unlock teaching toolkits here and start your classroom implementation.
                 </p>
             </div>
-            <div class="flex flex-wrap items-center gap-3">
-                <a href="{{ route('teacher.implementations.create') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 shadow-sm transition">
-                    + Log Implementation
-                </a>
-            </div>
+
         </div>
     </div>
 
