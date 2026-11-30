@@ -164,3 +164,29 @@ test('courses with published fill-in-the-blank module quizzes can be published',
 
     $this->assertDatabaseHas('courses', ['id' => $course->id, 'status' => 'published']);
 });
+
+test('trainers can duplicate a course into a new version draft without modifying the original', function () {
+    $trainer = User::where('email', 'trainer@example.com')->firstOrFail();
+    $course = Course::where('title', 'School Earthquake & Fire Readiness Protocol')->firstOrFail();
+    $course->update(['version' => '1.0']);
+
+    $initialCourseCount = Course::count();
+
+    $response = $this->actingAs($trainer)
+        ->post(route('trainer.courses.duplicate', $course->id));
+
+    expect(Course::count())->toBe($initialCourseCount + 1);
+
+    $newCourse = Course::latest('id')->firstOrFail();
+    expect($newCourse->id)->not->toBe($course->id);
+    expect($newCourse->version)->toBe('2.0');
+    expect($newCourse->status)->toBe('draft');
+    expect($newCourse->modules->count())->toBe($course->modules->count());
+
+    // Check that the original course remains completely untouched
+    $original = $course->fresh();
+    expect($original->version)->toBe('1.0');
+    expect($original->status)->toBe('published');
+
+    $response->assertRedirect(route('trainer.courses.show', $newCourse->id));
+});

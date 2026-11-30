@@ -296,7 +296,7 @@
                 <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
                     <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
                         <div>
-                            <h2 class="text-base font-bold text-slate-900">Enrolled Teachers</h2>
+                            <h2 class="text-base font-bold text-slate-900">Registered Teachers</h2>
                             <p class="text-xs text-slate-500 mt-0.5">Teachers who registered for this workshop session.</p>
                         </div>
                     </div>

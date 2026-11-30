@@ -154,4 +154,61 @@ class CourseController extends Controller
             ->route('trainer.courses.index')
             ->with('success', 'Course deleted successfully.');
     }
+
+    /**
+     * Duplicate a course into a new version draft without modifying the original version.
+     */
+    public function duplicateVersion($id)
+    {
+        $course = Course::forTrainer()
+            ->with(['modules.materials', 'modules.quiz.questions.choices'])
+            ->findOrFail($id);
+
+        $currentVersion = (float) filter_var($course->version ?? '1.0', FILTER_SANITIZE_NUMBER_FLOAT, FILTER_FLAG_ALLOW_FRACTION);
+        $nextVersion = $currentVersion > 0 ? number_format($currentVersion + 1.0, 1) : '2.0';
+
+        $cleanTitle = preg_replace('/\s*\(v[0-9.]+\)$/i', '', $course->title);
+
+        $newCourse = $course->replicate([
+            'status',
+        ]);
+        $newCourse->title = $cleanTitle . " (v{$nextVersion})";
+        $newCourse->version = $nextVersion;
+        $newCourse->status = 'draft';
+        $newCourse->save();
+
+        foreach ($course->modules as $mod) {
+            $newMod = $mod->replicate(['course_id']);
+            $newMod->course_id = $newCourse->id;
+            $newMod->save();
+
+            foreach ($mod->materials as $mat) {
+                $newMat = $mat->replicate(['module_id']);
+                $newMat->module_id = $newMod->id;
+                $newMat->save();
+            }
+
+            if ($mod->quiz) {
+                $newQuiz = $mod->quiz->replicate(['module_id', 'workshop_id']);
+                $newQuiz->module_id = $newMod->id;
+                $newQuiz->workshop_id = null;
+                $newQuiz->save();
+
+                foreach ($mod->quiz->questions as $q) {
+                    $newQ = $q->replicate(['assessment_id']);
+                    $newQ->assessment_id = $newQuiz->id;
+                    $newQ->save();
+
+                    foreach ($q->choices as $c) {
+                        $newC = $c->replicate(['question_id']);
+                        $newC->question_id = $newQ->id;
+                        $newC->save();
+                    }
+                }
+            }
+        }
+
+        return redirect()->route('trainer.courses.show', $newCourse->id)
+            ->with('success', "Created {$newCourse->title} draft! The original Version {$course->version} remains safe, intact, and untouched.");
+    }
 }

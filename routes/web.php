@@ -89,6 +89,7 @@ Route::middleware(['auth', 'role:trainer', 'trainer.password', 'verified'])->gro
     Route::put('/trainer/courses/{id}', [CourseController::class, 'update'])->name('trainer.courses.update');
     Route::post('/trainer/courses/{id}/publish', [CourseController::class, 'publish'])->name('trainer.courses.publish');
     Route::post('/trainer/courses/{id}/unpublish', [CourseController::class, 'unpublish'])->name('trainer.courses.unpublish');
+    Route::post('/trainer/courses/{id}/duplicate', [CourseController::class, 'duplicateVersion'])->name('trainer.courses.duplicate');
     Route::delete('/trainer/courses/{id}', [CourseController::class, 'destroy'])->name('trainer.courses.destroy');
 
     // Trainer Modules Management
