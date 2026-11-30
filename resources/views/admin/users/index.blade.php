@@ -209,18 +209,6 @@
                                 </td>
                                 <td class="py-3.5 px-4 text-right">
                                     <div class="inline-flex items-center gap-2">
-                                        @if (Route::has('admin.users.send-invite'))
-                                            <form method="POST" action="{{ route('admin.users.send-invite', $user) }}" class="inline">
-                                                @csrf
-                                                <button type="submit"
-                                                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-[11px] transition cursor-pointer">
-                                                    <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                                                    </svg>
-                                                    <span>{{ $user->verification_status === 'pending' ? 'Approve & Send Link' : 'Send Invite Link' }}</span>
-                                                </button>
-                                            </form>
-                                        @endif
                                         @if ($user->id !== auth()->id() && $user->email !== 'adminbready@gmail.com')
                                             <form method="POST" action="{{ route('admin.users.toggle-status', $user) }}" class="inline">
                                                 @csrf

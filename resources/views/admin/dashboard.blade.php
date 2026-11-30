@@ -131,7 +131,9 @@
                                                 {{ strtoupper(substr($user->name, 0, 1)) }}
                                             </span>
                                             <div class="min-w-0">
-                                                <p class="font-bold text-slate-900 truncate">{{ $user->name }}</p>
+                                                <a href="{{ route('admin.users.edit', $user) }}" class="font-bold text-slate-900 hover:text-emerald-700 hover:underline truncate block">
+                                                    {{ $user->name }}
+                                                </a>
                                                 <p class="text-[11px] text-slate-500 truncate">{{ $user->email }}</p>
                                             </div>
                                         </div>
@@ -163,26 +165,10 @@
                                         @endif
                                     </td>
                                     <td class="py-3 px-4 text-right">
-<<<<<<< HEAD
-                                        <div class="inline-flex items-center gap-1.5">
-                                            <form method="POST" action="{{ route('admin.users.send-invite', $user) }}" class="inline">
-                                                @csrf
-                                                <button type="submit"
-                                                        class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-[11px] transition cursor-pointer">
-                                                    <span>{{ $user->verification_status === 'pending' ? 'Approve & Send Link' : 'Send Invite Link' }}</span>
-                                                </button>
-                                            </form>
-                                            <a href="{{ route('admin.users.edit', $user) }}" 
-                                               class="inline-flex items-center px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-[11px] shadow-2xs transition">
-                                                Edit Role & Perms
-                                            </a>
-                                        </div>
-=======
                                         <a href="{{ route('admin.users.edit', $user) }}" 
                                            class="inline-flex items-center px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-[11px] shadow-2xs transition">
-                                            Edit
+                                            Edit Role &amp; Perms
                                         </a>
->>>>>>> 99fa03c6556c4a5eeb9bf0bc2e1b07ca897c176a
                                     </td>
                                 </tr>
                             @endforeach
@@ -191,27 +177,77 @@
                 </div>
             </div>
 
-            <!-- Side Card: Active Workshops Snapshot -->
+            <!-- Side Card: Platform Administration Workflow / Steps Guide -->
             <div class="space-y-6">
                 <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-                        <h3 class="text-sm font-bold text-slate-900">Active Workshops</h3>
-                        <a href="{{ route('admin.workshops.index') }}" class="text-[11px] font-bold text-emerald-600 hover:underline">
-                            All cohorts &rarr;
-                        </a>
+                        <div class="flex items-center gap-2">
+                            <span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+                            <h3 class="text-sm font-bold text-slate-900">Platform Governance Steps</h3>
+                        </div>
+                        <span class="text-[10px] font-bold uppercase text-slate-400">Admin Guide</span>
                     </div>
-                    <div class="mt-3 divide-y divide-slate-100">
-                        @foreach ($recentWorkshops as $ws)
-                            <div class="py-2.5">
-                                <p class="text-xs font-bold text-slate-900 line-clamp-1">{{ $ws->title }}</p>
-                                <div class="flex items-center justify-between mt-1 text-[11px] text-slate-500">
-                                    <span>Trainer: {{ $ws->trainer?->name ?? 'Unassigned' }}</span>
-                                    <span class="px-2 py-0.5 rounded font-semibold {{ $ws->status === 'published' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-600' }}">
-                                        {{ ucfirst($ws->status) }}
-                                    </span>
-                                </div>
+
+                    <div class="mt-4 space-y-3">
+                        <!-- Step 1 -->
+                        <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50/70 border border-slate-100 hover:bg-emerald-50/40 transition">
+                            <div class="h-7 w-7 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold flex items-center justify-center text-xs shrink-0">
+                                1
                             </div>
-                        @endforeach
+                            <div class="min-w-0 flex-1">
+                                <a href="{{ route('admin.users.index') }}" class="text-xs font-bold text-slate-900 hover:text-emerald-700 hover:underline block">
+                                    Manage Users &amp; Roles
+                                </a>
+                                <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
+                                    Verify teacher &amp; trainer accounts, activate access, and set security permissions.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 2 -->
+                        <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50/70 border border-slate-100 hover:bg-emerald-50/40 transition">
+                            <div class="h-7 w-7 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold flex items-center justify-center text-xs shrink-0">
+                                2
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <a href="{{ route('admin.courses.index') }}" class="text-xs font-bold text-slate-900 hover:text-emerald-700 hover:underline block">
+                                    Audit Master Curricula
+                                </a>
+                                <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
+                                    Inspect DRR training courses, sequential modules, uploaded videos, and slide decks.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 3 -->
+                        <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50/70 border border-slate-100 hover:bg-emerald-50/40 transition">
+                            <div class="h-7 w-7 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold flex items-center justify-center text-xs shrink-0">
+                                3
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <a href="{{ route('admin.workshops.index') }}" class="text-xs font-bold text-slate-900 hover:text-emerald-700 hover:underline block">
+                                    Monitor Workshops &amp; Cohorts
+                                </a>
+                                <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
+                                    Oversee registered teacher cohorts, training schedules, and classroom kit distributions.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Step 4 -->
+                        <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50/70 border border-slate-100 hover:bg-emerald-50/40 transition">
+                            <div class="h-7 w-7 rounded-lg bg-emerald-100 text-emerald-800 font-extrabold flex items-center justify-center text-xs shrink-0">
+                                4
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <a href="{{ route('admin.reports.index') }}" class="text-xs font-bold text-slate-900 hover:text-emerald-700 hover:underline block">
+                                    Review Impact &amp; Certifications
+                                </a>
+                                <p class="text-[11px] text-slate-500 mt-0.5 leading-relaxed">
+                                    Audit assessment pass rates, teacher certificates, and student drill implementations.
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
