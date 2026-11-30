@@ -5,13 +5,7 @@
     <div class="bg-white border-b border-slate-200/80">
         <div class="w-full px-4 py-7 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <div class="flex items-center gap-2">
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">
-                        WORKSHOPS OVERSIGHT
-                    </span>
-                    <span class="text-xs text-slate-500">• {{ $workshops->total() }} Total Cohorts</span>
-                </div>
-                <h1 class="text-2xl font-extrabold text-slate-900 mt-1 tracking-tight">Platform Workshops Governance</h1>
+                <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Platform Workshops Governance</h1>
                 <p class="text-sm text-slate-500 mt-1">Audit training cohorts, enrolled teachers, and linked classroom packages across all trainers.</p>
             </div>
         </div>
@@ -36,8 +30,16 @@
                         @forelse ($workshops as $ws)
                             <tr class="hover:bg-slate-50/60 transition">
                                 <td class="py-3.5 px-4 max-w-xs">
-                                    <p class="font-bold text-slate-900 line-clamp-1">{{ $ws->title }}</p>
-                                    <p class="text-[11px] text-slate-500 line-clamp-1 mt-0.5">{{ $ws->course?->title ?? 'No course linked' }}</p>
+                                    <a href="{{ route('admin.workshops.show', $ws) }}" class="font-bold text-slate-900 hover:text-emerald-700 hover:underline line-clamp-1">
+                                        {{ $ws->title }}
+                                    </a>
+                                    @if ($ws->course_id)
+                                        <a href="{{ route('admin.courses.show', $ws->course_id) }}" class="text-[11px] text-slate-500 hover:text-emerald-600 hover:underline line-clamp-1 mt-0.5 inline-block">
+                                            {{ $ws->course?->title ?? 'View linked course' }}
+                                        </a>
+                                    @else
+                                        <p class="text-[11px] text-slate-400 line-clamp-1 mt-0.5">No course linked</p>
+                                    @endif
                                 </td>
                                 <td class="py-3.5 px-4">
                                     <div class="flex items-center gap-2">

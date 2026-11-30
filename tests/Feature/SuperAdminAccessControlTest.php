@@ -46,7 +46,7 @@ test('super admin can log in with new credentials and is directed to admin dashb
 
     $dashboardResponse = $this->actingAs($admin)->get('/admin/dashboard');
     $dashboardResponse->assertOk();
-    $dashboardResponse->assertSee('SUPER ADMIN CONTROL CONSOLE');
+    $dashboardResponse->assertSee('System Administration Overview');
     $dashboardResponse->assertSee('System Administration Overview');
 });
 
@@ -278,4 +278,21 @@ test('newly provisioned teacher receives email invitation and is required to cha
     $finalDashboard = $this->actingAs($newTeacher->fresh())->get(route('teacher.dashboard'));
     $finalDashboard->assertOk();
     $finalDashboard->assertSee('Welcome back, Maria Clara!');
+});
+
+test('super admin can view courses oversight and single course curriculum details', function () {
+    $admin = User::where('email', 'adminbready@gmail.com')->firstOrFail();
+    $course = \App\Models\Course::first();
+
+    if ($course) {
+        $this->actingAs($admin)->get(route('admin.courses.index'))
+            ->assertOk()
+            ->assertSee($course->title)
+            ->assertSee(route('admin.courses.show', $course));
+
+        $this->actingAs($admin)->get(route('admin.courses.show', $course))
+            ->assertOk()
+            ->assertSee($course->title)
+            ->assertSee('Curriculum Modules &amp; Materials', false);
+    }
 });

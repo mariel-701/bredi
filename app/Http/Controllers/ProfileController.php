@@ -26,7 +26,19 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
+        $data = $request->validated();
+
+        if (!empty($data['first_name']) || !empty($data['last_name'])) {
+            $nameParts = array_filter([
+                $data['first_name'] ?? null,
+                $data['middle_initial'] ?? null,
+                $data['last_name'] ?? null,
+                $data['suffix'] ?? null,
+            ], fn($val) => !is_null($val) && trim($val) !== '');
+            $data['name'] = implode(' ', $nameParts);
+        }
+
+        $request->user()->fill($data);
 
         if ($request->user()->isDirty('email')) {
             $request->user()->email_verified_at = null;

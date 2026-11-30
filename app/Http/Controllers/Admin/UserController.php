@@ -43,7 +43,7 @@ class UserController extends Controller
             }
         }
 
-        $users = $query->latest()->paginate(15)->withQueryString();
+        $users = $query->orderBy('name', 'asc')->paginate(15)->withQueryString();
 
         $stats = [
             'total' => User::count(),

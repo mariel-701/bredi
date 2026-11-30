@@ -21,4 +21,20 @@ class CourseOversightController extends Controller
 
         return view('admin.courses.index', compact('courses'));
     }
+
+    /**
+     * Display a single master course and its complete curriculum details.
+     */
+    public function show(Course $course): View
+    {
+        $course->load([
+            'trainer',
+            'modules.materials',
+            'modules.quiz.questions.choices',
+            'workshops.trainer',
+            'workshops.teachers',
+        ]);
+
+        return view('admin.courses.show', compact('course'));
+    }
 }

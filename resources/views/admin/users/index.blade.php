@@ -29,27 +29,27 @@
     <div class="w-full px-4 sm:px-6 lg:px-8 mt-6 space-y-6">
         <!-- Stats Pill Counters -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            <a href="{{ route('admin.users.index') }}" class="p-3.5 rounded-xl border {{ !request('role') && !request('status') ? 'bg-emerald-50/70 border-emerald-300 ring-1 ring-emerald-300' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
+            <a href="{{ route('admin.users.index') }}" class="p-3.5 rounded-xl border {{ !request('role') && !request('status') ? 'bg-emerald-50/80 border-emerald-300 ring-1 ring-emerald-300 shadow-2xs' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
                 <span class="text-[11px] font-bold text-slate-500 uppercase">All Users</span>
                 <p class="text-xl font-black text-slate-900 mt-1">{{ $stats['total'] }}</p>
             </a>
-            <a href="{{ route('admin.users.index', ['role' => 'admin']) }}" class="p-3.5 rounded-xl border {{ request('role') === 'admin' ? 'bg-slate-900 border-slate-900 text-white' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
-                <span class="text-[11px] font-bold {{ request('role') === 'admin' ? 'text-emerald-400' : 'text-slate-700' }} uppercase">Super Admins</span>
-                <p class="text-xl font-black {{ request('role') === 'admin' ? 'text-white' : 'text-slate-900' }} mt-1">{{ $stats['admins'] }}</p>
+            <a href="{{ route('admin.users.index', ['role' => 'admin']) }}" class="p-3.5 rounded-xl border {{ request('role') === 'admin' ? 'bg-emerald-50/80 border-emerald-300 ring-1 ring-emerald-300 shadow-2xs' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
+                <span class="text-[11px] font-bold text-slate-500 uppercase">Super Admins</span>
+                <p class="text-xl font-black text-slate-900 mt-1">{{ $stats['admins'] }}</p>
             </a>
-            <a href="{{ route('admin.users.index', ['role' => 'trainer']) }}" class="p-3.5 rounded-xl border {{ request('role') === 'trainer' ? 'bg-emerald-50/70 border-emerald-300 ring-1 ring-emerald-300' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
+            <a href="{{ route('admin.users.index', ['role' => 'trainer']) }}" class="p-3.5 rounded-xl border {{ request('role') === 'trainer' ? 'bg-emerald-50/80 border-emerald-300 ring-1 ring-emerald-300 shadow-2xs' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
                 <span class="text-[11px] font-bold text-emerald-700 uppercase">Trainers</span>
-                <p class="text-xl font-black text-emerald-900 mt-1">{{ $stats['trainers'] }}</p>
+                <p class="text-xl font-black text-slate-900 mt-1">{{ $stats['trainers'] }}</p>
             </a>
-            <a href="{{ route('admin.users.index', ['role' => 'teacher']) }}" class="p-3.5 rounded-xl border {{ request('role') === 'teacher' ? 'bg-sky-50/70 border-sky-300 ring-1 ring-sky-300' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
+            <a href="{{ route('admin.users.index', ['role' => 'teacher']) }}" class="p-3.5 rounded-xl border {{ request('role') === 'teacher' ? 'bg-sky-50/80 border-sky-300 ring-1 ring-sky-300 shadow-2xs' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
                 <span class="text-[11px] font-bold text-sky-700 uppercase">Teachers</span>
-                <p class="text-xl font-black text-sky-900 mt-1">{{ $stats['teachers'] }}</p>
+                <p class="text-xl font-black text-slate-900 mt-1">{{ $stats['teachers'] }}</p>
             </a>
-            <a href="{{ route('admin.users.index', ['status' => 'active']) }}" class="p-3.5 rounded-xl border {{ request('status') === 'active' ? 'bg-emerald-50/70 border-emerald-300 ring-1 ring-emerald-300' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
+            <a href="{{ route('admin.users.index', ['status' => 'active']) }}" class="p-3.5 rounded-xl border {{ request('status') === 'active' ? 'bg-emerald-50/80 border-emerald-300 ring-1 ring-emerald-300 shadow-2xs' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
                 <span class="text-[11px] font-bold text-slate-500 uppercase">Active</span>
                 <p class="text-xl font-black text-emerald-600 mt-1">{{ $stats['active'] }}</p>
             </a>
-            <a href="{{ route('admin.users.index', ['status' => 'inactive']) }}" class="p-3.5 rounded-xl border {{ request('status') === 'inactive' ? 'bg-rose-50/70 border-rose-300 ring-1 ring-rose-300' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
+            <a href="{{ route('admin.users.index', ['status' => 'inactive']) }}" class="p-3.5 rounded-xl border {{ request('status') === 'inactive' ? 'bg-rose-50/80 border-rose-300 ring-1 ring-rose-300 shadow-2xs' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
                 <span class="text-[11px] font-bold text-slate-500 uppercase">Deactivated</span>
                 <p class="text-xl font-black text-rose-600 mt-1">{{ $stats['inactive'] }}</p>
             </a>
@@ -77,20 +77,20 @@
                 </select>
 
                 <select name="status" class="text-xs rounded-xl border-slate-200 bg-slate-50/70 py-2 px-3 focus:border-emerald-500 focus:ring-emerald-500/20">
-                    <option value="">All Statuses</option>
+                    <option value="">All Status</option>
                     <option value="active" @selected(request('status') === 'active')>Active</option>
                     <option value="inactive" @selected(request('status') === 'inactive')>Deactivated</option>
                 </select>
 
-                <button type="submit" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
-                    Filter
-                </button>
+                <div class="flex items-center gap-2">
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
+                        Filter
+                    </button>
 
-                @if(request()->anyFilled(['search', 'role', 'status']))
-                    <a href="{{ route('admin.users.index') }}" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-semibold transition">
-                        Clear
+                    <a href="{{ route('admin.users.index') }}" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-semibold transition">
+                        Reset
                     </a>
-                @endif
+                </div>
             </form>
         </div>
 
@@ -117,7 +117,7 @@
                                             {{ strtoupper(substr($user->name, 0, 1)) }}
                                         </span>
                                         <div class="min-w-0">
-                                            <p class="font-bold text-slate-900 truncate">{{ $user->name }}</p>
+                                            <a href="{{ route('admin.users.edit', $user) }}" class="font-bold text-slate-900 hover:text-emerald-700 hover:underline transition truncate block">{{ $user->name }}</a>
                                             <p class="text-[11px] text-slate-500 truncate">{{ $user->email }}</p>
                                         </div>
                                     </div>
@@ -153,11 +153,6 @@
                                 </td>
                                 <td class="py-3.5 px-4 text-right">
                                     <div class="inline-flex items-center gap-2">
-                                        <a href="{{ route('admin.users.edit', $user) }}" 
-                                           class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-[11px] shadow-2xs transition">
-                                            Edit
-                                        </a>
-
                                         @if ($user->id !== auth()->id() && $user->email !== 'adminbready@gmail.com')
                                             <form method="POST" action="{{ route('admin.users.toggle-status', $user) }}" class="inline">
                                                 @csrf

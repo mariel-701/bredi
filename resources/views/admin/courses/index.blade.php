@@ -5,13 +5,7 @@
     <div class="bg-white border-b border-slate-200/80">
         <div class="w-full px-4 py-7 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <div class="flex items-center gap-2">
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-100 text-indigo-800 border border-indigo-200">
-                        CURRICULUM GOVERNANCE
-                    </span>
-                    <span class="text-xs text-slate-500">• {{ $courses->total() }} Master Courses</span>
-                </div>
-                <h1 class="text-2xl font-extrabold text-slate-900 mt-1 tracking-tight">Courses & Modules Oversight</h1>
+                <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Courses &amp; Modules Oversight</h1>
                 <p class="text-sm text-slate-500 mt-1">Review DRR master curricula, sequence of modules, downloadable materials, and quizzes.</p>
             </div>
         </div>
@@ -36,7 +30,9 @@
                             <tbody x-data="{ open: false }" class="divide-y divide-slate-100">
                                 <tr class="hover:bg-slate-50/60 transition">
                                     <td class="py-3.5 px-4 max-w-md">
-                                        <p class="font-bold text-slate-900">{{ $c->title }}</p>
+                                        <a href="{{ route('admin.courses.show', $c) }}" class="font-bold text-slate-900 hover:text-emerald-700 hover:underline block">
+                                            {{ $c->title }}
+                                        </a>
                                         <p class="text-[11px] text-slate-500 line-clamp-1 mt-0.5">{{ $c->description }}</p>
                                     </td>
                                     <td class="py-3.5 px-4">

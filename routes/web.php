@@ -208,6 +208,7 @@ Route::middleware(['auth', 'verified', 'role:admin', 'trainer.password'])->prefi
     Route::get('/workshops', [WorkshopOversightController::class, 'index'])->name('workshops.index');
     Route::get('/workshops/{workshop}', [WorkshopOversightController::class, 'show'])->name('workshops.show');
     Route::get('/courses', [CourseOversightController::class, 'index'])->name('courses.index');
+    Route::get('/courses/{course}', [CourseOversightController::class, 'show'])->name('courses.show');
     Route::get('/certificates', [CertificateApprovalController::class, 'index'])->name('certificates.index');
     Route::post('/certificates/{certification}/approve', [CertificateApprovalController::class, 'approve'])->name('certificates.approve');
     Route::get('/reports', [AdminReportController::class, 'index'])->name('reports.index');
