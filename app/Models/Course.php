@@ -22,6 +22,7 @@ class Course extends Model
         'target_participants',
         'estimated_duration',
         'status',
+        'version',
     ];
 
     public function scopePublished(Builder $query): Builder

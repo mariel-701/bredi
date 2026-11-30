@@ -53,7 +53,7 @@
                                 <td class="py-3.5 px-4 text-right">
                                     <a href="{{ route('admin.courses.show', $c) }}" 
                                        class="inline-flex items-center px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs shadow-2xs transition">
-                                        Inspect Details &rarr;
+                                        Inspect
                                     </a>
                                 </td>
                             </tr>

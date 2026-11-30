@@ -38,7 +38,7 @@
                             <th class="py-3.5 px-4">Module / Capability</th>
                             <th class="py-3.5 px-4">System Key</th>
                             <th class="py-3.5 px-4 text-center">
-                                <span class="px-2 py-0.5 rounded bg-slate-900 text-emerald-400 font-bold">Super Admin</span>
+                                <span class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200 font-bold">Super Admin</span>
                             </th>
                             <th class="py-3.5 px-4 text-center">
                                 <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">DRR Trainer</span>

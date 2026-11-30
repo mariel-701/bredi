@@ -5,13 +5,7 @@
     <div class="bg-white border-b border-slate-200/80">
         <div class="w-full px-4 py-7 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-                <div class="flex items-center gap-2">
-                    <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
-                        ACCESS CONTROL & ROLES
-                    </span>
-                    <span class="text-xs text-slate-500">• Manage {{ $stats['total'] }} Accounts</span>
-                </div>
-                <h1 class="text-2xl font-extrabold text-slate-900 mt-1 tracking-tight">System User Directory</h1>
+                <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">System User Directory</h1>
                 <p class="text-sm text-slate-500 mt-1">Manage Teacher and Trainer accounts and send login credentials directly to their Gmail.</p>
             </div>
             <div class="flex items-center gap-3">
@@ -85,8 +79,8 @@
                 <span class="text-[11px] font-bold text-slate-500 uppercase">All Users</span>
                 <p class="text-xl font-black text-slate-900 mt-1">{{ $stats['total'] }}</p>
             </a>
-            <a href="{{ route('admin.users.index', ['role' => 'admin']) }}" class="p-3.5 rounded-xl border {{ request('role') === 'admin' ? 'bg-emerald-50/80 border-emerald-300 ring-1 ring-emerald-300 shadow-2xs' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
-                <span class="text-[11px] font-bold text-slate-500 uppercase">Super Admins</span>
+            <a href="{{ route('admin.users.index', ['role' => 'admin']) }}" class="p-3.5 rounded-xl border {{ request('role') === 'admin' ? 'bg-indigo-50/80 border-indigo-300 ring-1 ring-indigo-300 shadow-2xs' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
+                <span class="text-[11px] font-bold text-indigo-700 uppercase">Super Admins</span>
                 <p class="text-xl font-black text-slate-900 mt-1">{{ $stats['admins'] }}</p>
             </a>
             <a href="{{ route('admin.users.index', ['role' => 'trainer']) }}" class="p-3.5 rounded-xl border {{ request('role') === 'trainer' ? 'bg-emerald-50/80 border-emerald-300 ring-1 ring-emerald-300 shadow-2xs' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">

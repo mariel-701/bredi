@@ -6,7 +6,7 @@
         <div class="w-full px-4 py-7 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Platform Workshops Governance</h1>
-                <p class="text-sm text-slate-500 mt-1">Audit training cohorts, enrolled teachers, and linked classroom packages across all trainers.</p>
+                <p class="text-sm text-slate-500 mt-1">Audit training cohorts, registered teachers, and linked classroom packages across all trainers.</p>
             </div>
         </div>
     </div>
@@ -19,7 +19,7 @@
                         <tr class="border-b border-slate-100 bg-slate-50/70 text-slate-500 uppercase tracking-wider font-bold text-[10px]">
                             <th class="py-3.5 px-4">Workshop Title</th>
                             <th class="py-3.5 px-4">Facilitating Trainer</th>
-                            <th class="py-3.5 px-4">Enrolled Teachers</th>
+                            <th class="py-3.5 px-4">Registered Teachers</th>
                             <th class="py-3.5 px-4">Timeline</th>
                             <th class="py-3.5 px-4">Classroom Kit</th>
                             <th class="py-3.5 px-4">Status</th>

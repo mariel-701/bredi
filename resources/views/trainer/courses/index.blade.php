@@ -40,8 +40,13 @@
                             @foreach ($courses as $course)
                                 <tr class="hover:bg-slate-50/60 transition">
                                     <td class="px-6 py-4">
-                                        <div class="font-bold text-slate-900 text-base">
-                                            {{ $course->title }}
+                                        <div class="flex items-center gap-2">
+                                            <a href="{{ route('trainer.courses.show', $course->id) }}" class="font-bold text-slate-900 text-base hover:text-emerald-700 hover:underline transition">
+                                                {{ $course->title }}
+                                            </a>
+                                            <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-bold bg-slate-100 text-slate-600 border border-slate-200">
+                                                v{{ $course->version ?? '1.0' }}
+                                            </span>
                                         </div>
                                         <div class="text-xs text-slate-500 line-clamp-1 mt-1">
                                             {{ Str::limit($course->description, 100) }}

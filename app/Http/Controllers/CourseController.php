@@ -39,10 +39,12 @@ class CourseController extends Controller
             'learning_objectives' => ['required', 'string'],
             'target_participants' => ['required', 'string'],
             'estimated_duration' => ['required', 'integer', 'min:1'],
+            'version' => ['nullable', 'string', 'max:50'],
         ]);
 
         $validated['trainer_id'] = auth()->id();
         $validated['status'] = 'draft';
+        $validated['version'] = $validated['version'] ?? '1.0';
 
         $course = Course::create($validated);
 
@@ -88,7 +90,12 @@ class CourseController extends Controller
             'learning_objectives' => ['required', 'string'],
             'target_participants' => ['required', 'string'],
             'estimated_duration' => ['required', 'integer', 'min:1'],
+            'version' => ['nullable', 'string', 'max:50'],
         ]);
+
+        if (empty($validated['version'])) {
+            unset($validated['version']);
+        }
 
         $course->update($validated);
 

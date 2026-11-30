@@ -11,7 +11,7 @@
                 <div class="flex items-center gap-2.5">
                     <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Edit User Account &amp; Role</h1>
                     <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold 
-                        {{ $user->role === 'admin' ? 'bg-slate-900 text-emerald-400' : ($user->role === 'trainer' ? 'bg-emerald-100 text-emerald-800' : 'bg-sky-100 text-sky-800') }}">
+                        {{ $user->role === 'admin' ? 'bg-indigo-100 text-indigo-800 border border-indigo-200' : ($user->role === 'trainer' ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : 'bg-sky-100 text-sky-800 border border-sky-200') }}">
                         {{ ucfirst($user->role) }}
                     </span>
                 </div>

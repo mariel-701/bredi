@@ -93,19 +93,35 @@
                                 </div>
                             </div>
 
-                            {{-- Course Title --}}
-                            <div>
-                                <label for="title" class="block text-sm font-semibold text-slate-800 mb-1.5">
-                                    Course Title <span class="text-red-500">*</span>
-                                </label>
-                                <input
-                                    type="text"
-                                    id="title"
-                                    name="title"
-                                    value="{{ old('title', $course->title) }}"
-                                    required
-                                    class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
-                                >
+                            {{-- Course Title & Version Grid --}}
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                <div class="sm:col-span-2">
+                                    <label for="title" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                        Course Title <span class="text-red-500">*</span>
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="title"
+                                        name="title"
+                                        value="{{ old('title', $course->title) }}"
+                                        required
+                                        class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
+                                    >
+                                </div>
+                                <div>
+                                    <label for="version" class="block text-sm font-semibold text-slate-800 mb-1.5">
+                                        Curriculum Version
+                                    </label>
+                                    <input
+                                        type="text"
+                                        id="version"
+                                        name="version"
+                                        value="{{ old('version', $course->version ?? '1.0') }}"
+                                        placeholder="e.g. 1.0, 2.0"
+                                        class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition font-mono"
+                                    >
+                                    <p class="text-[11px] text-slate-500 mt-1">e.g. 1.0, 2.0</p>
+                                </div>
                             </div>
 
                             {{-- Description --}}

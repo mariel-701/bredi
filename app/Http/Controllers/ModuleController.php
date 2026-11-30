@@ -93,7 +93,7 @@ class ModuleController extends Controller
 
         $module->update($validated);
 
-        if ($course->status === 'published') {
+        if ($course->status === 'published' && ! $course->hasReadyModuleQuizzes()) {
             $course->update(['status' => 'draft']);
         }
 
