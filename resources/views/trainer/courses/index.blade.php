@@ -73,7 +73,11 @@
                                         @endif
                                     </td>
                                     <td class="px-6 py-4 text-slate-700 font-medium">
-                                        {{ $course->estimated_duration }} minutes
+                                        @if ($course->estimated_duration >= 60 && $course->estimated_duration % 60 === 0)
+                                            {{ intdiv($course->estimated_duration, 60) }} hours
+                                        @else
+                                            {{ $course->estimated_duration }} minutes
+                                        @endif
                                     </td>
                                     <td class="px-6 py-4">
                                         <span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">

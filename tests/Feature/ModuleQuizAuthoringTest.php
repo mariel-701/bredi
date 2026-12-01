@@ -2,11 +2,13 @@
 
 use App\Models\AssessmentAttempt;
 use App\Models\Course;
+use App\Models\Material;
 use App\Models\Module;
 use App\Models\User;
 use App\Models\Workshop;
 use App\Models\WorkshopTeacher;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 beforeEach(function () {
     $this->seed();
@@ -15,6 +17,7 @@ beforeEach(function () {
 test('trainers can author a required quiz for each module before publishing a course', function () {
     $trainer = User::where('email', 'trainer@example.com')->firstOrFail();
     $course = Course::where('title', 'School Earthquake & Fire Readiness Protocol')->firstOrFail();
+    $course->update(['status' => 'draft']);
 
     $this->actingAs($trainer)
         ->post(route('trainer.modules.store', $course->id), [
@@ -224,4 +227,53 @@ test('trainers can view and update module details from the edit page', function 
         'title' => 'Updated Seismic Fundamentals',
         'estimated_duration' => 35,
     ]);
+});
+
+test('adding a module does not change a published course status', function () {
+    $trainer = User::where('email', 'trainer@example.com')->firstOrFail();
+    $course = Course::where('title', 'School Earthquake & Fire Readiness Protocol')->firstOrFail();
+    $course->update(['status' => 'published']);
+
+    $this->actingAs($trainer)
+        ->post(route('trainer.modules.store', $course->id), [
+            'title' => 'New Content Module',
+            'description' => 'New module description.',
+            'learning_objectives' => 'Review the response steps.',
+            'estimated_duration' => 20,
+            'sequence' => 99,
+        ])
+        ->assertRedirect(route('trainer.courses.show', $course->id));
+
+    $this->assertDatabaseHas('courses', ['id' => $course->id, 'status' => 'published']);
+});
+
+test('trainers can upload, view, download, and delete module PDF materials', function () {
+    Storage::fake('public');
+    $trainer = User::where('email', 'trainer@example.com')->firstOrFail();
+    $module = Module::where('title', 'Fundamentals of Seismic Hazards & School Risk Assessment')->firstOrFail();
+
+    $this->actingAs($trainer)
+        ->post(route('trainer.materials.store', [$module->course_id, $module->id]), [
+            'title' => 'Preparedness Guide',
+            'type' => 'pdf',
+            'file' => UploadedFile::fake()->createWithContent('preparedness-guide.pdf', "%PDF-1.4\n% B-READY test PDF\n"),
+        ])
+        ->assertRedirect(route('trainer.courses.show', $module->course_id));
+
+    $material = Material::where('title', 'Preparedness Guide')->firstOrFail();
+    Storage::disk('public')->assertExists($material->file_path);
+
+    $this->actingAs($trainer)
+        ->get(route('trainer.materials.view', [$module->course_id, $module->id, $material->id]))
+        ->assertOk();
+
+    $this->actingAs($trainer)
+        ->get(route('trainer.materials.download', [$module->course_id, $module->id, $material->id]))
+        ->assertOk();
+
+    $this->actingAs($trainer)
+        ->delete(route('trainer.materials.destroy', [$module->course_id, $module->id, $material->id]))
+        ->assertRedirect(route('trainer.courses.show', $module->course_id));
+
+    Storage::disk('public')->assertMissing($material->file_path);
 });

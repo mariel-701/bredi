@@ -83,17 +83,6 @@
                             Unpublish Course
                         </button>
                     </form>
-                @elseif ($canPublishCourse)
-                    <form method="POST" action="{{ route('trainer.courses.publish', $course->id) }}">
-                        @csrf
-                        <button type="submit"
-                                class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 text-xs font-semibold text-white hover:bg-emerald-700 shadow-sm transition">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
-                            </svg>
-                            Publish Course
-                        </button>
-                    </form>
                 @endif
 
                 @if ($course->status !== 'published')
@@ -108,15 +97,6 @@
                     </form>
                 @endif
 
-                @if ($course->status !== 'published' && ! $canPublishCourse)
-                    <p class="w-full lg:text-right text-xs font-medium text-amber-700 mt-1">
-                        @if ($course->modules->isEmpty())
-                            Add at least 1 module and publish its quiz to unlock publishing.
-                        @else
-                            Publish the quiz for <strong>{{ $course->incompleteQuizModules()->pluck('title')->join(', ') }}</strong> to unlock publishing.
-                        @endif
-                    </p>
-                @endif
             </div>
         </div>
     </x-slot>
@@ -131,6 +111,12 @@
                             <li>{{ $error }}</li>
                         @endforeach
                     </ul>
+                </div>
+            @endif
+
+            @if (session('success'))
+                <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-900 shadow-sm">
+                    {{ session('success') }}
                 </div>
             @endif
 
@@ -204,7 +190,13 @@
                     </div>
                     <div class="min-w-0">
                         <p class="text-xs font-bold uppercase tracking-wider text-slate-400">Estimated Duration</p>
-                        <p class="mt-1 text-2xl font-extrabold text-slate-900">{{ $course->estimated_duration }} <span class="text-sm font-semibold text-slate-500">minutes</span></p>
+                        <p class="mt-1 text-2xl font-extrabold text-slate-900">
+                            @if ($course->estimated_duration >= 60 && $course->estimated_duration % 60 === 0)
+                                {{ intdiv($course->estimated_duration, 60) }} <span class="text-sm font-semibold text-slate-500">hours</span>
+                            @else
+                                {{ $course->estimated_duration }} <span class="text-sm font-semibold text-slate-500">minutes</span>
+                            @endif
+                        </p>
                         <p class="mt-1 text-xs text-slate-500">
                             {{ $course->modules->count() }} {{ Str::plural('module', $course->modules->count()) }} configured
                         </p>
@@ -251,7 +243,7 @@
                             @php
                                 $quizReady = $course->isModuleQuizReady($module);
                             @endphp
-                            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                            <div id="module-{{ $module->id }}" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                                 <!-- Module Card Header -->
                                 <div class="p-6 border-b border-slate-100 bg-slate-50/40 flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                                     <div class="space-y-2">
@@ -260,7 +252,9 @@
                                                 Module {{ $module->sequence }}
                                             </span>
                                             <h3 class="text-lg font-bold text-slate-900">
+                                                <a href="{{ route('trainer.modules.edit', [$course->id, $module->id]) }}" class="hover:text-emerald-700 hover:underline">
                                                 {{ $module->title }}
+                                                </a>
                                             </h3>
                                             @if ($module->is_required)
                                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
@@ -320,7 +314,7 @@
                                                     </p>
                                                 @else
                                                     <p class="text-xs font-medium text-amber-800">
-                                                        {{ $module->quiz?->questions->isEmpty() ?? true ? 'No questions yet' : 'Draft mode' }} &bull; publish quiz before publishing course
+                                                        {{ $module->quiz?->questions->isEmpty() ?? true ? 'No questions yet' : 'Draft mode' }}
                                                     </p>
                                                 @endif
                                             </div>
@@ -367,9 +361,13 @@
                                                                     Open Link
                                                                 </a>
                                                             @elseif ($material->file_path)
-                                                                <a href="{{ asset('storage/' . $material->file_path) }}" target="_blank"
+                                                                <a href="{{ route('trainer.materials.view', [$course->id, $module->id, $material->id]) }}" target="_blank" rel="noopener noreferrer"
                                                                    class="text-xs font-semibold text-emerald-600 hover:text-emerald-800">
-                                                                    Open File
+                                                                    View File
+                                                                </a>
+                                                                <a href="{{ route('trainer.materials.download', [$course->id, $module->id, $material->id]) }}"
+                                                                   class="text-xs font-semibold text-emerald-600 hover:text-emerald-800">
+                                                                    Download
                                                                 </a>
                                                             @endif
 
@@ -422,6 +420,24 @@
                         </a>
                     </div>
                 @endif
+                <div class="flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
+                    <form method="POST" action="{{ route('trainer.courses.save', $course->id) }}">
+                        @csrf
+                        <button type="submit" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50">
+                            Save
+                        </button>
+                    </form>
+                    @if ($course->status !== 'published')
+                        <form method="POST" action="{{ route('trainer.courses.publish', $course->id) }}">
+                            @csrf
+                            <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700">
+                                Publish
+                            </button>
+                        </form>
+                    @else
+                        <span class="text-sm font-semibold text-emerald-700">Published</span>
+                    @endif
+                </div>
             </div>
                 </div>
 

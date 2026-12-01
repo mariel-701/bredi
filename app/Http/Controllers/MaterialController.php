@@ -6,6 +6,7 @@ use App\Models\Course;
 use App\Models\Material;
 use App\Models\Module;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class MaterialController extends Controller
 {
@@ -31,16 +32,19 @@ class MaterialController extends Controller
         $module = Module::where('course_id', $course->id)
             ->findOrFail($moduleId);
 
+        $fileRules = $request->input('type') === 'pdf'
+            ? ['nullable', 'file', 'mimes:pdf', 'max:51200']
+            : ['nullable', 'file', 'max:51200'];
+
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'type' => [
                 'required',
-                'in:pdf,presentation,video,image,external_resource'
+                'in:pdf,presentation,video,image,external_resource',
             ],
             'description' => ['nullable', 'string'],
             'external_url' => ['nullable', 'url'],
-            'file_path' => ['nullable', 'string', 'max:255'],
-            'file' => ['nullable', 'file', 'max:51200'],
+            'file' => $fileRules,
         ]);
 
         if ($request->hasFile('file')) {
@@ -93,18 +97,22 @@ class MaterialController extends Controller
         $material = Material::where('module_id', $module->id)
             ->findOrFail($materialId);
 
+        $fileRules = $request->input('type') === 'pdf'
+            ? ['nullable', 'file', 'mimes:pdf', 'max:51200']
+            : ['nullable', 'file', 'max:51200'];
+
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
             'type' => [
                 'required',
-                'in:pdf,presentation,video,image,external_resource'
+                'in:pdf,presentation,video,image,external_resource',
             ],
             'description' => ['nullable', 'string'],
             'external_url' => ['nullable', 'url'],
-            'file_path' => ['nullable', 'string', 'max:255'],
-            'file' => ['nullable', 'file', 'max:51200'],
+            'file' => $fileRules,
         ]);
 
+        $oldFilePath = $material->file_path;
         if ($request->hasFile('file')) {
             $path = $request->file('file')->store('materials', 'public');
             $validated['file_path'] = $path;
@@ -113,6 +121,9 @@ class MaterialController extends Controller
         unset($validated['file']);
 
         $material->update($validated);
+        if ($oldFilePath && isset($validated['file_path'])) {
+            Storage::disk('public')->delete($oldFilePath);
+        }
 
         return redirect()
             ->route(
@@ -134,6 +145,9 @@ class MaterialController extends Controller
             ->findOrFail($materialId);
 
         $material->delete();
+        if ($material->file_path) {
+            Storage::disk('public')->delete($material->file_path);
+        }
 
         return redirect()
             ->route(
@@ -141,5 +155,29 @@ class MaterialController extends Controller
                 $course->id
             )
             ->with('success', 'Material deleted successfully.');
+    }
+
+    public function viewFile($courseId, $moduleId, $materialId)
+    {
+        $material = $this->findTrainerMaterial($courseId, $moduleId, $materialId);
+        abort_unless($material->file_path && Storage::disk('public')->exists($material->file_path), 404);
+
+        return response()->file(Storage::disk('public')->path($material->file_path));
+    }
+
+    public function download($courseId, $moduleId, $materialId)
+    {
+        $material = $this->findTrainerMaterial($courseId, $moduleId, $materialId);
+        abort_unless($material->file_path && Storage::disk('public')->exists($material->file_path), 404);
+
+        return Storage::disk('public')->download($material->file_path);
+    }
+
+    private function findTrainerMaterial($courseId, $moduleId, $materialId): Material
+    {
+        $course = Course::forTrainer()->findOrFail($courseId);
+        $module = $course->modules()->findOrFail($moduleId);
+
+        return $module->materials()->findOrFail($materialId);
     }
 }

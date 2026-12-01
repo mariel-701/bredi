@@ -15,18 +15,11 @@
                 </h1>
 
                 <p class="text-slate-500 text-sm mt-1">
-                    Manage disaster preparedness courses, module quizzes, scheduled workshops, and teacher training outcomes.
+                    Manage disaster preparedness courses, learning modules, materials, and quizzes.
                 </p>
             </div>
 
             <div class="flex flex-wrap items-center gap-3 shrink-0">
-                <a href="{{ route('trainer.workshops.create') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 text-sm font-semibold hover:bg-slate-50 hover:border-slate-300 shadow-xs transition">
-                    <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3M4 11h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z"/>
-                    </svg>
-                    Schedule Workshop
-                </a>
-
                 <a href="{{ route('trainer.courses.create') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 shadow-sm transition">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
@@ -141,10 +134,6 @@
                             <h2 class="text-base font-bold text-slate-900">Training Courses Overview</h2>
                             <p class="text-xs text-slate-500 mt-0.5">Courses and sequential modules designed for teachers.</p>
                         </div>
-                        <a href="{{ route('trainer.courses.index') }}" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700 inline-flex items-center gap-1 shrink-0">
-                            Manage Courses
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
-                        </a>
                     </div>
 
                     @if(isset($courses) && $courses->count() > 0)
@@ -163,11 +152,17 @@
                                     @foreach($courses->take(5) as $course)
                                         <tr class="hover:bg-slate-50/60 transition">
                                             <td class="px-6 py-4">
-                                                <div class="font-bold text-slate-900">{{ $course->title }}</div>
+                                                <a href="{{ route('trainer.courses.show', $course->id) }}" class="font-bold text-slate-900 hover:text-emerald-700 hover:underline">
+                                                    {{ $course->title }}
+                                                </a>
                                                 <div class="text-xs text-slate-500 line-clamp-1 mt-0.5">{{ $course->description }}</div>
                                             </td>
                                             <td class="px-6 py-4 text-slate-600 font-medium whitespace-nowrap">
-                                                {{ $course->estimated_duration }} mins
+                                                @if ($course->estimated_duration >= 60 && $course->estimated_duration % 60 === 0)
+                                                    {{ intdiv($course->estimated_duration, 60) }} hours
+                                                @else
+                                                    {{ $course->estimated_duration }} mins
+                                                @endif
                                             </td>
                                             <td class="px-6 py-4 whitespace-nowrap">
                                                 <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">

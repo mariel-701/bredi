@@ -15,11 +15,6 @@
                     Monitor teacher participation, assessment mastery, certifications awarded, and actual classroom implementation results.
                 </p>
             </div>
-            <div class="flex items-center gap-3">
-                <a href="{{ route('trainer.courses.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 text-sm font-semibold hover:bg-slate-50 shadow-xs transition">
-                    Manage Courses &amp; Module Quizzes
-                </a>
-            </div>
         </div>
     </div>
 
@@ -135,9 +130,6 @@
                     <h2 class="text-lg font-bold text-slate-900">Teacher Assessment & Verification Log</h2>
                     <p class="text-xs text-slate-500 mt-0.5">Recorded final exam attempts and qualification status.</p>
                 </div>
-                <a href="{{ route('trainer.courses.index') }}" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700">
-                    Manage Modules &rarr;
-                </a>
             </div>
 
             @if(isset($results) && $results->count() > 0)

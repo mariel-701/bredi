@@ -20,14 +20,14 @@
     </a>
 </li>
 
-<!-- Trainer Workshops -->
+<!-- Module Management -->
 <li>
-    <a href="{{ route('trainer.workshops.index') }}"
-       class="group flex gap-x-3 rounded-xl p-2.5 text-sm font-semibold transition-colors {{ request()->routeIs('trainer.workshops.*') ? 'bg-emerald-600 text-white shadow-xs shadow-emerald-600/20' : 'text-slate-700 hover:bg-slate-100 hover:text-emerald-600' }}">
-        <svg class="h-5 w-5 shrink-0 {{ request()->routeIs('trainer.workshops.*') ? 'text-white' : 'text-slate-400 group-hover:text-emerald-600' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3M4 11h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z"/>
+    <a href="{{ route('trainer.modules.index') }}"
+       class="group flex gap-x-3 rounded-xl p-2.5 text-sm font-semibold transition-colors {{ request()->routeIs('trainer.modules.*') ? 'bg-emerald-600 text-white shadow-xs shadow-emerald-600/20' : 'text-slate-700 hover:bg-slate-100 hover:text-emerald-600' }}">
+        <svg class="h-5 w-5 shrink-0 {{ request()->routeIs('trainer.modules.*') ? 'text-white' : 'text-slate-400 group-hover:text-emerald-600' }}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16M8 6v.01M8 12v.01M8 18v.01"/>
         </svg>
-        Workshop Management
+        Manage Module
     </a>
 </li>
 

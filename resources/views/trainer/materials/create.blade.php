@@ -165,6 +165,7 @@
                                         type="file"
                                         id="file"
                                         name="file"
+                                        accept=".pdf,.pptx,.mp4,.png,.jpg,.jpeg"
                                         class="hidden"
                                         @change="fileName = $event.target.files[0]?.name || ''"
                                     >

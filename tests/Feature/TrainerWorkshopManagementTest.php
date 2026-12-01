@@ -3,6 +3,8 @@
 use App\Models\Course;
 use App\Models\User;
 use App\Models\Workshop;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 
 beforeEach(function () {
     $this->seed();
@@ -18,7 +20,7 @@ test('trainers can manage their workshops from the trainer portal', function () 
         ->assertOk()
         ->assertSee('Workshop Management')
         ->assertSee('Comprehensive Typhoon & Flood Safety Workshop')
-        ->assertSeeInOrder(['Dashboard Overview', 'Workshop Management', 'Course Management']);
+        ->assertSeeInOrder(['Dashboard Overview', 'Course Management', 'Manage Module', 'Monitoring & Reports']);
 
     $this->actingAs($trainer)
         ->get(route('trainer.workshops.create'))
@@ -145,7 +147,7 @@ test('trainers cannot publish workshops until their selected course and quizzes 
 });
 
 test('trainers can publish a ready draft workshop in one click and manage its classroom package', function () {
-    \Illuminate\Support\Facades\Storage::fake('public');
+    Storage::fake('public');
 
     $trainer = User::where('email', 'trainer@example.com')->firstOrFail();
     $course = Course::where('title', 'School Earthquake & Fire Readiness Protocol')->firstOrFail();
@@ -194,7 +196,7 @@ test('trainers can publish a ready draft workshop in one click and manage its cl
             'title' => 'Classroom Drill Guide',
             'material_type' => 'teacher_guide',
             'description' => 'Step-by-step instructions',
-            'file' => \Illuminate\Http\UploadedFile::fake()->create('drill-guide.pdf', 100, 'application/pdf'),
+            'file' => UploadedFile::fake()->create('drill-guide.pdf', 100, 'application/pdf'),
         ])
         ->assertRedirect(route('trainer.workshops.show', $workshop));
 

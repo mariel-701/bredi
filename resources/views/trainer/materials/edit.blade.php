@@ -135,9 +135,14 @@
                                 <div class="p-3.5 rounded-xl bg-emerald-50/70 border border-emerald-200/70 flex items-center justify-between text-xs">
                                     <span class="font-semibold text-emerald-900">Current Attachment:</span>
                                     @if ($material->file_path)
-                                        <a href="{{ asset('storage/' . $material->file_path) }}" target="_blank" class="font-bold text-emerald-700 hover:underline">
-                                            Open Current File &rarr;
-                                        </a>
+                                        <span class="flex items-center gap-3">
+                                            <a href="{{ route('trainer.materials.view', [$course->id, $module->id, $material->id]) }}" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-700 hover:underline">
+                                                View Current File
+                                            </a>
+                                            <a href="{{ route('trainer.materials.download', [$course->id, $module->id, $material->id]) }}" class="font-bold text-emerald-700 hover:underline">
+                                                Download
+                                            </a>
+                                        </span>
                                     @elseif ($material->external_url)
                                         <a href="{{ $material->external_url }}" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-700 hover:underline">
                                             Open Current Link &rarr;
@@ -154,7 +159,7 @@
                                     </p>
                                     <p class="text-sm font-bold text-emerald-700" x-show="fileName" x-text="'Selected: ' + fileName"></p>
                                     <p class="text-xs text-slate-400 mt-1">Leave empty to keep existing file</p>
-                                    <input type="file" id="file" name="file" class="hidden" @change="fileName = $event.target.files[0]?.name || ''">
+                                    <input type="file" id="file" name="file" accept=".pdf,.pptx,.mp4,.png,.jpg,.jpeg" class="hidden" @change="fileName = $event.target.files[0]?.name || ''">
                                 </label>
                             </div>
 

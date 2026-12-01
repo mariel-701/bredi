@@ -94,7 +94,7 @@ class ModuleQuizController extends Controller
 
         $validated['questions'] = $this->normalizeQuestions($validated['questions']);
 
-        DB::transaction(function () use ($validated, $request, $quiz, $course) {
+        DB::transaction(function () use ($validated, $request, $quiz) {
             $isPublished = $request->boolean('is_published');
             $quiz->update([
                 'title' => $validated['title'],
@@ -124,9 +124,6 @@ class ModuleQuizController extends Controller
                 }
             }
 
-            if (! $isPublished && $course->status === 'published') {
-                $course->update(['status' => 'draft']);
-            }
         });
 
         return redirect()
@@ -178,7 +175,7 @@ class ModuleQuizController extends Controller
             ? $this->parseSpreadsheet($file)
             : $this->parseCsv($file);
 
-        DB::transaction(function () use ($questions, $quiz, $course) {
+        DB::transaction(function () use ($questions, $quiz) {
             $quiz->questions()->delete();
 
             foreach ($questions as $questionIndex => $questionData) {
@@ -200,9 +197,6 @@ class ModuleQuizController extends Controller
 
             $quiz->update(['is_published' => false]);
 
-            if ($course->status === 'published') {
-                $course->update(['status' => 'draft']);
-            }
         });
 
         return redirect()

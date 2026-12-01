@@ -87,6 +87,7 @@
                                       document.getElementById('learning_objectives').value = p.learning_objectives || '';
                                       document.getElementById('target_participants').value = p.target_participants || '';
                                       document.getElementById('estimated_duration').value = p.estimated_duration || '';
+                                      document.getElementById('estimated_duration_unit').value = 'minutes';
                                   }
                               }
                           }">
@@ -304,20 +305,31 @@
                                         type="number"
                                         id="estimated_duration"
                                         name="estimated_duration"
-                                        value="{{ old('estimated_duration', 60) }}"
+                                        value="{{ old('estimated_duration', 8) }}"
                                         min="1"
                                         placeholder="60"
                                         required
                                         class="block w-full rounded-l-xl border-slate-300 text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
                                     >
-                                    <span class="inline-flex items-center px-4 rounded-r-xl border border-l-0 border-slate-300 bg-slate-50 text-slate-600 text-sm font-semibold">
-                                        Minutes
-                                    </span>
+                                    <select id="estimated_duration_unit" name="estimated_duration_unit" required
+                                        class="rounded-r-xl border border-l-0 border-slate-300 bg-slate-50 px-3 text-sm font-semibold text-slate-700 focus:border-emerald-500 focus:ring-emerald-500/20">
+                                        <option value="hours" {{ old('estimated_duration_unit', 'hours') === 'hours' ? 'selected' : '' }}>Hours</option>
+                                        <option value="minutes" {{ old('estimated_duration_unit') === 'minutes' ? 'selected' : '' }}>Minutes</option>
+                                    </select>
                                 </div>
                                 <p class="mt-1.5 text-xs text-slate-500">
-                                    Recommended: 45 to 120 minutes per course.
+                                    Courses are stored in minutes; entering hours will be converted when saved.
                                 </p>
                             </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-7 mb-6">
+                            <label class="block text-sm font-semibold text-slate-800 mb-2">Publication Status</label>
+                            <div class="inline-flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-sm font-semibold text-amber-800">
+                                <span class="h-2 w-2 rounded-full bg-amber-500"></span>
+                                Draft
+                            </div>
+                            <p class="mt-2 text-xs text-slate-500">New courses always start as drafts. Publish from the course content page when ready.</p>
                         </div>
 
                         <!-- Bottom Form Actions -->

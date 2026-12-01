@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class CourseController extends Controller
 {
@@ -38,30 +39,47 @@ class CourseController extends Controller
      */
     public function store(Request $request)
     {
+        $durationUnit = $request->input('estimated_duration_unit', 'minutes');
+
         $validated = $request->validate([
             'parent_id' => ['nullable', 'exists:courses,id'],
             'title' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
             'learning_objectives' => ['required', 'string'],
             'target_participants' => ['required', 'string'],
-            'estimated_duration' => ['required', 'integer', 'min:1'],
+            'estimated_duration' => [
+                'required',
+                'integer',
+                'min:1',
+                $durationUnit === 'hours' ? 'max:71582788' : 'max:4294967295',
+            ],
+            'estimated_duration_unit' => ['sometimes', 'required', 'in:minutes,hours'],
             'version' => ['nullable', 'string', 'max:50'],
             'copy_modules' => ['nullable', 'boolean'],
         ]);
 
-        $validated['trainer_id'] = auth()->id();
-        $validated['status'] = 'draft';
-        $validated['version'] = $validated['version'] ?? ($request->filled('parent_id') ? '2.0' : '1.0');
+        if ($durationUnit === 'hours') {
+            $validated['estimated_duration'] *= 60;
+        }
+        unset($validated['estimated_duration_unit']);
 
         $copyModules = $request->boolean('copy_modules');
         $parentId = $validated['parent_id'] ?? null;
         unset($validated['copy_modules']);
 
-        $course = Course::create($validated);
+        $parent = $parentId
+            ? Course::forTrainer()
+                ->with(['modules.materials', 'modules.quiz.questions.choices'])
+                ->findOrFail($parentId)
+            : null;
 
-        if ($parentId && $copyModules) {
-            $parent = Course::with(['modules.materials', 'modules.quiz.questions.choices'])->find($parentId);
-            if ($parent) {
+        $course = DB::transaction(function () use ($validated, $parent, $copyModules) {
+            $validated['trainer_id'] = auth()->id();
+            $validated['status'] = 'draft';
+            $validated['version'] = $validated['version'] ?? ($parent ? '2.0' : '1.0');
+            $course = Course::create($validated);
+
+            if ($parent && $copyModules) {
                 foreach ($parent->modules as $mod) {
                     $newMod = $mod->replicate(['course_id']);
                     $newMod->course_id = $course->id;
@@ -94,14 +112,14 @@ class CourseController extends Controller
                 }
             }
 
-            return redirect()
-                ->route('trainer.courses.show', $course->id)
-                ->with('success', "Sub-version {$course->version} created from {$parent->title}! Modules and quizzes have been pre-populated.");
-        }
+            return $course;
+        });
 
         return redirect()
-            ->route('trainer.modules.create', $course->id)
-            ->with('success', 'Course created! Add your first module below.');
+            ->route('trainer.courses.show', $course->id)
+            ->with('success', $parent && $copyModules
+                ? "Draft course created from {$parent->title}; its modules and quizzes are ready to review."
+                : 'Draft course created. Add modules, materials, and quizzes when ready.');
     }
 
     /**
@@ -155,16 +173,25 @@ class CourseController extends Controller
             ->with('success', 'Course updated successfully.');
     }
 
+    public function saveContent($id)
+    {
+        $course = Course::forTrainer()->findOrFail($id);
+
+        if ($course->status !== 'published') {
+            $course->update(['status' => 'draft']);
+        }
+
+        return redirect()
+            ->route('trainer.courses.show', $course->id)
+            ->with('success', $course->status === 'published'
+                ? 'Course changes saved.'
+                : 'Course content saved as a draft. Publish it when you are ready.');
+    }
+
     public function publish($id)
     {
         $course = Course::forTrainer()
             ->findOrFail($id);
-
-        if (! $course->hasReadyModuleQuizzes()) {
-            return back()->withErrors([
-                'publication' => 'Add at least one module and publish a valid quiz for every module before publishing this course.',
-            ]);
-        }
 
         $course->update(['status' => 'published']);
 
@@ -223,7 +250,7 @@ class CourseController extends Controller
         $newCourse = $course->replicate([
             'status',
         ]);
-        $newCourse->title = $cleanTitle . " (v{$nextVersion})";
+        $newCourse->title = $cleanTitle." (v{$nextVersion})";
         $newCourse->version = $nextVersion;
         $newCourse->status = 'draft';
         $newCourse->save();

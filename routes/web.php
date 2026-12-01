@@ -87,12 +87,14 @@ Route::middleware(['auth', 'role:trainer', 'trainer.password', 'verified'])->gro
     Route::get('/trainer/courses/{id}', [CourseController::class, 'show'])->name('trainer.courses.show');
     Route::get('/trainer/courses/{id}/edit', [CourseController::class, 'edit'])->name('trainer.courses.edit');
     Route::put('/trainer/courses/{id}', [CourseController::class, 'update'])->name('trainer.courses.update');
+    Route::post('/trainer/courses/{id}/save', [CourseController::class, 'saveContent'])->name('trainer.courses.save');
     Route::post('/trainer/courses/{id}/publish', [CourseController::class, 'publish'])->name('trainer.courses.publish');
     Route::post('/trainer/courses/{id}/unpublish', [CourseController::class, 'unpublish'])->name('trainer.courses.unpublish');
     Route::post('/trainer/courses/{id}/duplicate', [CourseController::class, 'duplicateVersion'])->name('trainer.courses.duplicate');
     Route::delete('/trainer/courses/{id}', [CourseController::class, 'destroy'])->name('trainer.courses.destroy');
 
     // Trainer Modules Management
+    Route::get('/trainer/modules', [ModuleController::class, 'index'])->name('trainer.modules.index');
     Route::get('/trainer/courses/{courseId}/modules/create', [ModuleController::class, 'create'])->name('trainer.modules.create');
     Route::post('/trainer/courses/{courseId}/modules', [ModuleController::class, 'store'])->name('trainer.modules.store');
     Route::get('/trainer/courses/{courseId}/modules/{moduleId}/edit', [ModuleController::class, 'edit'])->name('trainer.modules.edit');
@@ -109,6 +111,8 @@ Route::middleware(['auth', 'role:trainer', 'trainer.password', 'verified'])->gro
     Route::get('/trainer/courses/{courseId}/modules/{moduleId}/materials/{materialId}/edit', [MaterialController::class, 'edit'])->name('trainer.materials.edit');
     Route::put('/trainer/courses/{courseId}/modules/{moduleId}/materials/{materialId}', [MaterialController::class, 'update'])->name('trainer.materials.update');
     Route::delete('/trainer/courses/{courseId}/modules/{moduleId}/materials/{materialId}', [MaterialController::class, 'destroy'])->name('trainer.materials.destroy');
+    Route::get('/trainer/courses/{courseId}/modules/{moduleId}/materials/{materialId}/view', [MaterialController::class, 'viewFile'])->name('trainer.materials.view');
+    Route::get('/trainer/courses/{courseId}/modules/{moduleId}/materials/{materialId}/download', [MaterialController::class, 'download'])->name('trainer.materials.download');
 
     Route::get('/trainer/reports', function () {
         $results = TeacherAssessmentResult::all();

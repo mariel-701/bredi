@@ -229,7 +229,7 @@
                                 type="submit"
                                 class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 shadow-sm transition transform active:scale-95"
                             >
-                                <span>Save Module Changes</span>
+                                <span>Save Changes</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                                 </svg>
@@ -237,11 +237,76 @@
                         </div>
                     </form>
 
+                    <section class="space-y-5 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900">Learning Materials</h3>
+                                <p class="text-xs text-slate-500">Existing files and links assigned to this module.</p>
+                            </div>
+                            <a href="{{ route('trainer.materials.create', [$course->id, $module->id]) }}" class="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-100">
+                                + Add Material
+                            </a>
+                        </div>
+                        @forelse ($module->materials as $material)
+                            <div class="flex flex-col gap-3 rounded-xl border border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between">
+                                <div>
+                                    <p class="font-semibold text-slate-900">{{ $material->title }}</p>
+                                    <p class="mt-0.5 text-xs text-slate-500">{{ ucfirst(str_replace('_', ' ', $material->type)) }}{{ $material->description ? ' · '.$material->description : '' }}</p>
+                                </div>
+                                <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
+                                    @if ($material->external_url)
+                                        <a href="{{ $material->external_url }}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:underline">Open link</a>
+                                    @elseif ($material->file_path)
+                                        <a href="{{ route('trainer.materials.view', [$course->id, $module->id, $material->id]) }}" target="_blank" rel="noopener noreferrer" class="text-emerald-700 hover:underline">View</a>
+                                        <a href="{{ route('trainer.materials.download', [$course->id, $module->id, $material->id]) }}" class="text-emerald-700 hover:underline">Download</a>
+                                    @endif
+                                    <a href="{{ route('trainer.materials.edit', [$course->id, $module->id, $material->id]) }}" class="text-slate-700 hover:underline">Edit</a>
+                                    <form method="POST" action="{{ route('trainer.materials.destroy', [$course->id, $module->id, $material->id]) }}" onsubmit="return confirm('Delete this learning material?');">
+                                        @csrf
+                                        @method('DELETE')
+                                        <button type="submit" class="text-red-600 hover:underline">Delete</button>
+                                    </form>
+                                </div>
+                            </div>
+                        @empty
+                            <p class="rounded-xl border border-dashed border-slate-300 p-4 text-sm text-slate-500">No learning materials have been added to this module.</p>
+                        @endforelse
+                    </section>
+
+                    <section class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <div>
+                                <h3 class="text-base font-bold text-slate-900">Module Quiz</h3>
+                                @if ($module->quiz)
+                                    <p class="mt-1 text-xs text-slate-500">
+                                        {{ $module->quiz->title }} · {{ $module->quiz->questions->count() }} {{ Str::plural('question', $module->quiz->questions->count()) }} · {{ $module->quiz->is_published ? 'Published' : 'Draft' }}
+                                    </p>
+                                @else
+                                    <p class="mt-1 text-xs text-slate-500">No quiz has been added.</p>
+                                @endif
+                            </div>
+                            <a href="{{ route('trainer.modules.quiz.edit', [$course->id, $module->id]) }}" class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                                Manage Quiz
+                            </a>
+                        </div>
+                    </section>
+
                 </div>
 
                 <!-- Right Sidebar -->
                 <div class="space-y-6">
                     @include('trainer.courses._creation-steps', ['activeStep' => 2, 'course' => $course])
+
+                    @if ($course->status !== 'published')
+                        <form method="POST" action="{{ route('trainer.courses.publish', $course->id) }}" class="rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
+                            @csrf
+                            <p class="text-sm font-semibold text-emerald-950">Ready to publish this course?</p>
+                            <p class="mt-1 text-xs text-emerald-800">Publishing changes the course status; your module content is saved separately.</p>
+                            <button type="submit" class="mt-4 w-full rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700">
+                                Publish
+                            </button>
+                        </form>
+                    @endif
 
                     <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-3">
                         <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-700 flex items-center gap-2">

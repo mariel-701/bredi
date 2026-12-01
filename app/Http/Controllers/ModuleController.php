@@ -9,6 +9,16 @@ use Illuminate\Support\Facades\DB;
 
 class ModuleController extends Controller
 {
+    public function index()
+    {
+        $courses = Course::forTrainer()
+            ->with('modules')
+            ->latest()
+            ->get();
+
+        return view('trainer.modules.index', compact('courses'));
+    }
+
     public function create($courseId)
     {
         $course = Course::forTrainer()
@@ -48,9 +58,6 @@ class ModuleController extends Controller
                 'is_published' => false,
             ]);
 
-            if ($course->status === 'published') {
-                $course->update(['status' => 'draft']);
-            }
         });
 
         return redirect()
@@ -63,7 +70,8 @@ class ModuleController extends Controller
         $course = Course::forTrainer()
             ->findOrFail($courseId);
 
-        $module = Module::where('course_id', $course->id)
+        $module = Module::with(['materials', 'quiz.questions.choices'])
+            ->where('course_id', $course->id)
             ->findOrFail($moduleId);
 
         return view(
@@ -93,10 +101,6 @@ class ModuleController extends Controller
 
         $module->update($validated);
 
-        if ($course->status === 'published' && ! $course->hasReadyModuleQuizzes()) {
-            $course->update(['status' => 'draft']);
-        }
-
         return redirect()
             ->route('trainer.courses.show', $course->id)
             ->with('success', 'Module updated successfully.');
@@ -111,10 +115,6 @@ class ModuleController extends Controller
             ->findOrFail($moduleId);
 
         $module->delete();
-
-        if ($course->status === 'published' && ! $course->hasReadyModuleQuizzes()) {
-            $course->update(['status' => 'draft']);
-        }
 
         return redirect()
             ->route('trainer.courses.show', $course->id)

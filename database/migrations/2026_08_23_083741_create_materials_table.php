@@ -15,19 +15,19 @@ return new class extends Migration
             $table->id();
 
             $table->foreignId('module_id')
-                ->constained('modules')
+                ->constrained('modules')
                 ->cascadeOnDelete();
 
             $table->string('title');
 
-            $table->enum('type', [ 'pdf', 'presentation', 'video', 'image', 'external_resource' ]);
+            $table->enum('type', ['pdf', 'presentation', 'video', 'image', 'external_resource']);
 
             $table->string('file_path')->nullable();
 
             $table->string('external_url')->nullable();
 
             $table->text('description')->nullable();
-            
+
             $table->timestamps();
         });
     }
