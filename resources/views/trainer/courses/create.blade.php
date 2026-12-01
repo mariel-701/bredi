@@ -1,27 +1,27 @@
 <x-layouts.trainer>
-    <x-slot name="title">Create New Course — B-READY</x-slot>
+    <x-slot name="title">Create Course — B-READY</x-slot>
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <!-- Clean Breadcrumbs -->
                 <nav class="flex items-center gap-2 text-xs text-slate-500 mb-2">
                     <a href="{{ route('trainer.courses.index') }}" class="hover:text-emerald-600 transition font-medium">
-                        My Courses
+                        Courses
                     </a>
                     <span>/</span>
-                    <span class="text-slate-800 font-semibold">New Course</span>
+                    <span class="text-slate-800 font-semibold">Create Course</span>
                 </nav>
 
                 <div class="flex items-center gap-3">
                     <h2 class="text-2xl font-bold text-slate-900 tracking-tight">
-                        {{ __('Create New Course') }}
+                        {{ __('Create Course') }}
                     </h2>
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">
                         Draft Mode
                     </span>
                 </div>
                 <p class="text-sm text-slate-500 mt-1">
-                    Define the core curriculum details. Next, you'll add modules, materials, and quizzes.
+                    Enter the course information first. You can add modules, materials, and quizzes after this step.
                 </p>
             </div>
 
@@ -93,8 +93,11 @@
                           }">
                         @csrf
 
-                        <!-- Card 0: Curriculum Mode (Main Course vs Sub-Version) -->
-                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-7 space-y-5 mb-6">
+                        <details class="mb-6" {{ old('parent_id') ? 'open' : '' }}>
+                            <summary class="cursor-pointer rounded-xl border border-slate-200 bg-white px-5 py-4 text-sm font-semibold text-slate-700 shadow-xs hover:border-emerald-300">
+                                Optional: Create a version from an existing course
+                            </summary>
+                            <div class="mt-3 bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-7 space-y-5">
                             <div class="flex items-center gap-3 pb-3 border-b border-slate-100">
                                 <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-lg shadow-xs">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -163,7 +166,8 @@
                                     </label>
                                 </div>
                             </div>
-                        </div>
+                            </div>
+                        </details>
 
                         <!-- Card 1: Course Essentials -->
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-7 space-y-6 mb-6">
@@ -179,9 +183,8 @@
                                 </div>
                             </div>
 
-                            {{-- Course Title & Version Grid --}}
-                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                                <div class="sm:col-span-2">
+                            {{-- Course Title --}}
+                            <div>
                                     <label for="title" class="block text-sm font-semibold text-slate-800 mb-1.5">
                                         Course Title <span class="text-red-500">*</span>
                                     </label>
@@ -190,24 +193,12 @@
                                         id="title"
                                         name="title"
                                         value="{{ old('title') }}"
-                                        placeholder="e.g. Earthquake Safety & School Evacuation Protocols"
+                                        placeholder="Disaster Preparedness for Teachers"
                                         required
                                         class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 placeholder:text-slate-400 transition"
                                     >
                                 </div>
-                                <div>
-                                    <label for="version" class="block text-sm font-semibold text-slate-800 mb-1.5">
-                                        Version
-                                    </label>
-                                    <input
-                                        type="text"
-                                        id="version"
-                                        name="version"
-                                        value="{{ old('version', '1.0') }}"
-                                        placeholder="1.0"
-                                        class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 font-mono transition"
-                                    >
-                                </div>
+                                <input type="hidden" id="version" name="version" value="{{ old('version', '1.0') }}">
                             </div>
 
                             {{-- Description --}}
@@ -219,7 +210,7 @@
                                     id="description"
                                     name="description"
                                     rows="4"
-                                    placeholder="Write a concise overview of what teachers will learn, the context of the disaster scenarios, and why this training is important."
+                                    placeholder="A structured disaster preparedness training program designed to help teachers understand disaster risks and prepare appropriate classroom response strategies."
                                     required
                                     class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 placeholder:text-slate-400 transition"
                                 >{{ old('description') }}</textarea>
@@ -252,9 +243,10 @@
                                     id="learning_objectives"
                                     name="learning_objectives"
                                     rows="4"
-                                    placeholder="• Understand DepEd disaster protocols during earthquakes
-• Identify immediate classroom evacuation routes and hazard zones
-• Conduct basic student triage and post-incident headcount"
+                                    placeholder="• Understand common disaster risks.
+• Identify appropriate preparedness measures.
+• Develop classroom preparedness activities.
+• Apply disaster preparedness concepts."
                                     required
                                     class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 placeholder:text-slate-400 transition font-sans"
                                 >{{ old('learning_objectives') }}</textarea>
@@ -272,7 +264,7 @@
                                     id="target_participants"
                                     name="target_participants"
                                     rows="3"
-                                    placeholder="e.g. Public and private school K-12 teachers, School DRRM coordinators, School heads, and education staff."
+                                    placeholder="Teachers"
                                     required
                                     class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 placeholder:text-slate-400 transition"
                                 >{{ old('target_participants') }}</textarea>
@@ -307,7 +299,7 @@
                                         name="estimated_duration"
                                         value="{{ old('estimated_duration', 8) }}"
                                         min="1"
-                                        placeholder="60"
+                                        placeholder="8"
                                         required
                                         class="block w-full rounded-l-xl border-slate-300 text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
                                     >
@@ -338,7 +330,7 @@
                                 type="submit"
                                 class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 shadow-sm shadow-emerald-600/30 transition transform active:scale-95"
                             >
-                                <span>Create Course & Continue</span>
+                                <span>Create Course & Continue to Content</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                                 </svg>

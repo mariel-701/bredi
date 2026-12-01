@@ -166,7 +166,7 @@
                         </div>
                     @else
                         <div class="p-8 text-center text-sm text-slate-500">
-                            No modules found in the attached course yet. Add modules inside Course Management.
+                            No modules found in the attached course yet. Add modules inside Manage Module.
                         </div>
                     @endif
                 </div>

@@ -27,7 +27,11 @@ test('new courses default to draft', function () {
         ->assertOk()
         ->assertDontSee('name="status"', false)
         ->assertSee('Publication Status')
-        ->assertSee('Draft');
+        ->assertSee('Draft')
+        ->assertSeeInOrder(['Courses', 'Create Course'])
+        ->assertSee('Disaster Preparedness for Teachers')
+        ->assertSee('A structured disaster preparedness training program')
+        ->assertSee('Understand common disaster risks.');
 
     $response = $this->actingAs($trainer)
         ->post(route('trainer.courses.store'), [

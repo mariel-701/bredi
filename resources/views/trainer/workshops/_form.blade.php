@@ -140,7 +140,7 @@
                 @if ($courses->isEmpty())
                     <div class="mt-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 flex items-center gap-2">
                         <span>⚠️</span>
-                        <span>Create a course first in Course Management, then return here to schedule its workshop.</span>
+                        <span>Create a course first from Courses, then return here to schedule its workshop.</span>
                     </div>
                 @endif
             </div>
