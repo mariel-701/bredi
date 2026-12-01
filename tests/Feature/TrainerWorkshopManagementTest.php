@@ -20,6 +20,9 @@ test('trainers can manage their workshops from the trainer portal', function () 
         ->assertOk()
         ->assertSee('Workshop Management')
         ->assertSee('Comprehensive Typhoon & Flood Safety Workshop')
+        ->assertSee('Manage Modules')
+        ->assertSee(route('trainer.courses.show', $course->id), false)
+        ->assertDontSee('Delete this workshop')
         ->assertSeeInOrder(['Dashboard Overview', 'Courses', 'Manage Module', 'Monitoring & Reports']);
 
     $this->actingAs($trainer)

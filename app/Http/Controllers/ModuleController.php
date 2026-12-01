@@ -11,12 +11,7 @@ class ModuleController extends Controller
 {
     public function index()
     {
-        $courses = Course::forTrainer()
-            ->with('modules')
-            ->latest()
-            ->get();
-
-        return view('trainer.modules.index', compact('courses'));
+        return view('trainer.modules.index');
     }
 
     public function create($courseId)

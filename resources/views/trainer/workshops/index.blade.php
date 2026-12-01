@@ -38,7 +38,7 @@
                                 <th class="px-5 py-3.5">Schedule</th>
                                 <th class="px-5 py-3.5">Teachers</th>
                                 <th class="px-5 py-3.5">Status</th>
-                                <th class="px-5 py-3.5 text-right">Actions</th>
+                                <th class="px-5 py-3.5 text-right">Manage Modules</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-100">
@@ -62,14 +62,10 @@
                                         </span>
                                     </td>
                                     <td class="px-5 py-4">
-                                        <div class="flex items-center justify-end gap-3">
-                                            <a href="{{ route('trainer.workshops.show', $workshop) }}" class="text-xs font-semibold text-slate-700 hover:text-emerald-700">View</a>
-                                            <a href="{{ route('trainer.workshops.edit', $workshop) }}" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900">Edit</a>
-                                            <form method="POST" action="{{ route('trainer.workshops.destroy', $workshop) }}" onsubmit="return confirm('Delete this workshop?');">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="text-xs font-semibold text-rose-600 hover:text-rose-800">Delete</button>
-                                            </form>
+                                        <div class="flex justify-end">
+                                            <a href="{{ route('trainer.courses.show', $workshop->course_id) }}" class="text-xs font-semibold text-emerald-700 hover:text-emerald-900">
+                                                Manage Modules &rarr;
+                                            </a>
                                         </div>
                                     </td>
                                 </tr>

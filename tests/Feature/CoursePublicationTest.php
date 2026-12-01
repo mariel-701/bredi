@@ -138,8 +138,8 @@ test('manage modules page lists only courses accessible to the trainer', functio
     $this->actingAs($trainer)
         ->get(route('trainer.modules.index'))
         ->assertOk()
-        ->assertSee('Manage Course Modules')
-        ->assertSee($course->title);
+        ->assertSee('Manage Modules')
+        ->assertDontSee($course->title);
 });
 
 test('draft courses are hidden from teachers but visible to trainers', function () {
