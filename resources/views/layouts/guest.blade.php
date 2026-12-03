@@ -16,9 +16,9 @@
     </head>
     <body class="font-sans text-gray-900 antialiased">
         <div class="min-h-screen flex flex-col justify-center items-center px-4 py-8 bg-slate-50">
-            <div class="mb-3">
-                <a href="/" aria-label="{{ __('B-READY home') }}">
-                    <x-application-logo class="w-56 max-w-[75vw]" />
+            <div class="mb-5 flex w-full justify-center">
+                <a href="/" aria-label="{{ __('B-READY home') }}" class="flex w-full justify-center">
+                    <x-application-logo class="w-72 max-w-[85vw] sm:w-80" />
                 </a>
             </div>
 

@@ -47,8 +47,8 @@
 
                     <!-- Sidebar component for mobile -->
                     <div class="flex grow flex-col gap-y-5 overflow-y-auto bg-slate-900 px-6 pb-4">
-                        <div class="flex h-16 shrink-0 items-center gap-3">
-                            <x-application-logo class="h-12 w-16 shrink-0" />
+                        <div class="flex h-20 shrink-0 items-center justify-center">
+                            <x-application-logo class="h-16 w-auto shrink-0" />
                         </div>
                         <nav class="flex flex-1 flex-col">
                             <ul role="list" class="flex flex-1 flex-col gap-y-7">
@@ -68,9 +68,9 @@
         <aside class="hidden lg:fixed lg:inset-y-0 lg:z-40 lg:flex lg:w-72 lg:flex-col border-r border-slate-200/80 bg-white">
             <div class="flex grow flex-col gap-y-5 overflow-y-auto px-6 pb-4">
                 <!-- Branding -->
-                <div class="flex h-20 shrink-0 items-center justify-between border-b border-slate-100">
-                    <a href="{{ route('trainer.dashboard') }}" class="flex items-center gap-3">
-                        <x-application-logo class="h-14 w-[4.75rem] shrink-0" />
+                <div class="flex h-24 shrink-0 items-center justify-center border-b border-slate-100">
+                    <a href="{{ route('trainer.dashboard') }}" class="flex w-full items-center justify-center">
+                        <x-application-logo class="h-20 w-auto shrink-0" />
                     </a>
                 </div>
 
