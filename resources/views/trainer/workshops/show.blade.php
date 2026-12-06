@@ -7,7 +7,7 @@
             <div>
                 <nav class="flex items-center gap-2 text-xs text-slate-500 mb-2">
                     <a href="{{ route('trainer.workshops.index') }}" class="hover:text-emerald-600 transition font-medium">
-                        Workshop Management
+                        Workshops
                     </a>
                     <span>/</span>
                     <span class="text-slate-800 font-semibold truncate max-w-xs">{{ $workshop->title }}</span>
@@ -17,17 +17,21 @@
                     <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
                         {{ $workshop->title }}
                     </h1>
-                    @if ($workshop->status === 'published')
-                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span>
-                            Published
-                        </span>
-                    @else
-                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">
-                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                            Draft Mode
-                        </span>
-                    @endif
+                    @php
+                        [$statusBadgeClass, $statusDotClass] = match ($workshop->status) {
+                            'published' => ['bg-emerald-100 text-emerald-800 border-emerald-200', 'bg-emerald-600'],
+                            'ongoing' => ['bg-blue-100 text-blue-800 border-blue-200', 'bg-blue-600'],
+                            'unpublished' => ['bg-slate-100 text-slate-700 border-slate-200', 'bg-slate-500'],
+                            'completed' => ['bg-indigo-100 text-indigo-800 border-indigo-200', 'bg-indigo-600'],
+                            'cancelled' => ['bg-rose-100 text-rose-800 border-rose-200', 'bg-rose-600'],
+                            default => ['bg-amber-100 text-amber-800 border-amber-200', 'bg-amber-500'],
+                        };
+                        $statusLabel = $workshop->status === 'draft' ? 'Draft Mode' : ucfirst($workshop->status);
+                    @endphp
+                    <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-semibold border {{ $statusBadgeClass }}">
+                        <span class="w-1.5 h-1.5 rounded-full {{ $statusDotClass }}"></span>
+                        {{ $statusLabel }}
+                    </span>
                 </div>
                 <p class="text-sm text-slate-500 mt-1 max-w-2xl">
                     {{ $workshop->description ?: 'No workshop description provided yet.' }}
@@ -46,7 +50,7 @@
                     Back to Workshops
                 </a>
 
-                @if ($workshop->status !== 'published' && $canPublish)
+                @if (! in_array($workshop->status, ['published', 'ongoing'], true) && $canPublish)
                     <form method="POST" action="{{ route('trainer.workshops.publish', $workshop) }}">
                         @csrf
                         <button type="submit"
@@ -55,6 +59,17 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                             </svg>
                             Publish Workshop
+                        </button>
+                    </form>
+                @endif
+
+                @if (in_array($workshop->status, ['published', 'ongoing'], true))
+                    <form method="POST" action="{{ route('trainer.workshops.unpublish', $workshop) }}"
+                          onsubmit="return confirm('Unpublish this workshop? Existing participant and training records will be preserved.');">
+                        @csrf
+                        <button type="submit"
+                            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50 shadow-sm transition">
+                            Unpublish Workshop
                         </button>
                     </form>
                 @endif
@@ -71,6 +86,11 @@
             </div>
         </div>
     </div>
+
+    @include('trainer.workshops._navigation', [
+        'workshop' => $workshop,
+        'activeTab' => request()->query('section', 'overview'),
+    ])
 
     <!-- Main Content -->
     <div class="w-full px-4 sm:px-6 lg:px-8 mt-6 space-y-6">
@@ -109,7 +129,7 @@
             <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
                 <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Course Curriculum</span>
                 <div class="mt-2 flex items-baseline gap-2">
-                    <span class="text-3xl font-extrabold text-slate-900">{{ $workshop->course?->modules?->count() ?? 0 }}</span>
+                    <span class="text-3xl font-extrabold text-slate-900">{{ $modules->count() }}</span>
                     <span class="text-xs font-medium text-emerald-700 font-semibold">Included modules</span>
                 </div>
             </div>
@@ -121,7 +141,7 @@
             <div class="lg:col-span-2 space-y-6">
 
                 <!-- Course & Modules Section -->
-                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+                <div id="course-content" class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
                     <div class="px-6 py-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h2 class="text-base font-bold text-slate-900">Attached Course &amp; Modules</h2>
@@ -131,19 +151,19 @@
                             </p>
                         </div>
                         @if ($workshop->course)
-                            <a href="{{ route('trainer.courses.show', $workshop->course->id) }}" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700">
+                            <a href="{{ route('trainer.courses.show', ['id' => $workshop->course->id, 'workshop_id' => $workshop->id]) }}" class="text-xs font-semibold text-emerald-600 hover:text-emerald-700">
                                 Manage Course Modules →
                             </a>
                         @endif
                     </div>
 
-                    @if ($workshop->course && $workshop->course->modules->isNotEmpty())
+                    @if ($modules->isNotEmpty())
                         <div class="divide-y divide-slate-100">
-                            @foreach ($workshop->course->modules->sortBy('sequence') as $module)
+                            @foreach ($modules as $module)
                                 <div class="px-6 py-4 flex items-center justify-between gap-4 hover:bg-slate-50/60 transition">
                                     <div class="flex items-center gap-3.5">
                                         <span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-700 font-bold text-xs flex items-center justify-center shrink-0">
-                                            {{ $module->sequence }}
+                                            {{ data_get($module, 'pivot.sequence') ?? $module->sequence }}
                                         </span>
                                         <div>
                                             <div class="text-sm font-semibold text-slate-900">{{ $module->title }}</div>
@@ -166,7 +186,7 @@
                         </div>
                     @else
                         <div class="p-8 text-center text-sm text-slate-500">
-                            No modules found in the attached course yet. Add modules inside Manage Module.
+                            No modules are assigned to this workshop yet.
                         </div>
                     @endif
                 </div>
@@ -175,7 +195,7 @@
                 @php
                     $pkg = $workshop->classroomPackage;
                 @endphp
-                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
+                <div id="classroom-package" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                     <div class="px-6 py-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <div class="flex items-center gap-2">
@@ -293,12 +313,39 @@
                 </div>
 
                 <!-- Enrolled Teachers Roster -->
-                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+                <div id="participants" class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
                     <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
                         <div>
                             <h2 class="text-base font-bold text-slate-900">Registered Teachers</h2>
                             <p class="text-xs text-slate-500 mt-0.5">Teachers who registered for this workshop session.</p>
                         </div>
+                    </div>
+
+                    <div class="border-b border-slate-100 px-6 py-4">
+                        <form method="POST" action="{{ route('trainer.workshops.participants.store', $workshop) }}"
+                              class="flex flex-col gap-3 sm:flex-row sm:items-end">
+                            @csrf
+                            <div class="flex-1">
+                                <label for="participant_teacher_id" class="mb-1 block text-xs font-semibold text-slate-700">
+                                    Invite an existing teacher
+                                </label>
+                                <select id="participant_teacher_id" name="teacher_id" required
+                                        class="block w-full rounded-xl border-slate-300 text-sm focus:border-emerald-500 focus:ring-emerald-500/20"
+                                        {{ $availableTeachers->isEmpty() ? 'disabled' : '' }}>
+                                    <option value="">
+                                        {{ $availableTeachers->isEmpty() ? 'All active teachers are already invited or enrolled' : 'Select a teacher' }}
+                                    </option>
+                                    @foreach ($availableTeachers as $teacher)
+                                        <option value="{{ $teacher->id }}">{{ $teacher->name }} — {{ $teacher->email }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <button type="submit"
+                                    class="rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-50"
+                                    {{ $availableTeachers->isEmpty() ? 'disabled' : '' }}>
+                                Invite Teacher
+                            </button>
+                        </form>
                     </div>
 
                     @if ($workshop->workshopTeachers->isEmpty())
@@ -352,10 +399,15 @@
                 <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-4">
                     <h3 class="text-sm font-bold text-slate-900">Publication Readiness</h3>
 
-                    @if ($workshop->status === 'published')
+                    @if (in_array($workshop->status, ['published', 'ongoing'], true))
                         <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900">
                             <p class="font-bold">Workshop is Live</p>
                             <p class="mt-1">Teachers can view and register for this workshop before the deadline.</p>
+                        </div>
+                    @elseif ($workshop->status === 'unpublished')
+                        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-800">
+                            <p class="font-bold">Workshop is Unpublished</p>
+                            <p class="mt-1">Existing participant and training records are preserved.</p>
                         </div>
                     @elseif ($canPublish)
                         <div class="p-3.5 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900">
@@ -370,7 +422,7 @@
                     @endif
 
                     <div class="pt-2 border-t border-slate-100 flex flex-col gap-2">
-                        @if ($workshop->status !== 'published' && $canPublish)
+                        @if (! in_array($workshop->status, ['published', 'ongoing'], true) && $canPublish)
                             <form method="POST" action="{{ route('trainer.workshops.publish', $workshop) }}">
                                 @csrf
                                 <button type="submit" class="w-full text-center px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 shadow-sm transition">
@@ -382,7 +434,7 @@
                             Edit Workshop &amp; Change Status
                         </a>
                         @if ($workshop->course)
-                            <a href="{{ route('trainer.courses.show', $workshop->course->id) }}" class="w-full text-center px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50 transition">
+                            <a href="{{ route('trainer.courses.show', ['id' => $workshop->course->id, 'workshop_id' => $workshop->id]) }}" class="w-full text-center px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 text-xs font-semibold hover:bg-slate-50 transition">
                                 Go to Course Content
                             </a>
                         @endif

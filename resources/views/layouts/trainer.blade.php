@@ -46,7 +46,7 @@
                     </div>
 
                     <!-- Sidebar component for mobile -->
-                    <div class="flex grow flex-col gap-y-5 overflow-y-auto bg-slate-900 px-6 pb-4">
+                    <div class="flex grow flex-col gap-y-5 overflow-y-auto bg-white px-6 pb-4">
                         <div class="flex h-16 shrink-0 items-center gap-3">
                             <x-application-logo class="h-12 w-16 shrink-0" />
                         </div>
@@ -54,7 +54,7 @@
                             <ul role="list" class="flex flex-1 flex-col gap-y-7">
                                 <li>
                                     <ul role="list" class="-mx-2 space-y-1">
-                                        @include('layouts.trainer-nav-links')
+                                        @include('layouts.trainer-nav-links', ['sidebarInstance' => 'mobile'])
                                     </ul>
                                 </li>
                             </ul>
@@ -79,7 +79,7 @@
                     <ul role="list" class="flex flex-1 flex-col gap-y-7">
                         <li>
                             <ul role="list" class="-mx-2 space-y-1.5">
-                                @include('layouts.trainer-nav-links')
+                                @include('layouts.trainer-nav-links', ['sidebarInstance' => 'desktop'])
                             </ul>
                         </li>
                     </ul>

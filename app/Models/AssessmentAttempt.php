@@ -13,6 +13,7 @@ class AssessmentAttempt extends Model
         'assessment_id',
         'workshop_id',
         'teacher_id',
+        'user_id',
         'attempt_number',
         'score',
         'percentage',
@@ -20,6 +21,17 @@ class AssessmentAttempt extends Model
         'started_at',
         'submitted_at',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (self $attempt) {
+            if (empty($attempt->user_id) && ! empty($attempt->teacher_id)) {
+                $attempt->user_id = $attempt->teacher_id;
+            } elseif (empty($attempt->teacher_id) && ! empty($attempt->user_id)) {
+                $attempt->teacher_id = $attempt->user_id;
+            }
+        });
+    }
 
     protected function casts(): array
     {

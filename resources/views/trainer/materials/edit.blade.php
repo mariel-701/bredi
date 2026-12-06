@@ -1,13 +1,31 @@
 <x-layouts.trainer>
+    @php
+        $materialRoute = [
+            'courseId' => $course->id,
+            'moduleId' => $module->id,
+            'materialId' => $material->id,
+        ];
+        if ($workshop) {
+            $materialRoute['workshop_id'] = $workshop->id;
+        }
+    @endphp
     <x-slot name="title">Edit Material — B-READY</x-slot>
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <nav class="flex items-center gap-2 text-xs text-slate-500 mb-2">
-                    <a href="{{ route('trainer.courses.show', $course->id) }}" class="hover:text-emerald-600 transition font-medium truncate max-w-xs">
-                        {{ $course->title }}
-                    </a>
+                    @if ($workshop)
+                        <a href="{{ route('trainer.workshops.index') }}" class="hover:text-emerald-600 transition font-medium">Workshops</a>
+                        <span>/</span>
+                        <a href="{{ route('trainer.workshops.show', $workshop) }}" class="hover:text-emerald-600 transition font-medium truncate max-w-xs">{{ $workshop->title }}</a>
+                    @else
+                        <a href="{{ route('trainer.courses.show', $course->id) }}" class="hover:text-emerald-600 transition font-medium truncate max-w-xs">{{ $course->title }}</a>
+                    @endif
                     <span>/</span>
+                    @if ($workshop)
+                        <a href="{{ route('trainer.workshops.materials.index', $workshop) }}" class="hover:text-emerald-600 transition font-medium">Learning Materials</a>
+                        <span>/</span>
+                    @endif
                     <span class="text-slate-600 truncate max-w-xs">Module {{ $module->sequence }}</span>
                     <span>/</span>
                     <span class="text-slate-800 font-semibold">Edit Material</span>
@@ -23,7 +41,7 @@
 
             <div class="flex items-center gap-2">
                 <a
-                    href="{{ route('trainer.courses.show', $course->id) }}"
+                    href="{{ $workshop ? route('trainer.workshops.materials.index', $workshop) : route('trainer.courses.show', $course->id) }}"
                     class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-sm"
                 >
                     <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -55,6 +73,9 @@
                     <form method="POST" action="{{ route('trainer.materials.update', [$course->id, $module->id, $material->id]) }}" enctype="multipart/form-data" class="space-y-6" x-data="{ fileName: '' }">
                         @csrf
                         @method('PUT')
+                        @if ($workshop)
+                            <input type="hidden" name="workshop_id" value="{{ $workshop->id }}">
+                        @endif
 
                         <!-- Card 1: Material Details -->
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-7 space-y-6">
@@ -136,10 +157,10 @@
                                     <span class="font-semibold text-emerald-900">Current Attachment:</span>
                                     @if ($material->file_path)
                                         <span class="flex items-center gap-3">
-                                            <a href="{{ route('trainer.materials.view', [$course->id, $module->id, $material->id]) }}" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-700 hover:underline">
+                                            <a href="{{ route('trainer.materials.view', $materialRoute) }}" target="_blank" rel="noopener noreferrer" class="font-bold text-emerald-700 hover:underline">
                                                 View Current File
                                             </a>
-                                            <a href="{{ route('trainer.materials.download', [$course->id, $module->id, $material->id]) }}" class="font-bold text-emerald-700 hover:underline">
+                                            <a href="{{ route('trainer.materials.download', $materialRoute) }}" class="font-bold text-emerald-700 hover:underline">
                                                 Download
                                             </a>
                                         </span>
@@ -177,7 +198,7 @@
                         </div>
 
                         <div class="flex items-center justify-between gap-4 pt-2">
-                            <a href="{{ route('trainer.courses.show', $course->id) }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-xs">
+                            <a href="{{ $workshop ? route('trainer.workshops.materials.index', $workshop) : route('trainer.courses.show', $course->id) }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-xs">
                                 Cancel &amp; Return
                             </a>
                             <button type="submit" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 shadow-sm transition">

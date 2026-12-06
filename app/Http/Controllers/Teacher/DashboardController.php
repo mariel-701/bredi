@@ -26,7 +26,6 @@ class DashboardController extends Controller
         $enrollments = WorkshopTeacher::where(function ($q) use ($teacher) {
             $q->where('teacher_id', $teacher->id)->orWhere('user_id', $teacher->id);
         })
-            ->whereHas('workshop.course', fn ($query) => $query->published())
             ->with(['workshop.course.modules', 'workshop.trainer', 'workshop.classroomPackage'])
             ->get();
 
@@ -88,7 +87,7 @@ class DashboardController extends Controller
                 ->pluck('module_id')
                 ->toArray();
 
-            $completedCount = count($completedModuleIds);
+            $completedCount = $modules->whereIn('id', $completedModuleIds)->count();
             $percentage = $totalModules > 0 ? round(($completedCount / $totalModules) * 100) : 0;
 
             // Find next module to work on
@@ -111,6 +110,9 @@ class DashboardController extends Controller
                 'completed_modules' => $completedCount,
                 'progress_percentage' => $percentage,
                 'next_module' => $nextModule,
+                'next_module_sequence' => $nextModule
+                    ? (data_get($nextModule, 'pivot.sequence') ?? $nextModule->sequence)
+                    : null,
                 'has_certificate' => $hasCertificate,
                 'is_completed' => $enrollment->status === 'completed' || $hasCertificate,
             ];
@@ -127,7 +129,6 @@ class DashboardController extends Controller
 
         // Available upcoming published workshops (not yet enrolled & registration deadline open)
         $availableWorkshops = Workshop::whereIn('status', ['published', 'ongoing'])
-            ->whereHas('course', fn ($query) => $query->published())
             ->whereNotIn('id', $enrolledWorkshopIds)
             ->where(function ($q) {
                 $q->whereNull('registration_deadline')

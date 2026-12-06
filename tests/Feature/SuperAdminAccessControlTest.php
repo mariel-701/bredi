@@ -98,7 +98,7 @@ test('super admin can manage users, assign roles, and grant permissions', functi
     $this->actingAs($admin)->get(route('admin.users.index'))
         ->assertOk()
         ->assertSee('System User Directory')
-        ->assertSee('adminbready@gmail.com');
+    ->assertDontSee('adminbready@gmail.com');
 
     // 2. Create a new user with specific permissions
     $postResponse = $this->actingAs($admin)->post(route('admin.users.store'), [
@@ -143,6 +143,25 @@ test('super admin can manage users, assign roles, and grant permissions', functi
         ->assertRedirect(route('admin.users.index'));
 
     expect(User::where('email', 'custom.trainer@example.com')->exists())->toBeFalse();
+});
+
+test('super admin user directory displays formatted names instead of email addresses', function () {
+    $admin = User::where('email', 'adminbready@gmail.com')->firstOrFail();
+    $user = User::factory()->create([
+        'name' => 'Maria Santos',
+        'first_name' => 'Maria',
+        'middle_initial' => 'A.',
+        'last_name' => 'Santos',
+        'suffix' => 'Jr.',
+        'email' => 'maria.santos@example.com',
+        'role' => 'teacher',
+    ]);
+
+    $this->actingAs($admin)
+        ->get(route('admin.users.index'))
+        ->assertOk()
+        ->assertSee('Santos, Maria A. Jr.')
+        ->assertDontSee($user->email);
 });
 
 test('super admin can view permissions matrix and platform oversight pages', function () {

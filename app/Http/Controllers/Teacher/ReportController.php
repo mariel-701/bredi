@@ -50,7 +50,7 @@ class ReportController extends Controller
                 ->pluck('module_id')
                 ->toArray();
 
-            $completedCount = count($completedModuleIds);
+            $completedCount = $modules->whereIn('id', $completedModuleIds)->count();
             $percentage = $totalModules > 0 ? round(($completedCount / $totalModules) * 100) : 0;
 
             $nextModule = $modules->first(function ($mod) use ($completedModuleIds) {
@@ -70,6 +70,9 @@ class ReportController extends Controller
                 'completed_modules' => $completedCount,
                 'progress_percentage' => $percentage,
                 'next_module' => $nextModule,
+                'next_module_sequence' => $nextModule
+                    ? (data_get($nextModule, 'pivot.sequence') ?? $nextModule->sequence)
+                    : null,
                 'certification' => $certification,
                 'status' => $enrollment->status,
                 'is_completed' => $enrollment->status === 'completed' || $certification !== null,

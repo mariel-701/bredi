@@ -32,7 +32,7 @@ return new class extends Migration
 
             $table->dateTime('registration_deadline');
 
-            $table->enum('status', [ 'draft', 'published', 'ongoing', 'completed', 'cancelled]'])->default('draft');
+            $table->enum('status', ['draft', 'published', 'unpublished', 'ongoing', 'completed', 'cancelled'])->default('draft');
             
             $table->timestamps();
         });

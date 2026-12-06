@@ -20,10 +20,6 @@ class ModulePolicy
             return false;
         }
 
-        if (! $workshop->courseIsPublished()) {
-            return false;
-        }
-
         // Must be enrolled in workshop
         $isEnrolled = WorkshopTeacher::where('workshop_id', $workshop->id)
             ->where(function ($q) use ($user) {
@@ -37,7 +33,7 @@ class ModulePolicy
         }
 
         // Retrieve ordered sequence of modules for this workshop
-        $orderedModules = $workshop->ordered_modules->sortBy('sequence')->values();
+        $orderedModules = $workshop->ordered_modules->values();
         $currentIndex = $orderedModules->search(fn($m) => $m->id === $module->id);
 
         if ($currentIndex === false) {
@@ -45,7 +41,7 @@ class ModulePolicy
         }
 
         // First module in sequence (Index 0) is always unlocked for enrolled teachers
-        if ($currentIndex === 0 || $module->sequence <= 1) {
+        if ($currentIndex === 0) {
             return true;
         }
 

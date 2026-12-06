@@ -18,7 +18,11 @@ class ClassroomPackagePolicy
             return false;
         }
 
-        if (! $package->workshop || ! $package->workshop->courseIsPublished()) {
+        if (! $package->workshop) {
+            return false;
+        }
+
+        if (! $package->is_published) {
             return false;
         }
 
@@ -41,6 +45,7 @@ class ClassroomPackagePolicy
             $q->where('teacher_id', $user->id)->orWhere('user_id', $user->id);
         })
             ->where('workshop_id', $package->workshop_id)
+            ->where('status', 'approved')
             ->exists();
     }
 

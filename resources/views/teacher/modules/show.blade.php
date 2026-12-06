@@ -1,5 +1,5 @@
 <x-dynamic-component component="layouts.teacher">
-    <x-slot name="title">Module {{ $module->sequence }}: {{ $module->title }}</x-slot>
+    <x-slot name="title">Module {{ $currentModuleSequence }}: {{ $module->title }}</x-slot>
 
     <!-- Header Banner (Full Width) -->
     <div class="bg-white border-b border-slate-200/80">
@@ -10,9 +10,9 @@
                         {{ $workshop->title }}
                     </a>
                     <span>/</span>
-                    <span class="text-slate-800 font-semibold">Module {{ $module->sequence }}</span>
+                    <span class="text-slate-800 font-semibold">Module {{ $currentModuleSequence }}</span>
                 </nav>
-                <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Module {{ $module->sequence }}: {{ $module->title }}</h1>
+                <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Module {{ $currentModuleSequence }}: {{ $module->title }}</h1>
             </div>
             <div>
                 <a href="{{ route('teacher.workshops.show', $workshop) }}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-xs">
@@ -56,7 +56,7 @@
                         <p class="text-xs text-slate-500">Modules unlock strictly in sequential order.</p>
                     </div>
                     <div class="text-xs font-semibold text-slate-500">
-                        Module <span class="text-slate-800 font-bold">{{ $module->sequence }}</span> of <span class="text-slate-800 font-bold">{{ $moduleNav->count() }}</span>
+                        Module <span class="text-slate-800 font-bold">{{ $currentModuleSequence }}</span> of <span class="text-slate-800 font-bold">{{ $moduleNav->count() }}</span>
                     </div>
                 </div>
 
@@ -143,7 +143,7 @@
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
                         <div class="flex items-center gap-2">
                             <span class="inline-block text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-md px-2.5 py-1">
-                                Sequence {{ $module->sequence }}
+                                Sequence {{ $currentModuleSequence }}
                             </span>
                             <span class="text-xs text-slate-500 font-medium">Estimated: {{ $module->estimated_duration ?? '30' }} Minutes</span>
                         </div>
@@ -1198,7 +1198,7 @@
                         @if ($previousModule)
                             <a href="{{ route('teacher.learning.module', [$workshop, $previousModule]) }}"
                                class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 px-3 py-2 rounded-xl hover:bg-slate-100 transition-colors">
-                                &larr; Previous: Module {{ $previousModule->sequence }}
+                                &larr; Previous: Module {{ $previousModuleSequence }}
                             </a>
                         @else
                             <span class="text-xs text-slate-400">First Module</span>
@@ -1210,7 +1210,7 @@
                             @if ($nextModule)
                                 <a href="{{ route('teacher.learning.module', [$workshop, $nextModule]) }}"
                                    class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white px-5 py-2.5 transition-colors shadow-xs">
-                                    Next: Module {{ $nextModule->sequence }} &rarr;
+                                    Next: Module {{ $nextModuleSequence }} &rarr;
                                 </a>
                             @else
                                 <a href="{{ route('teacher.assessments.final', $workshop) }}"

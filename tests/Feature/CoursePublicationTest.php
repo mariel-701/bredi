@@ -3,6 +3,7 @@
 use App\Models\Course;
 use App\Models\User;
 use App\Models\Workshop;
+use App\Models\WorkshopTeacher;
 
 beforeEach(function () {
     $this->seed();
@@ -27,7 +28,11 @@ test('new courses default to draft', function () {
         ->assertOk()
         ->assertDontSee('name="status"', false)
         ->assertSee('Publication Status')
-        ->assertSee('Draft')
+        ->assertSee('name="publication_action"', false)
+        ->assertSee('value="save"', false)
+        ->assertSee('value="publish"', false)
+        ->assertSee('>Save</span>', false)
+        ->assertSee('>Publish</span>', false)
         ->assertSeeInOrder(['Courses', 'Create Course'])
         ->assertSee('Disaster Preparedness for Teachers')
         ->assertSee('A structured disaster preparedness training program')
@@ -54,9 +59,118 @@ test('new courses default to draft', function () {
     ]);
 
     $this->actingAs($trainer)
+        ->get(route('trainer.courses.index'))
+        ->assertOk()
+        ->assertSee('Course without a status')
+        ->assertSee('Draft');
+
+    $this->actingAs($trainer)
+        ->get(route('trainer.courses.edit', $createdCourse->id))
+        ->assertOk()
+        ->assertSee('Course without a status');
+
+    $courseCount = Course::count();
+    $this->actingAs($trainer)
+        ->put(route('trainer.courses.update', $createdCourse->id), [
+            'title' => 'Updated saved course',
+            'description' => 'Updated description',
+            'learning_objectives' => 'Updated objectives',
+            'target_participants' => 'Teachers',
+            'estimated_duration' => 60,
+        ])
+        ->assertRedirect(route('trainer.courses.show', $createdCourse->id));
+
+    expect(Course::count())->toBe($courseCount);
+    $this->assertDatabaseHas('courses', [
+        'id' => $createdCourse->id,
+        'title' => 'Updated saved course',
+        'status' => 'draft',
+    ]);
+
+    $this->actingAs($trainer)
         ->get(route('trainer.courses.show', $createdCourse->id))
         ->assertOk()
         ->assertSee('Publish');
+});
+
+test('trainers can publish a course directly from the create form', function () {
+    $trainer = User::where('email', 'trainer@example.com')->firstOrFail();
+
+    $response = $this->actingAs($trainer)
+        ->post(route('trainer.courses.store'), [
+            'title' => 'Published from course form',
+            'description' => 'Course description',
+            'learning_objectives' => 'Course objectives',
+            'target_participants' => 'Teachers',
+            'estimated_duration' => 8,
+            'estimated_duration_unit' => 'hours',
+            'publication_action' => 'publish',
+        ]);
+
+    $course = Course::where('title', 'Published from course form')->firstOrFail();
+
+    $response->assertRedirect(route('trainer.courses.show', $course->id));
+    $this->assertDatabaseHas('courses', [
+        'id' => $course->id,
+        'estimated_duration' => 480,
+        'status' => 'published',
+    ]);
+
+    $this->actingAs($trainer)
+        ->get(route('trainer.courses.index'))
+        ->assertOk()
+        ->assertSee('Published from course form')
+        ->assertSee('Published');
+});
+
+test('course creation validates required course information and publication action', function () {
+    $trainer = User::where('email', 'trainer@example.com')->firstOrFail();
+
+    $this->actingAs($trainer)
+        ->from(route('trainer.courses.create'))
+        ->post(route('trainer.courses.store'), [
+            'title' => '',
+            'description' => 'Course description',
+            'learning_objectives' => 'Course objectives',
+            'target_participants' => 'Teachers',
+            'estimated_duration' => 0,
+            'estimated_duration_unit' => 'hours',
+            'publication_action' => 'publish-now',
+        ])
+        ->assertRedirect(route('trainer.courses.create'))
+        ->assertSessionHasErrors(['title', 'estimated_duration', 'publication_action']);
+
+    expect(Course::where('title', '')->exists())->toBeFalse();
+});
+
+test('create course page loads existing materials without requiring a material sequence column', function () {
+    $trainer = User::where('email', 'trainer@example.com')->firstOrFail();
+    $course = Course::create([
+        'trainer_id' => $trainer->id,
+        'title' => 'Course with materials',
+        'description' => 'Course description',
+        'learning_objectives' => 'Course objectives',
+        'target_participants' => 'Teachers',
+        'estimated_duration' => 60,
+    ]);
+    $module = $course->modules()->create([
+        'title' => 'Preparedness Basics',
+        'description' => 'Module description',
+        'learning_objectives' => 'Module objectives',
+        'estimated_duration' => 30,
+        'sequence' => 1,
+        'is_required' => true,
+    ]);
+    $module->materials()->create([
+        'title' => 'Preparedness Guide',
+        'type' => 'pdf',
+        'description' => 'Course reference material',
+    ]);
+
+    $this->actingAs($trainer)
+        ->get(route('trainer.courses.create'))
+        ->assertOk()
+        ->assertSee('Create Course');
 });
 
 test('trainers can publish a draft course explicitly and see unpublish only after publication', function () {
@@ -89,7 +203,7 @@ test('trainers can publish a draft course explicitly and see unpublish only afte
     $this->assertDatabaseHas('courses', ['id' => $course->id, 'status' => 'unpublished']);
 });
 
-test('course creation converts entered hours to minutes and ignores submitted publication status', function () {
+test('course creation converts entered hours to minutes and keeps saved courses as drafts', function () {
     $trainer = User::where('email', 'trainer@example.com')->firstOrFail();
 
     $response = $this->actingAs($trainer)
@@ -131,18 +245,24 @@ test('course creation converts entered hours to minutes and ignores submitted pu
     $this->assertDatabaseHas('courses', ['id' => $course->id, 'status' => 'published']);
 });
 
-test('manage modules page lists only courses accessible to the trainer', function () {
+test('trainer navigation shows course content under its workshop instead of as a top-level link', function () {
     $trainer = User::where('email', 'trainer@example.com')->firstOrFail();
     $course = Course::forTrainer($trainer)->firstOrFail();
+    $workshop = Workshop::where('course_id', $course->id)->firstOrFail();
 
     $this->actingAs($trainer)
         ->get(route('trainer.modules.index'))
         ->assertOk()
         ->assertSee('Manage Modules')
-        ->assertDontSee($course->title);
+        ->assertSee($course->title)
+        ->assertSee(route('trainer.courses.show', [
+            'id' => $course->id,
+            'workshop_id' => $workshop->id,
+        ]), false)
+        ->assertDontSee('href="'.route('trainer.courses.index').'"', false);
 });
 
-test('draft courses are hidden from teachers but visible to trainers', function () {
+test('published workshops remain available to teachers when their course is a draft', function () {
     $course = Course::where('title', 'School Earthquake & Fire Readiness Protocol')->firstOrFail();
     $course->update(['status' => 'draft']);
 
@@ -153,11 +273,29 @@ test('draft courses are hidden from teachers but visible to trainers', function 
     $this->actingAs($teacher)
         ->get(route('teacher.workshops.index'))
         ->assertOk()
-        ->assertDontSee($workshop->title);
+        ->assertSee($workshop->title);
 
     $this->actingAs($teacher)
         ->get(route('teacher.workshops.show', $workshop))
-        ->assertForbidden();
+        ->assertOk()
+        ->assertSee($workshop->title);
+
+    WorkshopTeacher::create([
+        'workshop_id' => $workshop->id,
+        'teacher_id' => $teacher->id,
+        'status' => 'registered',
+        'joined_at' => now(),
+    ]);
+
+    $this->actingAs($teacher)
+        ->get(route('teacher.workshops.my'))
+        ->assertOk()
+        ->assertSee($workshop->title);
+
+    $this->actingAs($teacher)
+        ->get(route('teacher.dashboard'))
+        ->assertOk()
+        ->assertSee($workshop->title);
 
     $this->actingAs($trainer)
         ->get(route('trainer.courses.index'))

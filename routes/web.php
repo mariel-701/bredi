@@ -20,6 +20,10 @@ use App\Http\Controllers\Teacher\LearningController;
 use App\Http\Controllers\Teacher\ReportController;
 use App\Http\Controllers\Teacher\WorkshopController;
 use App\Http\Controllers\Trainer\CertificateApprovalController;
+use App\Http\Controllers\Trainer\AssessmentController as TrainerAssessmentController;
+use App\Http\Controllers\Trainer\TrainingMonitorController;
+use App\Http\Controllers\Trainer\ClassroomImplementationController;
+use App\Http\Controllers\Trainer\ReportController as TrainerReportController;
 use App\Http\Controllers\Trainer\WorkshopController as TrainerWorkshopController;
 use App\Http\Controllers\TrainerController;
 use App\Models\AssessmentAttempt;
@@ -73,6 +77,22 @@ Route::middleware(['auth', 'role:trainer', 'trainer.password', 'verified'])->gro
         ->names('trainer.workshops');
     Route::post('/trainer/workshops/{workshop}/publish', [TrainerWorkshopController::class, 'publish'])
         ->name('trainer.workshops.publish');
+    Route::post('/trainer/workshops/{workshop}/unpublish', [TrainerWorkshopController::class, 'unpublish'])
+        ->name('trainer.workshops.unpublish');
+    Route::post('/trainer/workshops/{workshop}/participants', [TrainerWorkshopController::class, 'registerParticipant'])
+        ->name('trainer.workshops.participants.store');
+    Route::get('/trainer/workshops/{workshop}/materials', [MaterialController::class, 'forWorkshop'])
+        ->name('trainer.workshops.materials.index');
+    Route::get('/trainer/workshops/{workshop}/progress', [TrainingMonitorController::class, 'progress'])
+        ->name('trainer.workshops.progress');
+    Route::get('/trainer/workshops/{workshop}/assessment', [TrainerAssessmentController::class, 'edit'])
+        ->name('trainer.workshops.assessment.edit');
+    Route::put('/trainer/workshops/{workshop}/assessment', [TrainerAssessmentController::class, 'update'])
+        ->name('trainer.workshops.assessment.update');
+    Route::get('/trainer/classroom-implementations', [ClassroomImplementationController::class, 'index'])
+        ->name('trainer.implementations.index');
+    Route::get('/trainer/classroom-implementations/{implementation}', [ClassroomImplementationController::class, 'show'])
+        ->name('trainer.implementations.show');
     Route::post('/trainer/workshops/{workshop}/package', [TrainerWorkshopController::class, 'savePackage'])
         ->name('trainer.workshops.package.save');
     Route::post('/trainer/workshops/{workshop}/package/materials', [TrainerWorkshopController::class, 'storePackageMaterial'])
@@ -114,36 +134,20 @@ Route::middleware(['auth', 'role:trainer', 'trainer.password', 'verified'])->gro
     Route::get('/trainer/courses/{courseId}/modules/{moduleId}/materials/{materialId}/view', [MaterialController::class, 'viewFile'])->name('trainer.materials.view');
     Route::get('/trainer/courses/{courseId}/modules/{moduleId}/materials/{materialId}/download', [MaterialController::class, 'download'])->name('trainer.materials.download');
 
-    Route::get('/trainer/reports', function () {
-        $results = TeacherAssessmentResult::all();
-        $totalTakers = $results->count();
-        $passedCount = $results->where('is_passed', true)->count();
-        $passingRate = $totalTakers > 0 ? round(($passedCount / $totalTakers) * 100, 1) : 0;
-        $pendingCertificates = Certification::where('status', 'pending')
-            ->with(['teacher', 'workshop'])
-            ->latest('certified_at')
-            ->get();
-        $moduleQuizAttempts = AssessmentAttempt::whereHas('assessment.module.course', function ($query) {
-            $query->where('trainer_id', auth()->id());
-        })
-            ->with([
-                'teacher',
-                'assessment.module.course',
-                'answers.question.choices',
-                'answers.choice',
-            ])
-            ->latest('submitted_at')
-            ->get();
-
-        return view('trainer.reports', compact(
-            'results',
-            'totalTakers',
-            'passedCount',
-            'passingRate',
-            'pendingCertificates',
-            'moduleQuizAttempts'
-        ));
-    })->name('trainer.reports');
+    Route::get('/trainer/reports', [TrainerReportController::class, 'index'])
+        ->name('trainer.reports');
+    Route::get('/trainer/reports/{type}', [TrainerReportController::class, 'show'])
+        ->whereIn('type', [
+            'enrollment',
+            'participation',
+            'progress',
+            'assessments',
+            'completion',
+            'certifications',
+            'classroom',
+            'student-outcomes',
+        ])
+        ->name('trainer.reports.show');
 });
 
 Route::middleware(['auth', 'trainer.password', 'verified', 'role:trainer,admin'])->group(function () {

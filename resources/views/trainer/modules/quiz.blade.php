@@ -1,12 +1,29 @@
 <x-layouts.trainer>
+    @php
+        $courseRoute = ['id' => $course->id];
+        $moduleRoute = ['courseId' => $course->id, 'moduleId' => $module->id];
+        if ($workshop) {
+            $courseRoute['workshop_id'] = $workshop->id;
+            $moduleRoute['workshop_id'] = $workshop->id;
+        }
+        $coursePageUrl = $workshop && (int) $workshop->course_id !== (int) $course->id
+            ? route('trainer.workshops.show', $workshop)
+            : route('trainer.courses.show', $courseRoute);
+    @endphp
     <x-slot name="title">Module Quiz — B-READY</x-slot>
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <nav class="flex items-center gap-2 text-xs text-slate-500 mb-2">
-                    <a href="{{ route('trainer.courses.show', $course->id) }}" class="hover:text-emerald-600 transition font-medium truncate max-w-xs">
-                        {{ $course->title }}
-                    </a>
+                    @if ($workshop)
+                        <a href="{{ route('trainer.workshops.index') }}" class="hover:text-emerald-600 transition font-medium">Workshops</a>
+                        <span>/</span>
+                        <a href="{{ route('trainer.workshops.show', $workshop) }}" class="hover:text-emerald-600 transition font-medium truncate max-w-xs">{{ $workshop->title }}</a>
+                        <span>/</span>
+                        <span class="text-slate-600">Learning Modules</span>
+                    @else
+                        <a href="{{ route('trainer.courses.show', $course->id) }}" class="hover:text-emerald-600 transition font-medium truncate max-w-xs">{{ $course->title }}</a>
+                    @endif
                     <span>/</span>
                     <span class="text-slate-600">Module {{ $module->sequence }}</span>
                     <span>/</span>
@@ -34,7 +51,7 @@
 
             <div class="flex items-center gap-2">
                 <a
-                    href="{{ route('trainer.courses.show', $course->id) }}"
+                    href="{{ $coursePageUrl }}"
                     class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-sm"
                 >
                     <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -79,15 +96,18 @@
                 </div>
 
                 <div class="flex flex-wrap items-end gap-3">
-                    <a href="{{ route('trainer.modules.quiz.template', [$course->id, $module->id]) }}"
+                    <a href="{{ route('trainer.modules.quiz.template', $moduleRoute) }}"
                         class="inline-flex items-center rounded-xl border border-emerald-300 bg-white px-4 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 transition shadow-sm">
                         Download Excel template
                     </a>
 
                     <form method="POST" enctype="multipart/form-data"
-                        action="{{ route('trainer.modules.quiz.import', [$course->id, $module->id]) }}"
+                        action="{{ route('trainer.modules.quiz.import', $moduleRoute) }}"
                         class="flex flex-wrap items-end gap-3">
                         @csrf
+                        @if ($workshop)
+                            <input type="hidden" name="workshop_id" value="{{ $workshop->id }}">
+                        @endif
                         <div>
                             <label for="quiz_file" class="block text-xs font-semibold text-slate-700">Quiz file (.csv or .xlsx, max 5 MB)</label>
                             <input id="quiz_file" type="file" name="quiz_file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required
@@ -107,9 +127,12 @@
             </section>
 
             <!-- Manual Quiz Form -->
-            <form method="POST" action="{{ route('trainer.modules.quiz.update', [$course->id, $module->id]) }}" class="space-y-6">
+            <form method="POST" action="{{ route('trainer.modules.quiz.update', $moduleRoute) }}" class="space-y-6">
                 @csrf
                 @method('PUT')
+                @if ($workshop)
+                    <input type="hidden" name="workshop_id" value="{{ $workshop->id }}">
+                @endif
 
                 <!-- Quiz Settings Card -->
                 <section class="space-y-5 rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-xs">
@@ -254,7 +277,7 @@
                     </label>
 
                     <div class="flex flex-wrap items-center gap-3">
-                        <a href="{{ route('trainer.courses.show', $course->id) }}" class="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">Cancel</a>
+                        <a href="{{ $coursePageUrl }}" class="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 transition">Cancel</a>
                         <button type="submit" class="rounded-xl bg-emerald-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 shadow-sm shadow-emerald-600/30 transition">Save quiz</button>
                     </div>
                 </section>

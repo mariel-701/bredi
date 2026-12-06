@@ -11,6 +11,7 @@ class ClassroomImplementation extends Model
 
     protected $fillable = [
         'teacher_id',
+        'user_id',
         'workshop_id',
         'classroom_package_id',
         'implementation_date',
@@ -23,6 +24,17 @@ class ClassroomImplementation extends Model
         'remarks',
         'supporting_record',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (self $implementation) {
+            if (empty($implementation->user_id) && ! empty($implementation->teacher_id)) {
+                $implementation->user_id = $implementation->teacher_id;
+            } elseif (empty($implementation->teacher_id) && ! empty($implementation->user_id)) {
+                $implementation->teacher_id = $implementation->user_id;
+            }
+        });
+    }
 
     protected function casts(): array
     {

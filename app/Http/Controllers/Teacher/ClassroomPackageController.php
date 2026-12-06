@@ -37,7 +37,7 @@ class ClassroomPackageController extends Controller
         $accessibleWorkshopIds = $enrolledWorkshopIds->merge($certifiedWorkshopIds)->unique();
 
         $packages = ClassroomPackage::whereIn('workshop_id', $accessibleWorkshopIds)
-            ->whereHas('workshop.course', fn ($query) => $query->published())
+            ->where('is_published', true)
             ->with(['workshop.trainer', 'materials'])
             ->get();
 

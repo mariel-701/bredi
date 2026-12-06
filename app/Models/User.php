@@ -56,6 +56,24 @@ class User extends Authenticatable
         ];
     }
 
+    public function formattedName(): string
+    {
+        $lastName = trim((string) $this->last_name);
+        $firstName = trim((string) $this->first_name);
+        $name = implode(', ', array_filter([$lastName, $firstName], fn ($part) => $part !== ''));
+        $additionalParts = array_filter([
+            trim((string) $this->middle_initial),
+            trim((string) $this->suffix),
+        ], fn ($part) => $part !== '');
+
+        $formattedName = trim(implode(' ', array_filter([
+            $name,
+            implode(' ', $additionalParts),
+        ], fn ($part) => $part !== '')));
+
+        return $formattedName !== '' ? $formattedName : $this->name;
+    }
+
     /**
      * Courses created by this DRR Trainer.
      */

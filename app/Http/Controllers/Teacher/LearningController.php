@@ -45,8 +45,8 @@ class LearningController extends Controller
 
         Gate::authorize('view', [$module, $workshop]);
 
-        $workshop->load(['trainer', 'course.modules.materials']);
-        $allModules = $workshop->ordered_modules->sortBy('sequence')->values();
+        $workshop->load(['trainer', 'course.modules.materials', 'modules.materials']);
+        $allModules = $workshop->ordered_modules->values();
 
         // Progress records for all modules in this workshop
         $progressList = ModuleProgress::where('workshop_id', $workshop->id)
@@ -90,11 +90,8 @@ class LearningController extends Controller
             $isInProgress = $prog && $prog->status === 'in_progress';
             $progressPercentage = $prog ? (int) $prog->progress : ($isCompleted ? 100 : 0);
 
-            // Strict Sequencing Rule:
-            // Module 0 (or sequence <= 1) is unlocked.
-            // For index > 0, preceding module (N-1) must have status == 'completed'
             $isUnlocked = false;
-            if ($index === 0 || $mod->sequence <= 1) {
+            if ($index === 0) {
                 $isUnlocked = true;
             } else {
                 $precedingModule = $allModules->get($index - 1);
@@ -104,7 +101,7 @@ class LearningController extends Controller
             return (object) [
                 'id' => $mod->id,
                 'title' => $mod->title,
-                'sequence' => $mod->sequence,
+                'sequence' => data_get($mod, 'pivot.sequence') ?? $mod->sequence,
                 'duration' => $mod->estimated_duration ?? 30,
                 'is_current' => $isCurrent,
                 'is_unlocked' => $isUnlocked,
@@ -116,8 +113,16 @@ class LearningController extends Controller
 
         // Determine Next and Previous modules in workshop sequence
         $currentIndex = $allModules->search(fn ($m) => $m->id === $module->id);
+        $currentModule = $currentIndex !== false ? $allModules->get($currentIndex) : null;
+        $currentModuleSequence = data_get($currentModule, 'pivot.sequence') ?? $module->sequence;
         $previousModule = ($currentIndex !== false && $currentIndex > 0) ? $allModules->get($currentIndex - 1) : null;
         $nextModule = ($currentIndex !== false && $currentIndex < $allModules->count() - 1) ? $allModules->get($currentIndex + 1) : null;
+        $previousModuleSequence = $previousModule
+            ? (data_get($previousModule, 'pivot.sequence') ?? $previousModule->sequence)
+            : null;
+        $nextModuleSequence = $nextModule
+            ? (data_get($nextModule, 'pivot.sequence') ?? $nextModule->sequence)
+            : null;
 
         // Check if all modules are completed
         $totalRequired = $allModules->where('is_required', true)->count();
@@ -170,9 +175,12 @@ class LearningController extends Controller
             'workshop',
             'module',
             'moduleNav',
+            'currentModuleSequence',
             'currentProgress',
             'previousModule',
+            'previousModuleSequence',
             'nextModule',
+            'nextModuleSequence',
             'allCompleted',
             'assessment',
             'questions',
@@ -241,14 +249,23 @@ class LearningController extends Controller
             return redirect()->away($material->external_url);
         }
 
-        if ($material->file_path && Storage::disk('public')->exists($material->file_path)) {
+        $materialDisk = null;
+        if ($material->file_path) {
+            if (Storage::disk('local')->exists($material->file_path)) {
+                $materialDisk = 'local';
+            } elseif (Storage::disk('public')->exists($material->file_path)) {
+                $materialDisk = 'public';
+            }
+        }
+
+        if ($materialDisk) {
             $ext = pathinfo($material->file_path, PATHINFO_EXTENSION);
             $downloadName = trim(preg_replace('/[^A-Za-z0-9_\-\. ]/', '', $material->title)) ?: 'training-material';
             if ($ext && ! str_ends_with(strtolower($downloadName), '.' . strtolower($ext))) {
                 $downloadName .= '.' . $ext;
             }
 
-            return Storage::disk('public')->download($material->file_path, $downloadName);
+            return Storage::disk($materialDisk)->download($material->file_path, $downloadName);
         }
 
         return back()->with(

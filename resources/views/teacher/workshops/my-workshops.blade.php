@@ -97,7 +97,7 @@
                                 @if ($item->next_module)
                                     <a href="{{ route('teacher.learning.module', [$item->workshop, $item->next_module]) }}"
                                        class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-xl transition-colors shadow-xs">
-                                        {{ $item->completed_modules === 0 ? 'Start Module ' . $item->next_module->sequence : 'Resume Module ' . $item->next_module->sequence }} &rarr;
+                                        {{ $item->completed_modules === 0 ? 'Start Module ' . $item->next_module_sequence : 'Resume Module ' . $item->next_module_sequence }} &rarr;
                                     </a>
                                 @else
                                     @if ($item->workshop->assessment?->module_id)

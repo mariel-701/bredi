@@ -239,10 +239,15 @@
                         @if ($workshop->status !== 'published' && $workshop->status !== 'ongoing')
                             <option value="draft" @selected(old('status', $workshop?->status ?? 'draft') === 'draft')>Draft (Hidden from Teachers)</option>
                         @endif
+                        @if ($workshop->status === 'unpublished')
+                            <option value="unpublished" @selected(old('status', $workshop?->status) === 'unpublished')>Unpublished (Hidden, Records Preserved)</option>
+                        @endif
+                        @if ($workshop->status === 'ongoing')
+                            <option value="ongoing" @selected(old('status', $workshop?->status) === 'ongoing')>Ongoing (Already Live)</option>
+                        @endif
                         <option
                             value="published"
-                            @disabled(! $courses->firstWhere('id', (int) old('course_id', $workshop?->course_id))?->workshop_publishable)
-                            @selected(old('status', $workshop?->status) === 'published' || $workshop?->status === 'ongoing')
+                            @selected(old('status', $workshop?->status) === 'published')
                         >
                             Published (Open for Registration)
                         </option>

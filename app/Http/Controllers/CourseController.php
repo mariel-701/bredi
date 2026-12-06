@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Course;
+use App\Models\Workshop;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -56,7 +57,12 @@ class CourseController extends Controller
             'estimated_duration_unit' => ['sometimes', 'required', 'in:minutes,hours'],
             'version' => ['nullable', 'string', 'max:50'],
             'copy_modules' => ['nullable', 'boolean'],
+            'publication_action' => ['sometimes', 'required', 'in:save,publish'],
         ]);
+
+        $publicationAction = $validated['publication_action'] ?? 'save';
+        unset($validated['publication_action']);
+        $validated['status'] = $publicationAction === 'publish' ? 'published' : 'draft';
 
         if ($durationUnit === 'hours') {
             $validated['estimated_duration'] *= 60;
@@ -75,7 +81,6 @@ class CourseController extends Controller
 
         $course = DB::transaction(function () use ($validated, $parent, $copyModules) {
             $validated['trainer_id'] = auth()->id();
-            $validated['status'] = 'draft';
             $validated['version'] = $validated['version'] ?? ($parent ? '2.0' : '1.0');
             $course = Course::create($validated);
 
@@ -117,32 +122,55 @@ class CourseController extends Controller
 
         return redirect()
             ->route('trainer.courses.show', $course->id)
-            ->with('success', $parent && $copyModules
-                ? "Draft course created from {$parent->title}; its modules and quizzes are ready to review."
-                : 'Draft course created. Add modules, materials, and quizzes when ready.');
+            ->with('success', $publicationAction === 'publish'
+                ? 'Course created and published successfully.'
+                : ($parent && $copyModules
+                    ? "Course saved from {$parent->title}; its modules and quizzes are ready to review."
+                    : 'Course saved as a draft. You can continue editing it or publish it when ready.'));
     }
 
     /**
      * Display a specific course.
      */
-    public function show($id)
+    public function show(Request $request, $id)
     {
         $course = Course::forTrainer()
             ->with(['workshops', 'modules.materials', 'modules.quiz.questions.choices'])
             ->findOrFail($id);
+        $workshop = $this->resolveWorkshopContext($request, $course);
+        $modules = $course->modules;
 
-        return view('trainer.courses.show', compact('course'));
+        if ($workshop) {
+            $workshop->setRelation('course', $course);
+            $workshop->load([
+                'workshopModules.module.course',
+                'workshopModules.module.materials',
+                'workshopModules.module.quiz.questions.choices',
+                'modules.course',
+                'modules.materials',
+                'modules.quiz.questions.choices',
+            ]);
+            $trainerIds = array_map('intval', $request->user()->accessibleTrainerIds());
+            $modules = $workshop->ordered_modules
+                ->filter(fn ($module) => $module->course
+                    && in_array((int) $module->course->trainer_id, $trainerIds, true))
+                ->unique('id')
+                ->values();
+        }
+
+        return view('trainer.courses.show', compact('course', 'workshop', 'modules'));
     }
 
     /**
      * Show the Edit Course form.
      */
-    public function edit($id)
+    public function edit(Request $request, $id)
     {
         $course = Course::forTrainer()
             ->findOrFail($id);
+        $workshop = $this->resolveWorkshopContext($request, $course);
 
-        return view('trainer.courses.edit', compact('course'));
+        return view('trainer.courses.edit', compact('course', 'workshop'));
     }
 
     /**
@@ -152,6 +180,7 @@ class CourseController extends Controller
     {
         $course = Course::forTrainer()
             ->findOrFail($id);
+        $workshop = $this->resolveWorkshopContext($request, $course);
 
         $validated = $request->validate([
             'title' => ['required', 'string', 'max:255'],
@@ -168,53 +197,51 @@ class CourseController extends Controller
 
         $course->update($validated);
 
-        return redirect()
-            ->route('trainer.courses.show', $course->id)
+        return $this->courseDestination($course, $workshop)
             ->with('success', 'Course updated successfully.');
     }
 
-    public function saveContent($id)
+    public function saveContent(Request $request, $id)
     {
         $course = Course::forTrainer()->findOrFail($id);
+        $workshop = $this->resolveWorkshopContext($request, $course);
 
         if ($course->status !== 'published') {
             $course->update(['status' => 'draft']);
         }
 
-        return redirect()
-            ->route('trainer.courses.show', $course->id)
+        return $this->courseDestination($course, $workshop)
             ->with('success', $course->status === 'published'
                 ? 'Course changes saved.'
                 : 'Course content saved as a draft. Publish it when you are ready.');
     }
 
-    public function publish($id)
+    public function publish(Request $request, $id)
     {
         $course = Course::forTrainer()
             ->findOrFail($id);
+        $workshop = $this->resolveWorkshopContext($request, $course);
 
         $course->update(['status' => 'published']);
 
-        return redirect()
-            ->route('trainer.courses.show', $course->id)
+        return $this->courseDestination($course, $workshop)
             ->with('success', 'Course published successfully.');
     }
 
-    public function unpublish($id)
+    public function unpublish(Request $request, $id)
     {
         $course = Course::forTrainer()
             ->findOrFail($id);
+        $workshop = $this->resolveWorkshopContext($request, $course);
 
         if ($course->status !== 'published') {
-            return redirect()
-                ->route('trainer.courses.show', $course->id)
+            return $this->courseDestination($course, $workshop)
                 ->withErrors(['publication' => 'Only a published course can be unpublished.']);
         }
 
         $course->update(['status' => 'unpublished']);
 
-        return redirect()
-            ->route('trainer.courses.show', $course->id)
+        return $this->courseDestination($course, $workshop)
             ->with('success', 'Course unpublished successfully.');
     }
 
@@ -225,6 +252,21 @@ class CourseController extends Controller
     {
         $course = Course::forTrainer()
             ->findOrFail($id);
+
+        $hasWorkshopReferences = $course->workshops()->exists()
+            || $course->modules()
+                ->where(function ($query) {
+                    $query->whereHas('workshopModules')
+                        ->orWhereHas('progress')
+                        ->orWhereHas('assessments.attempts');
+                })
+                ->exists();
+
+        if ($hasWorkshopReferences) {
+            return back()->withErrors([
+                'course' => 'This course is linked to workshop content or learner records and cannot be deleted.',
+            ]);
+        }
 
         $course->delete();
 
@@ -288,5 +330,26 @@ class CourseController extends Controller
 
         return redirect()->route('trainer.courses.show', $newCourse->id)
             ->with('success', "Created {$newCourse->title} draft! The original Version {$course->version} remains safe, intact, and untouched.");
+    }
+
+    private function resolveWorkshopContext(Request $request, Course $course): ?Workshop
+    {
+        $workshopId = $request->input('workshop_id');
+        if (! $workshopId) {
+            return null;
+        }
+
+        $workshop = Workshop::forTrainer($request->user())->findOrFail($workshopId);
+        abort_unless((int) $workshop->course_id === (int) $course->id, 404);
+
+        return $workshop;
+    }
+
+    private function courseDestination(Course $course, ?Workshop $workshop)
+    {
+        return redirect()->route('trainer.courses.show', array_filter([
+            'id' => $course->id,
+            'workshop_id' => $workshop?->id,
+        ], fn ($value) => $value !== null));
     }
 }

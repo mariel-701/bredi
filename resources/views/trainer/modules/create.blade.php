@@ -4,9 +4,13 @@
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
                 <nav class="flex items-center gap-2 text-xs text-slate-500 mb-2">
-                    <a href="{{ route('trainer.courses.show', $course->id) }}" class="hover:text-emerald-600 transition font-medium truncate max-w-xs">
-                        {{ $course->title }}
-                    </a>
+                    @if ($workshop)
+                        <a href="{{ route('trainer.workshops.index') }}" class="hover:text-emerald-600 transition font-medium">Workshops</a>
+                        <span>/</span>
+                        <a href="{{ route('trainer.workshops.show', $workshop) }}" class="hover:text-emerald-600 transition font-medium truncate max-w-xs">{{ $workshop->title }}</a>
+                    @else
+                        <a href="{{ route('trainer.courses.show', $course->id) }}" class="hover:text-emerald-600 transition font-medium truncate max-w-xs">{{ $course->title }}</a>
+                    @endif
                     <span>/</span>
                     <span class="text-slate-800 font-semibold">Add Module</span>
                 </nav>
@@ -26,7 +30,7 @@
 
             <div class="flex items-center gap-2">
                 <a
-                    href="{{ route('trainer.courses.show', $course->id) }}"
+                    href="{{ $workshop ? route('trainer.courses.show', ['id' => $course->id, 'workshop_id' => $workshop->id]) : route('trainer.courses.show', $course->id) }}"
                     class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-400 transition shadow-sm"
                 >
                     <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -66,6 +70,9 @@
 
                     <form method="POST" action="{{ route('trainer.modules.store', $course->id) }}" class="space-y-6">
                         @csrf
+                        @if ($workshop)
+                            <input type="hidden" name="workshop_id" value="{{ $workshop->id }}">
+                        @endif
 
                         <!-- Card 1: Module Essentials -->
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-7 space-y-6">
@@ -217,7 +224,7 @@
                         <!-- Bottom Actions -->
                         <div class="flex items-center justify-between gap-4 pt-2">
                             <a
-                                href="{{ route('trainer.courses.show', $course->id) }}"
+                                href="{{ $workshop ? route('trainer.courses.show', ['id' => $course->id, 'workshop_id' => $workshop->id]) : route('trainer.courses.show', $course->id) }}"
                                 class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-xs"
                             >
                                 <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -16,6 +16,7 @@ class Module extends Model
         'learning_objectives',
         'estimated_duration',
         'sequence',
+        'is_required',
     ];
 
     /**
@@ -32,7 +33,7 @@ class Module extends Model
     public function materials()
     {
         return $this->hasMany(Material::class, 'module_id')
-            ->orderBy('sequence');
+            ->orderBy('id');
     }
 
     public function assessments()

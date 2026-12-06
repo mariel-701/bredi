@@ -22,7 +22,7 @@ class AssessmentPolicy
         }
 
         $workshop ??= $assessment->workshop;
-        if (! $workshop || ! $workshop->courseIsPublished()) {
+        if (! $workshop) {
             return false;
         }
 
@@ -92,7 +92,7 @@ class AssessmentPolicy
         }
 
         if ($assessment->module_id) {
-            $modules = $workshop->ordered_modules->sortBy('sequence')->values();
+            $modules = $workshop->ordered_modules->values();
             $moduleIndex = $modules->search(
                 fn ($module) => (int) $module->id === (int) $assessment->module_id
             );
@@ -126,6 +126,10 @@ class AssessmentPolicy
         // Unlocking Rule: Evaluate if all required modules for the workshop have status == 'completed' (100% completion)
         $modules = $workshop->ordered_modules;
         $requiredModules = $modules->where('is_required', true);
+
+        if ($modules->isEmpty()) {
+            return false;
+        }
 
         if ($requiredModules->isEmpty()) {
             return true;

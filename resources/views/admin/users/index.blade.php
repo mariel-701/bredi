@@ -163,8 +163,7 @@
                                             {{ strtoupper(substr($user->name, 0, 1)) }}
                                         </span>
                                         <div class="min-w-0">
-                                            <a href="{{ route('admin.users.edit', $user) }}" class="font-bold text-slate-900 hover:text-emerald-700 hover:underline transition truncate block">{{ $user->name }}</a>
-                                            <p class="text-[11px] text-slate-500 truncate">{{ $user->email }}</p>
+                                            <a href="{{ route('admin.users.edit', $user) }}" class="font-bold text-slate-900 hover:text-emerald-700 hover:underline transition truncate block">{{ $user->formattedName() }}</a>
                                         </div>
                                     </div>
                                 </td>

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use App\Models\Module;
+use App\Models\Workshop;
 use App\Services\ModuleQuizSpreadsheetService;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
@@ -12,10 +13,11 @@ use Illuminate\Validation\ValidationException;
 
 class ModuleQuizController extends Controller
 {
-    public function edit(int $courseId, int $moduleId)
+    public function edit(Request $request, int $courseId, int $moduleId)
     {
         $course = Course::forTrainer()->findOrFail($courseId);
         $module = Module::where('course_id', $course->id)->findOrFail($moduleId);
+        $workshop = $this->resolveWorkshopContext($request, $module);
         $quiz = $module->quiz()->with('questions.choices')->firstOrFail();
 
         $questionData = old('questions');
@@ -59,13 +61,14 @@ class ModuleQuizController extends Controller
             }
         }
 
-        return view('trainer.modules.quiz', compact('course', 'module', 'quiz', 'questionData'));
+        return view('trainer.modules.quiz', compact('course', 'module', 'quiz', 'questionData', 'workshop'));
     }
 
     public function update(Request $request, int $courseId, int $moduleId)
     {
         $course = Course::forTrainer()->findOrFail($courseId);
         $module = Module::where('course_id', $course->id)->findOrFail($moduleId);
+        $workshop = $this->resolveWorkshopContext($request, $module);
         $quiz = $module->quiz()->firstOrFail();
 
         if ($quiz->attempts()->exists()) {
@@ -126,17 +129,17 @@ class ModuleQuizController extends Controller
 
         });
 
-        return redirect()
-            ->route('trainer.courses.show', $course->id)
+        return $this->courseDestination($course, $workshop)
             ->with('success', $quiz->is_published
                 ? 'Module quiz saved and published.'
                 : 'Module quiz saved as a draft.');
     }
 
-    public function downloadTemplate(int $courseId, int $moduleId)
+    public function downloadTemplate(Request $request, int $courseId, int $moduleId)
     {
-        Course::forTrainer()->findOrFail($courseId)
-            ->modules()->findOrFail($moduleId);
+        $course = Course::forTrainer()->findOrFail($courseId);
+        $module = $course->modules()->findOrFail($moduleId);
+        $this->resolveWorkshopContext($request, $module);
 
         $workbook = app(ModuleQuizSpreadsheetService::class)->createTemplate();
 
@@ -150,6 +153,7 @@ class ModuleQuizController extends Controller
     {
         $course = Course::forTrainer()->findOrFail($courseId);
         $module = $course->modules()->findOrFail($moduleId);
+        $workshop = $this->resolveWorkshopContext($request, $module);
         $quiz = $module->quiz()->firstOrFail();
 
         if ($quiz->attempts()->exists()) {
@@ -200,8 +204,40 @@ class ModuleQuizController extends Controller
         });
 
         return redirect()
-            ->route('trainer.modules.quiz.edit', [$course->id, $module->id])
+            ->route('trainer.modules.quiz.edit', array_filter([
+                'courseId' => $course->id,
+                'moduleId' => $module->id,
+                'workshop_id' => $workshop?->id,
+            ], fn ($value) => $value !== null))
             ->with('success', count($questions).' quiz question(s) imported. Review the quiz and publish it when ready.');
+    }
+
+    private function resolveWorkshopContext(Request $request, Module $module): ?Workshop
+    {
+        $workshopId = $request->input('workshop_id');
+        if (! $workshopId) {
+            return null;
+        }
+
+        $workshop = Workshop::forTrainer($request->user())->findOrFail($workshopId);
+        abort_unless(
+            $workshop->ordered_modules->contains(fn (Module $assignedModule) => (int) $assignedModule->id === (int) $module->id),
+            404
+        );
+
+        return $workshop;
+    }
+
+    private function courseDestination(Course $course, ?Workshop $workshop)
+    {
+        if ($workshop && (int) $workshop->course_id !== (int) $course->id) {
+            return redirect()->route('trainer.workshops.show', $workshop);
+        }
+
+        return redirect()->route('trainer.courses.show', array_filter([
+            'id' => $course->id,
+            'workshop_id' => $workshop?->id,
+        ], fn ($value) => $value !== null));
     }
 
     /**

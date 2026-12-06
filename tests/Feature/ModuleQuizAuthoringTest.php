@@ -226,6 +226,7 @@ test('trainers can view and update module details from the edit page', function 
         'id' => $module->id,
         'title' => 'Updated Seismic Fundamentals',
         'estimated_duration' => 35,
+        'is_required' => 1,
     ]);
 });
 
@@ -248,7 +249,7 @@ test('adding a module does not change a published course status', function () {
 });
 
 test('trainers can upload, view, download, and delete module PDF materials', function () {
-    Storage::fake('public');
+    Storage::fake('local');
     $trainer = User::where('email', 'trainer@example.com')->firstOrFail();
     $module = Module::where('title', 'Fundamentals of Seismic Hazards & School Risk Assessment')->firstOrFail();
 
@@ -261,7 +262,7 @@ test('trainers can upload, view, download, and delete module PDF materials', fun
         ->assertRedirect(route('trainer.courses.show', $module->course_id));
 
     $material = Material::where('title', 'Preparedness Guide')->firstOrFail();
-    Storage::disk('public')->assertExists($material->file_path);
+    Storage::disk('local')->assertExists($material->file_path);
 
     $this->actingAs($trainer)
         ->get(route('trainer.materials.view', [$module->course_id, $module->id, $material->id]))
@@ -275,5 +276,5 @@ test('trainers can upload, view, download, and delete module PDF materials', fun
         ->delete(route('trainer.materials.destroy', [$module->course_id, $module->id, $material->id]))
         ->assertRedirect(route('trainer.courses.show', $module->course_id));
 
-    Storage::disk('public')->assertMissing($material->file_path);
+    Storage::disk('local')->assertMissing($material->file_path);
 });

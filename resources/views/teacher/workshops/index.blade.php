@@ -67,7 +67,7 @@
                     @php
                         $isEnrolled = in_array($workshop->id, $enrolledWorkshopIds);
                         $deadlinePassed = $workshop->registration_deadline && now()->isAfter($workshop->registration_deadline);
-                        $modules = $workshop->course ? $workshop->course->modules->sortBy('sequence') : collect();
+                        $modules = $workshop->ordered_modules;
                         $modulesCount = $modules->count();
                     @endphp
 
@@ -113,7 +113,7 @@
                                         @foreach ($modules->take(3) as $mod)
                                             <li class="text-xs text-slate-700 flex items-center gap-1.5 truncate">
                                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0"></span>
-                                                <span class="truncate">{{ $mod->sequence }}. {{ $mod->title }}</span>
+                                                <span class="truncate">{{ data_get($mod, 'pivot.sequence') ?? $mod->sequence }}. {{ $mod->title }}</span>
                                             </li>
                                         @endforeach
                                         @if ($modulesCount > 3)

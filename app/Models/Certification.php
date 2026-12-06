@@ -11,6 +11,7 @@ class Certification extends Model
 
     protected $fillable = [
         'teacher_id',
+        'user_id',
         'workshop_id',
         'assessment_attempt_id',
         'certificate_number',
@@ -21,6 +22,17 @@ class Certification extends Model
         'approved_by',
         'approved_at',
     ];
+
+    protected static function booted(): void
+    {
+        static::saving(function (self $certification) {
+            if (empty($certification->user_id) && ! empty($certification->teacher_id)) {
+                $certification->user_id = $certification->teacher_id;
+            } elseif (empty($certification->teacher_id) && ! empty($certification->user_id)) {
+                $certification->teacher_id = $certification->user_id;
+            }
+        });
+    }
 
     protected function casts(): array
     {

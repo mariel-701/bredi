@@ -148,7 +148,7 @@
                                 @if ($item->next_module)
                                     <a href="{{ route('teacher.learning.module', [$item->workshop, $item->next_module]) }}"
                                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-colors">
-                                        Resume Module {{ $item->next_module->sequence }} &rarr;
+                                        Resume Module {{ $item->next_module_sequence }} &rarr;
                                     </a>
                                 @else
                                     <a href="{{ route('teacher.workshops.show', $item->workshop) }}"

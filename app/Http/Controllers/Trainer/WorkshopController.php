@@ -6,7 +6,9 @@ use App\Http\Controllers\Controller;
 use App\Models\ClassroomMaterial;
 use App\Models\ClassroomPackage;
 use App\Models\Course;
+use App\Models\User;
 use App\Models\Workshop;
+use App\Models\WorkshopTeacher;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -32,14 +34,32 @@ class WorkshopController extends Controller
 
         $workshop->load([
             'course.modules.quiz.questions',
+            'modules.quiz.questions',
             'workshopTeachers.teacher',
             'certifications.teacher',
             'classroomPackage.materials',
         ]);
 
-        $canPublish = $workshop->course ? $this->canPublishWorkshopFor($workshop->course) : false;
+        $modules = $workshop->ordered_modules->unique('id')->values();
+        $canPublish = $modules->isNotEmpty();
+        $enrolledTeacherIds = $workshop->workshopTeachers()
+            ->whereIn('status', ['invited', 'registered', 'enrolled', 'completed'])
+            ->pluck('teacher_id')
+            ->merge(
+                $workshop->workshopTeachers()
+                    ->whereIn('status', ['invited', 'registered', 'enrolled', 'completed'])
+                    ->whereNotNull('user_id')
+                    ->pluck('user_id')
+            )
+            ->unique()
+            ->values();
+        $availableTeachers = User::where('role', 'teacher')
+            ->where('is_active', true)
+            ->whereNotIn('id', $enrolledTeacherIds)
+            ->orderBy('name')
+            ->get();
 
-        return view('trainer.workshops.show', compact('workshop', 'canPublish'));
+        return view('trainer.workshops.show', compact('workshop', 'modules', 'canPublish', 'availableTeachers'));
     }
 
     public function create(): View
@@ -64,7 +84,7 @@ class WorkshopController extends Controller
         $status = $validated['status'] ?? 'draft';
         if ($status === 'published' && ! $this->canPublishWorkshopFor($course)) {
             return back()->withInput()->withErrors([
-                'status' => 'Publish the selected course and complete and publish its module quizzes before publishing the workshop.',
+                'status' => 'Select a course that has at least one learning module before publishing the workshop.',
             ]);
         }
 
@@ -104,15 +124,12 @@ class WorkshopController extends Controller
             ]);
         }
 
-        if (in_array($workshop->status, ['published', 'ongoing'], true) && $validated['status'] === 'draft') {
-            return back()->withInput()->withErrors([
-                'status' => 'Published workshops cannot be switched back to draft.',
-            ]);
-        }
+        $workshop->course_id = $course->id;
+        $workshop->setRelation('course', $course);
 
-        if ($validated['status'] === 'published' && ! $this->canPublishWorkshopFor($course)) {
+        if ($validated['status'] === 'published' && ! $this->canPublishWorkshop($workshop)) {
             return back()->withInput()->withErrors([
-                'status' => 'Publish the selected course and complete and publish its module quizzes before publishing the workshop.',
+                'status' => 'Select a course that has at least one learning module before publishing the workshop.',
             ]);
         }
 
@@ -131,9 +148,9 @@ class WorkshopController extends Controller
     {
         $this->authorizeTrainer($workshop);
 
-        if (! $workshop->course || ! $this->canPublishWorkshopFor($workshop->course)) {
+        if (! $this->canPublishWorkshop($workshop)) {
             return back()->withErrors([
-                'status' => 'Publish the selected course and complete and publish its module quizzes before publishing the workshop.',
+                'status' => 'Select a course that has at least one learning module before publishing the workshop.',
             ]);
         }
 
@@ -143,6 +160,52 @@ class WorkshopController extends Controller
         return redirect()
             ->route('trainer.workshops.show', $workshop)
             ->with('success', 'Workshop published! Teachers can now view and enroll in Discover Workshops.');
+    }
+
+    public function unpublish(Workshop $workshop): RedirectResponse
+    {
+        $this->authorizeTrainer($workshop);
+
+        if (! in_array($workshop->status, ['published', 'ongoing'], true)) {
+            return back()->withErrors([
+                'status' => 'Only a published workshop can be unpublished.',
+            ]);
+        }
+
+        $workshop->update(['status' => 'unpublished']);
+
+        return redirect()
+            ->route('trainer.workshops.show', $workshop)
+            ->with('success', 'Workshop unpublished. Existing participant and training records were preserved.');
+    }
+
+    public function registerParticipant(Request $request, Workshop $workshop): RedirectResponse
+    {
+        $this->authorizeTrainer($workshop);
+
+        $validated = $request->validate([
+            'teacher_id' => ['required', 'integer', 'exists:users,id'],
+        ]);
+
+        $teacher = User::where('id', $validated['teacher_id'])
+            ->where('role', 'teacher')
+            ->where('is_active', true)
+            ->first();
+
+        abort_unless($teacher, 422, 'Select an active teacher account.');
+
+        WorkshopTeacher::updateOrCreate(
+            ['workshop_id' => $workshop->id, 'teacher_id' => $teacher->id],
+            [
+                'user_id' => $teacher->id,
+                'status' => 'invited',
+                'joined_at' => null,
+            ]
+        );
+
+        return redirect()
+            ->route('trainer.workshops.show', $workshop)
+            ->with('success', $teacher->name.' was invited to this workshop.');
     }
 
     public function savePackage(Request $request, Workshop $workshop): RedirectResponse
@@ -257,7 +320,9 @@ class WorkshopController extends Controller
             'start_date' => ['required', 'date'],
             'end_date' => ['required', 'date', 'after:start_date'],
             'registration_deadline' => ['required', 'date', 'before_or_equal:start_date'],
-            'status' => $isCreating ? ['nullable', Rule::in(['draft', 'published'])] : ['required', Rule::in(['draft', 'published'])],
+            'status' => $isCreating
+                ? ['nullable', Rule::in(['draft', 'published'])]
+                : ['required', Rule::in(['draft', 'published', 'unpublished', 'ongoing'])],
         ];
     }
 
@@ -276,7 +341,14 @@ class WorkshopController extends Controller
 
     private function canPublishWorkshopFor(Course $course): bool
     {
-        return $course->status === 'published' && $course->hasReadyModuleQuizzes();
+        return $course->modules()->exists();
+    }
+
+    private function canPublishWorkshop(Workshop $workshop): bool
+    {
+        $workshop->loadMissing(['course.modules', 'modules']);
+
+        return $workshop->ordered_modules->isNotEmpty();
     }
 
     private function ensureClassroomPackage(Workshop $workshop): ClassroomPackage

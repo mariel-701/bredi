@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\ClassroomImplementation;
 use App\Models\ClassroomPackage;
+use App\Models\Certification;
 use App\Models\StudentResult;
 use App\Models\User;
 use App\Models\Workshop;
@@ -35,6 +36,21 @@ class ClassroomImplementationService
         return DB::transaction(function () use ($teacher, $data) {
             $workshop = Workshop::findOrFail($data['workshop_id']);
             $package = ClassroomPackage::findOrFail($data['classroom_package_id']);
+
+            if ((int) $package->workshop_id !== (int) $workshop->id) {
+                throw new InvalidArgumentException('The selected package does not belong to the selected workshop.');
+            }
+
+            $certified = Certification::where(function ($query) use ($teacher) {
+                    $query->where('teacher_id', $teacher->id)->orWhere('user_id', $teacher->id);
+                })
+                ->where('workshop_id', $workshop->id)
+                ->where('status', 'approved')
+                ->exists();
+
+            if (! $certified) {
+                throw new InvalidArgumentException('The classroom package is locked until the teacher is certified for this workshop.');
+            }
 
             // Calculate student metrics dynamically
             $studentsData = $data['students'] ?? [];

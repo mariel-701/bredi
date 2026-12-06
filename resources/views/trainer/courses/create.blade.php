@@ -17,7 +17,7 @@
                         {{ __('Create Course') }}
                     </h2>
                     <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">
-                        Draft Mode
+                        Course Information
                     </span>
                 </div>
                 <p class="text-sm text-slate-500 mt-1">
@@ -317,20 +317,26 @@
 
                         <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-7 mb-6">
                             <label class="block text-sm font-semibold text-slate-800 mb-2">Publication Status</label>
-                            <div class="inline-flex items-center gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2 text-sm font-semibold text-amber-800">
-                                <span class="h-2 w-2 rounded-full bg-amber-500"></span>
-                                Draft
-                            </div>
-                            <p class="mt-2 text-xs text-slate-500">New courses always start as drafts. Publish from the course content page when ready.</p>
+                            <p class="text-xs text-slate-500">Choose Save to keep the course private as a draft, or Publish to make it available under the current publication rules.</p>
                         </div>
 
                         <!-- Bottom Form Actions -->
-                        <div class="flex items-center justify-end gap-4 pt-2">
+                        <div class="flex items-center justify-between gap-4 pt-2">
                             <button
                                 type="submit"
+                                name="publication_action"
+                                value="save"
+                                class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl border border-slate-300 bg-white text-slate-700 text-sm font-semibold hover:bg-slate-50 shadow-sm transition transform active:scale-95"
+                            >
+                                <span>Save</span>
+                            </button>
+                            <button
+                                type="submit"
+                                name="publication_action"
+                                value="publish"
                                 class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 shadow-sm shadow-emerald-600/30 transition transform active:scale-95"
                             >
-                                <span>Create Course & Continue to Content</span>
+                                <span>Publish</span>
                                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                                 </svg>

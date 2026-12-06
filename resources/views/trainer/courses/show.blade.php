@@ -1,12 +1,18 @@
 <x-layouts.trainer>
     <x-slot name="title">{{ $course->title }} — B-READY</x-slot>
     @php
+        $courseRoute = ['id' => $course->id];
+        $moduleCreateRoute = ['courseId' => $course->id];
+        if ($workshop) {
+            $courseRoute['workshop_id'] = $workshop->id;
+            $moduleCreateRoute['workshop_id'] = $workshop->id;
+        }
         $canPublishCourse = $course->hasReadyModuleQuizzes();
         if ($course->status === 'published' || $canPublishCourse) {
             $activeCreationStep = 5;
-        } elseif ($course->modules->isEmpty()) {
+        } elseif ($modules->isEmpty()) {
             $activeCreationStep = 2;
-        } elseif ($course->modules->contains(fn ($m) => $m->materials->isEmpty())) {
+        } elseif ($modules->contains(fn ($m) => $m->materials->isEmpty())) {
             $activeCreationStep = 3;
         } else {
             $activeCreationStep = 4;
@@ -17,9 +23,15 @@
         <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div class="min-w-0">
                 <nav class="flex items-center gap-2 text-xs text-slate-500 mb-2">
-                    <a href="{{ route('trainer.courses.index') }}" class="hover:text-emerald-600 transition font-medium">
-                        My Courses
-                    </a>
+                    @if ($workshop)
+                        <a href="{{ route('trainer.workshops.index') }}" class="hover:text-emerald-600 transition font-medium">Workshops</a>
+                        <span>/</span>
+                        <a href="{{ route('trainer.workshops.show', $workshop) }}" class="hover:text-emerald-600 transition font-medium">{{ $workshop->title }}</a>
+                        <span>/</span>
+                        <span class="font-medium">Courses</span>
+                    @else
+                        <a href="{{ route('trainer.courses.index') }}" class="hover:text-emerald-600 transition font-medium">My Courses</a>
+                    @endif
                     <span>/</span>
                     <span class="text-slate-800 font-semibold truncate max-w-md">{{ $course->title }}</span>
                 </nav>
@@ -58,15 +70,15 @@
 
             <!-- Course Actions -->
             <div class="flex flex-wrap items-center gap-2.5 shrink-0">
-                <a href="{{ route('trainer.courses.index') }}"
+                <a href="{{ $workshop ? route('trainer.workshops.show', $workshop) : route('trainer.courses.index') }}"
                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition shadow-sm">
                     <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
                     </svg>
-                    Back to Courses
+                    {{ $workshop ? 'Back to Workshop' : 'Back to Courses' }}
                 </a>
 
-                <a href="{{ route('trainer.courses.edit', $course->id) }}"
+                <a href="{{ route('trainer.courses.edit', $courseRoute) }}"
                    class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:border-emerald-300 transition shadow-sm">
                     <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -74,8 +86,8 @@
                     Edit Course Details
                 </a>
 
-                @if ($course->status === 'published')
-                    <form method="POST" action="{{ route('trainer.courses.unpublish', $course->id) }}"
+                @if (! $workshop && $course->status === 'published')
+                    <form method="POST" action="{{ route('trainer.courses.unpublish', $courseRoute) }}"
                           onsubmit="return confirm('Unpublish this course? Teachers will no longer be able to access it.');">
                         @csrf
                         <button type="submit"
@@ -85,8 +97,8 @@
                     </form>
                 @endif
 
-                @if ($course->status !== 'published')
-                    <form method="POST" action="{{ route('trainer.courses.destroy', $course->id) }}"
+                @if (! $workshop && $course->status !== 'published')
+                    <form method="POST" action="{{ route('trainer.courses.destroy', $courseRoute) }}"
                           onsubmit="return confirm('Are you sure you want to delete this course?');">
                         @csrf
                         @method('DELETE')
@@ -120,7 +132,7 @@
                 </div>
             @endif
 
-            @if ($course->status === 'published' && $course->workshops->whereIn('status', ['published', 'ongoing'])->isEmpty())
+            @if (! $workshop && $course->status === 'published' && $course->workshops->whereIn('status', ['published', 'ongoing'])->isEmpty())
                 @php
                     $draftWorkshop = $course->workshops->firstWhere('status', 'draft');
                 @endphp
@@ -198,7 +210,7 @@
                             @endif
                         </p>
                         <p class="mt-1 text-xs text-slate-500">
-                            {{ $course->modules->count() }} {{ Str::plural('module', $course->modules->count()) }} configured
+                            {{ $modules->count() }} {{ Str::plural('module', $modules->count()) }} configured
                         </p>
                     </div>
                 </div>
@@ -228,7 +240,7 @@
                         <p class="text-sm text-slate-500 mt-0.5">Sequential learning units, training materials, and module quizzes.</p>
                     </div>
 
-                    <a href="{{ route('trainer.modules.create', $course->id) }}"
+                    <a href="{{ route('trainer.modules.create', $moduleCreateRoute) }}"
                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 shadow-sm transition shrink-0">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
@@ -237,11 +249,15 @@
                     </a>
                 </div>
 
-                @if ($course->modules->count() > 0)
+                @if ($modules->count() > 0)
                     <div class="space-y-6">
-                        @foreach ($course->modules as $module)
+                        @foreach ($modules as $module)
                             @php
                                 $quizReady = $course->isModuleQuizReady($module);
+                                $moduleRoute = ['courseId' => $module->course_id, 'moduleId' => $module->id];
+                                if ($workshop) {
+                                    $moduleRoute['workshop_id'] = $workshop->id;
+                                }
                             @endphp
                             <div id="module-{{ $module->id }}" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                                 <!-- Module Card Header -->
@@ -249,10 +265,10 @@
                                     <div class="space-y-2">
                                         <div class="flex flex-wrap items-center gap-2.5">
                                             <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
-                                                Module {{ $module->sequence }}
+                                                Module {{ data_get($module, 'pivot.sequence') ?? $module->sequence }}
                                             </span>
                                             <h3 class="text-lg font-bold text-slate-900">
-                                                <a href="{{ route('trainer.modules.edit', [$course->id, $module->id]) }}" class="hover:text-emerald-700 hover:underline">
+                                                <a href="{{ route('trainer.modules.edit', $moduleRoute) }}" class="hover:text-emerald-700 hover:underline">
                                                 {{ $module->title }}
                                                 </a>
                                             </h3>
@@ -274,12 +290,12 @@
                                     </div>
 
                                     <div class="flex items-center gap-2 shrink-0">
-                                        <a href="{{ route('trainer.modules.edit', [$course->id, $module->id]) }}"
+                                        <a href="{{ route('trainer.modules.edit', $moduleRoute) }}"
                                            class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 hover:border-emerald-300 transition">
                                             Edit
                                         </a>
                                         <form method="POST"
-                                              action="{{ route('trainer.modules.destroy', [$course->id, $module->id]) }}"
+                                              action="{{ route('trainer.modules.destroy', $moduleRoute) }}"
                                               onsubmit="return confirm('Delete this module?');">
                                             @csrf
                                             @method('DELETE')
@@ -319,7 +335,7 @@
                                                 @endif
                                             </div>
                                         </div>
-                                        <a href="{{ route('trainer.modules.quiz.edit', [$course->id, $module->id]) }}"
+                                        <a href="{{ route('trainer.modules.quiz.edit', $moduleRoute) }}"
                                            class="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold text-white shadow-sm transition {{ $quizReady ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-amber-600 hover:bg-amber-700' }}">
                                             {{ $quizReady ? 'Manage Quiz' : 'Setup & Publish Quiz' }}
                                         </a>
@@ -332,7 +348,7 @@
                                                 <h4 class="text-sm font-bold text-slate-900">Training Materials</h4>
                                                 <p class="text-xs text-slate-500">Guides, handouts, slides, videos, or reference links for this module.</p>
                                             </div>
-                                            <a href="{{ route('trainer.materials.create', [$course->id, $module->id]) }}"
+                                            <a href="{{ route('trainer.materials.create', $moduleRoute) }}"
                                                class="inline-flex items-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-100 transition">
                                                 + Add Material
                                             </a>
@@ -341,6 +357,10 @@
                                         @if ($module->materials->count() > 0)
                                             <div class="divide-y divide-slate-100 rounded-xl border border-slate-200 bg-white">
                                                 @foreach ($module->materials as $material)
+                                                    @php
+                                                        $materialRoute = $moduleRoute;
+                                                        $materialRoute['materialId'] = $material->id;
+                                                    @endphp
                                                     <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-slate-50/70 transition">
                                                         <div class="min-w-0">
                                                             <div class="flex items-center gap-2">
@@ -361,23 +381,23 @@
                                                                     Open Link
                                                                 </a>
                                                             @elseif ($material->file_path)
-                                                                <a href="{{ route('trainer.materials.view', [$course->id, $module->id, $material->id]) }}" target="_blank" rel="noopener noreferrer"
+                                                                <a href="{{ route('trainer.materials.view', $materialRoute) }}" target="_blank" rel="noopener noreferrer"
                                                                    class="text-xs font-semibold text-emerald-600 hover:text-emerald-800">
                                                                     View File
                                                                 </a>
-                                                                <a href="{{ route('trainer.materials.download', [$course->id, $module->id, $material->id]) }}"
+                                                                <a href="{{ route('trainer.materials.download', $materialRoute) }}"
                                                                    class="text-xs font-semibold text-emerald-600 hover:text-emerald-800">
                                                                     Download
                                                                 </a>
                                                             @endif
 
-                                                            <a href="{{ route('trainer.materials.edit', [$course->id, $module->id, $material->id]) }}"
+                                                            <a href="{{ route('trainer.materials.edit', $materialRoute) }}"
                                                                class="text-xs font-semibold text-slate-600 hover:text-slate-900">
                                                                 Edit
                                                             </a>
 
                                                             <form method="POST"
-                                                                  action="{{ route('trainer.materials.destroy', [$course->id, $module->id, $material->id]) }}"
+                                                                  action="{{ route('trainer.materials.destroy', $materialRoute) }}"
                                                                   onsubmit="return confirm('Delete this training material?');">
                                                                 @csrf
                                                                 @method('DELETE')
@@ -392,7 +412,7 @@
                                         @else
                                             <div class="rounded-xl border border-dashed border-slate-300 bg-slate-50/50 p-5 text-center">
                                                 <p class="text-xs text-slate-500">No training materials have been added yet.</p>
-                                                <a href="{{ route('trainer.materials.create', [$course->id, $module->id]) }}"
+                                                <a href="{{ route('trainer.materials.create', $moduleRoute) }}"
                                                    class="inline-block mt-2 text-xs font-semibold text-emerald-700 hover:text-emerald-800">
                                                     + Add the first material
                                                 </a>
@@ -414,27 +434,27 @@
                         <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">
                             Start building this course by adding your first module, uploading materials, and publishing its module quiz.
                         </p>
-                        <a href="{{ route('trainer.modules.create', $course->id) }}"
+                        <a href="{{ route('trainer.modules.create', $moduleCreateRoute) }}"
                            class="inline-flex items-center gap-2 mt-5 px-5 py-2.5 bg-emerald-600 text-white rounded-xl text-sm font-semibold hover:bg-emerald-700 shadow-sm transition">
                             + Add Your First Module
                         </a>
                     </div>
                 @endif
                 <div class="flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                    <form method="POST" action="{{ route('trainer.courses.save', $course->id) }}">
+                    <form method="POST" action="{{ route('trainer.courses.save', $courseRoute) }}">
                         @csrf
                         <button type="submit" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50">
                             Save
                         </button>
                     </form>
-                    @if ($course->status !== 'published')
-                        <form method="POST" action="{{ route('trainer.courses.publish', $course->id) }}">
+                    @if (! $workshop && $course->status !== 'published')
+                        <form method="POST" action="{{ route('trainer.courses.publish', $courseRoute) }}">
                             @csrf
                             <button type="submit" class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700">
                                 Publish
                             </button>
                         </form>
-                    @else
+                    @elseif ($course->status === 'published')
                         <span class="text-sm font-semibold text-emerald-700">Published</span>
                     @endif
                 </div>

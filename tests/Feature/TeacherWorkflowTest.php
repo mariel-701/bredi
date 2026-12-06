@@ -5,11 +5,13 @@ use App\Models\AssessmentAttempt;
 use App\Models\Certification;
 use App\Models\Choice;
 use App\Models\ClassroomImplementation;
+use App\Models\Course;
 use App\Models\Module;
 use App\Models\ModuleProgress;
 use App\Models\Question;
 use App\Models\User;
 use App\Models\Workshop;
+use App\Models\WorkshopModule;
 use App\Models\WorkshopTeacher;
 use App\Notifications\CertificatePendingApproval;
 use App\Services\AssessmentEvaluationService;
@@ -31,6 +33,18 @@ test('teacher can access dashboard', function () {
     $response->assertSee('Browse Workshops');
     $response->assertSee('b-ready-logo.png');
     $response->assertDontSee('Signed in as');
+});
+
+test('teacher dashboard loads certifications linked by either teacher or user id', function () {
+    $teacher = User::where('email', 'certified.teacher@example.com')->firstOrFail();
+
+    $certification = Certification::where('teacher_id', $teacher->id)->firstOrFail();
+    expect($certification->user_id)->toBe($teacher->id);
+
+    $this->actingAs($teacher)
+        ->get(route('teacher.dashboard'))
+        ->assertOk()
+        ->assertViewHas('totalCertifications', 1);
 });
 
 test('teacher can browse available workshops', function () {
@@ -111,6 +125,145 @@ test('sequential learning policy blocks skipping ahead to locked module', functi
 
     // Should be forbidden by policy
     $response->assertForbidden();
+});
+
+test('teacher module access and labels follow the workshop-specific module order', function () {
+    $trainer = User::where('email', 'trainer@example.com')->firstOrFail();
+    $course = Course::where('title', 'School Earthquake & Fire Readiness Protocol')->firstOrFail();
+    $courseModules = $course->modules()->orderBy('sequence')->take(2)->get();
+    expect($courseModules)->toHaveCount(2);
+
+    $firstCourseModule = $courseModules->first();
+    $secondCourseModule = $courseModules->last();
+    $start = now()->addDays(10)->startOfHour();
+    $workshop = Workshop::create([
+        'course_id' => $course->id,
+        'trainer_id' => $trainer->id,
+        'title' => 'Workshop Sequence Regression',
+        'description' => 'Uses a workshop-specific order that differs from course order.',
+        'start_date' => $start,
+        'end_date' => $start->copy()->addDay(),
+        'registration_deadline' => $start->copy()->subDay(),
+        'status' => 'published',
+    ]);
+
+    WorkshopModule::create([
+        'workshop_id' => $workshop->id,
+        'module_id' => $secondCourseModule->id,
+        'sequence' => 1,
+    ]);
+    WorkshopModule::create([
+        'workshop_id' => $workshop->id,
+        'module_id' => $firstCourseModule->id,
+        'sequence' => 2,
+    ]);
+
+    $teacher = User::factory()->create(['role' => 'teacher', 'email_verified_at' => now()]);
+    WorkshopTeacher::create([
+        'workshop_id' => $workshop->id,
+        'teacher_id' => $teacher->id,
+        'user_id' => $teacher->id,
+        'status' => 'registered',
+        'joined_at' => now(),
+    ]);
+
+    $this->actingAs($teacher)
+        ->get(route('teacher.workshops.show', $workshop))
+        ->assertOk()
+        ->assertSeeInOrder([$secondCourseModule->title, $firstCourseModule->title])
+        ->assertSee('Start Course (Module 1)');
+
+    $this->actingAs($teacher)
+        ->get(route('teacher.learning.module', [$workshop, $firstCourseModule]))
+        ->assertForbidden();
+
+    ModuleProgress::create([
+        'workshop_id' => $workshop->id,
+        'module_id' => $secondCourseModule->id,
+        'teacher_id' => $teacher->id,
+        'user_id' => $teacher->id,
+        'progress' => 100,
+        'status' => 'completed',
+    ]);
+
+    $this->actingAs($teacher)
+        ->get(route('teacher.learning.module', [$workshop, $firstCourseModule]))
+        ->assertOk()
+        ->assertSee('Module 2: ' . $firstCourseModule->title)
+        ->assertViewHas('currentModuleSequence', 2)
+        ->assertViewHas('moduleNav', fn ($moduleNav) => $moduleNav->count() === 2);
+});
+
+test('teacher cannot view an unpublished final assessment after completing required modules', function () {
+    $teacher = User::factory()->create(['role' => 'teacher', 'email_verified_at' => now()]);
+    $workshop = Workshop::where('title', 'like', '%Earthquake%')->firstOrFail();
+    $assessment = $workshop->assessment;
+    $assessment->update(['is_published' => false]);
+
+    WorkshopTeacher::create([
+        'workshop_id' => $workshop->id,
+        'teacher_id' => $teacher->id,
+        'user_id' => $teacher->id,
+        'status' => 'registered',
+        'joined_at' => now(),
+    ]);
+
+    foreach ($workshop->ordered_modules->where('is_required', true) as $module) {
+        ModuleProgress::create([
+            'workshop_id' => $workshop->id,
+            'module_id' => $module->id,
+            'teacher_id' => $teacher->id,
+            'user_id' => $teacher->id,
+            'progress' => 100,
+            'status' => 'completed',
+        ]);
+    }
+
+    $this->actingAs($teacher)
+        ->get(route('teacher.workshops.show', $workshop))
+        ->assertOk()
+        ->assertSee('Final Assessment is not published yet')
+        ->assertDontSee(route('teacher.assessments.final', $workshop), false);
+
+    $this->actingAs($teacher)
+        ->get(route('teacher.assessments.final', $workshop))
+        ->assertRedirect(route('teacher.workshops.show', $workshop))
+        ->assertSessionHas('warning', 'The Final Examination is not available until the Trainer publishes it.');
+});
+
+test('teacher workshop overview does not create a published default final exam', function () {
+    $trainer = User::where('email', 'trainer@example.com')->firstOrFail();
+    $course = Course::where('title', 'School Earthquake & Fire Readiness Protocol')->firstOrFail();
+    $start = now()->addDays(10)->startOfHour();
+    $workshop = Workshop::create([
+        'course_id' => $course->id,
+        'trainer_id' => $trainer->id,
+        'title' => 'Workshop Without a Final Assessment',
+        'description' => 'The Trainer has not created a final assessment.',
+        'start_date' => $start,
+        'end_date' => $start->copy()->addDay(),
+        'registration_deadline' => $start->copy()->subDay(),
+        'status' => 'published',
+    ]);
+
+    $teacher = User::factory()->create(['role' => 'teacher', 'email_verified_at' => now()]);
+    WorkshopTeacher::create([
+        'workshop_id' => $workshop->id,
+        'teacher_id' => $teacher->id,
+        'user_id' => $teacher->id,
+        'status' => 'registered',
+        'joined_at' => now(),
+    ]);
+
+    $this->actingAs($teacher)
+        ->get(route('teacher.workshops.show', $workshop))
+        ->assertOk()
+        ->assertSee('Not Published');
+
+    $this->assertDatabaseMissing('assessments', [
+        'workshop_id' => $workshop->id,
+        'module_id' => null,
+    ]);
 });
 
 test('teacher completing module 1 unlocks module 2', function () {
