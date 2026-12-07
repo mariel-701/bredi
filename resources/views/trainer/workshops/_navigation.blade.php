@@ -34,13 +34,13 @@
     ];
 @endphp
 
-<nav aria-label="Workshop sections" class="border-b border-slate-200 bg-white">
-    <div class="overflow-x-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex min-w-max gap-1">
+<nav aria-label="Workshop sections" class="sticky top-16 z-20 border-b border-slate-200/80 bg-white/95 backdrop-blur lg:top-20">
+    <div class="bready-page-shell overflow-x-auto">
+        <div class="flex min-w-max gap-1 py-2">
             @foreach ($tabs as $tab)
                 <a href="{{ $tab['href'] }}"
                    aria-current="{{ $tab['active'] ? 'page' : 'false' }}"
-                   class="border-b-2 px-3 py-3 text-sm font-semibold transition-colors sm:px-4 {{ $tab['active'] ? 'border-emerald-600 text-emerald-800' : 'border-transparent text-slate-500 hover:border-slate-300 hover:text-slate-800' }}">
+                   class="rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors sm:px-4 {{ $tab['active'] ? 'bg-emerald-50 text-emerald-800 ring-1 ring-inset ring-emerald-100' : 'text-slate-500 hover:bg-slate-100 hover:text-slate-900' }}">
                     {{ $tab['label'] }}
                 </a>
             @endforeach

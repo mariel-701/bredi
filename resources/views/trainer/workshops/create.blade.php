@@ -1,49 +1,25 @@
 <x-layouts.trainer>
     <x-slot name="title">Create Workshop — B-READY</x-slot>
 
-    <!-- Header Banner -->
-    <div class="bg-white border-b border-slate-200/80">
-        <div class="w-full px-4 py-7 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div class="bready-page-header">
+        <div class="bready-page-shell flex flex-col justify-between gap-5 py-7 sm:flex-row sm:items-end">
             <div>
-                <!-- Clean Breadcrumbs -->
-                <nav class="flex items-center gap-2 text-xs text-slate-500 mb-2">
-                    <a href="{{ route('trainer.workshops.index') }}" class="hover:text-emerald-600 transition font-medium">
-                        Workshop Management
-                    </a>
+                <nav class="mb-2 flex items-center gap-2 text-xs text-slate-500" aria-label="Breadcrumb">
+                    <a href="{{ route('trainer.workshops.index') }}" class="font-semibold hover:text-emerald-700">Workshops</a>
                     <span>/</span>
-                    <span class="text-slate-800 font-semibold">New Workshop</span>
+                    <span class="font-semibold text-slate-800">Create workshop</span>
                 </nav>
-
-                <div class="flex items-center gap-3">
-                    <h1 class="text-2xl font-bold text-slate-900 tracking-tight">
-                        {{ __('Create Workshop') }}
-                    </h1>
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">
-                        Draft Mode
-                    </span>
+                <div class="flex flex-wrap items-center gap-3">
+                    <h1 class="text-3xl font-extrabold tracking-tight text-slate-950">Create workshop</h1>
+                    <span class="rounded-full border border-amber-200 bg-amber-50 px-2.5 py-1 text-[11px] font-bold text-amber-800">Draft</span>
                 </div>
-                <p class="text-sm text-slate-500 mt-1">
-                    Schedule a training session, attach a curriculum course, and set registration deadlines for teachers.
-                </p>
+                <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-500">Schedule a session, attach a course, and set participant registration dates.</p>
             </div>
-
-            <!-- Single Back Action on the right side -->
-            <div class="flex items-center gap-2">
-                <a
-                    href="{{ route('trainer.workshops.index') }}"
-                    class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-400 transition shadow-xs"
-                >
-                    <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                    </svg>
-                    Back to Workshops
-                </a>
-            </div>
+            <a href="{{ route('trainer.workshops.index') }}" class="bready-secondary-button shrink-0">Back</a>
         </div>
     </div>
 
-    <!-- Workshop Content Layout -->
-    <div class="w-full px-4 sm:px-6 lg:px-8 mt-6">
+    <div class="bready-page-shell mt-6">
         <form method="POST" action="{{ route('trainer.workshops.store') }}">
             @include('trainer.workshops._form', ['workshop' => null])
         </form>
