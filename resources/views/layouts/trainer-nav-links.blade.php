@@ -60,7 +60,7 @@
                     <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5h16M4 10h16M4 15h10M4 20h10"/>
                     </svg>
-                    <span class="truncate">All Workshops</span>
+                    <span class="truncate">Workshops</span>
                 </a>
             </li>
 
@@ -173,7 +173,7 @@
                                     <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5h16M4 10h16M4 15h10M4 20h10"/>
                                     </svg>
-                                    <span class="truncate">Learning Modules</span>
+                                    <span class="truncate">Modules</span>
                                 </span>
                             </div>
                             <ul id="{{ $workshopTreeId }}-modules" x-show="open" x-cloak class="ml-3 border-l border-slate-200 pl-2">
@@ -205,7 +205,7 @@
                                 <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M6 3.75h8.25L19.5 9v11.25H6V3.75zM14 4v5h5M9 13h7M9 16.5h7"/>
                                 </svg>
-                                <span class="truncate">Learning Materials</span>
+                                <span class="truncate">Materials</span>
                             </a>
                         </li>
                         <li>
@@ -268,7 +268,7 @@
                     <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5h16M4 10h16M4 15h10M4 20h10"/>
                     </svg>
-                    <span class="truncate">Classroom Implementation Packages</span>
+                    <span class="truncate">Classroom Packages</span>
                 </span>
             </div>
             <ul id="{{ ($sidebarInstance ?? 'trainer') }}-packages-tree" x-show="open" x-cloak class="ml-3 border-l border-slate-200 pl-2">
@@ -299,7 +299,7 @@
                 <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01"/>
                 </svg>
-                <span class="truncate">Classroom Implementation Monitoring</span>
+                <span class="truncate">Implementation Monitoring</span>
             </a>
         </li>
     </ul>
@@ -331,7 +331,7 @@
                 <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 19V5m0 14h16M8 15v-4m4 4V7m4 8v-6"/>
                 </svg>
-                <span class="truncate">Teacher Training Progress</span>
+                <span class="truncate">Progress</span>
             </a>
         </li>
         <li>
@@ -341,7 +341,7 @@
                 <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 4h8M8 8h8M8 12h8m-8 4h5M5 3h14v18H5V3z"/>
                 </svg>
-                <span class="truncate">Teacher Assessment Results</span>
+                <span class="truncate">Assessment Results</span>
             </a>
         </li>
         <li>
@@ -351,7 +351,7 @@
                 <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m9 12 2 2 4-4m5 2a8 8 0 1 1-16 0 8 8 0 0 1 16 0z"/>
                 </svg>
-                <span class="truncate">Teacher Certifications</span>
+                <span class="truncate">Certificates</span>
             </a>
         </li>
         <li>
@@ -361,7 +361,7 @@
                 <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 20V10m7 10V4m7 16v-7"/>
                 </svg>
-                <span class="truncate">DRR Trainer Reports</span>
+                <span class="truncate">Reports</span>
             </a>
         </li>
     </ul>

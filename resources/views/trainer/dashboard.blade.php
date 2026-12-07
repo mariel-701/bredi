@@ -4,10 +4,10 @@
     <div class="bg-white border-b border-slate-200/80">
         <div class="mx-auto flex w-full max-w-7xl flex-col gap-5 px-4 py-7 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
             <div>
-                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Trainer workspace</p>
-                <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Training overview</h1>
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Trainer</p>
+                <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">Dashboard</h1>
                 <p class="mt-2 max-w-2xl text-sm text-slate-600">
-                    Create courses, run workshops, and review teacher progress from one place.
+                    Manage courses, workshops, and teacher training activity.
                 </p>
             </div>
             <div class="flex flex-wrap gap-3">
@@ -30,7 +30,7 @@
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:border-emerald-200 transition flex flex-col justify-between">
                 <div class="flex items-start justify-between gap-3">
                     <div>
-                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Total Courses</span>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Courses</span>
                         <div class="mt-2 text-3xl font-extrabold text-slate-900">{{ $courseCount ?? 0 }}</div>
                     </div>
                     <div class="h-10 w-10 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
@@ -72,7 +72,7 @@
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:border-amber-200 transition flex flex-col justify-between">
                 <div class="flex items-start justify-between gap-3">
                     <div>
-                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Learning Modules</span>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Modules</span>
                         <div class="mt-2 text-3xl font-extrabold text-slate-900">{{ $moduleCount ?? 0 }}</div>
                     </div>
                     <div class="h-10 w-10 rounded-xl bg-amber-50 border border-amber-100 text-amber-600 flex items-center justify-center shrink-0">
@@ -83,9 +83,9 @@
                 </div>
                 <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
                     <span class="inline-flex items-center gap-1 font-semibold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-md">
-                        {{ $quizCount ?? 0 }} Module quizzes
+                        {{ $quizCount ?? 0 }} quizzes
                     </span>
-                    <a href="{{ route('trainer.modules.index') }}" class="font-semibold text-slate-500 hover:text-emerald-700">Manage content &rarr;</a>
+                    <a href="{{ route('trainer.modules.index') }}" class="font-semibold text-slate-500 hover:text-emerald-700">Manage &rarr;</a>
                 </div>
             </div>
 
@@ -93,7 +93,7 @@
             <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:border-purple-200 transition flex flex-col justify-between">
                 <div class="flex items-start justify-between gap-3">
                     <div>
-                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Teacher Submissions</span>
+                        <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Submissions</span>
                         <div class="mt-2 text-3xl font-extrabold text-slate-900">{{ $submissionCount ?? 0 }}</div>
                     </div>
                     <div class="h-10 w-10 rounded-xl bg-purple-50 border border-purple-100 text-purple-600 flex items-center justify-center shrink-0">
@@ -132,7 +132,7 @@
                             <table class="min-w-full divide-y divide-slate-200 text-sm">
                                 <thead class="bg-slate-50/80 text-slate-500 uppercase text-xs font-semibold">
                                     <tr>
-                                        <th class="px-6 py-3.5 text-left">Course Title</th>
+                                        <th class="px-6 py-3.5 text-left">Title</th>
                                         <th class="px-6 py-3.5 text-left">Duration</th>
                                         <th class="px-6 py-3.5 text-left">Modules</th>
                                         <th class="px-6 py-3.5 text-left">Status</th>
@@ -182,11 +182,11 @@
                             <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-600 mb-3">
                                 <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
                             </div>
-                            <p class="text-sm font-bold text-slate-800">No training courses created yet.</p>
-                            <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Start by authoring your first disaster preparedness course and adding sequential learning modules.</p>
+                            <p class="text-sm font-bold text-slate-800">No courses created yet.</p>
+                            <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Create a course and add its learning modules.</p>
                             <div class="mt-4">
                                 <a href="{{ route('trainer.courses.create') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 shadow-xs transition">
-                                    Create First Course
+                                    Create course
                                 </a>
                             </div>
                         </div>
