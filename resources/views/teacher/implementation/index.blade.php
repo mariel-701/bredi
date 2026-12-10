@@ -1,11 +1,12 @@
 <x-dynamic-component component="layouts.teacher">
-    <x-slot name="title">Classroom Implementations — B-READY</x-slot>
+    <x-slot name="title">Classroom Implementations</x-slot>
 
     <!-- Header Banner (Full Width) -->
     <div class="bg-white border-b border-slate-200/80">
         <div class="w-full px-4 py-7 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Classroom delivery</p>
+                <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                     Classroom Implementations
                 </h1>
                 <p class="text-slate-500 text-sm mt-1">
@@ -24,25 +25,25 @@
 
         <!-- 4 Top Aggregate Summary Metric Cards (Matches Trainer Dashboard) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
                 <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Teaching Sessions</span>
                 <div class="mt-3 text-3xl font-extrabold text-slate-900">{{ $totalSessions }}</div>
                 <div class="mt-1 text-xs text-slate-400">Classroom rollouts logged</div>
             </div>
 
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
                 <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Total Students Reached</span>
                 <div class="mt-3 text-3xl font-extrabold text-slate-900">{{ number_format($totalStudents) }}</div>
                 <div class="mt-1 text-xs text-emerald-600 font-semibold">Pupils educated in DRR</div>
             </div>
 
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
                 <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Students Passed</span>
                 <div class="mt-3 text-3xl font-extrabold text-emerald-600">{{ number_format($totalPassed) }}</div>
                 <div class="mt-1 text-xs text-slate-400">Met passing criteria</div>
             </div>
 
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
                 <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Overall Pass Rate</span>
                 <div class="mt-3 text-3xl font-extrabold text-slate-900">{{ $overallPassRate }}%</div>
                 <div class="mt-1 text-xs text-slate-400">Class assessment average</div>
@@ -50,14 +51,14 @@
         </div>
 
         <!-- Implementations Table -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
             @if ($implementations->isEmpty())
                 <div class="p-12 text-center">
                     <h3 class="text-base font-bold text-slate-900">No implementation records found</h3>
                     <p class="mt-1 text-xs text-slate-500 max-w-sm mx-auto">
                         Once certified in a workshop, conduct a classroom session with your students and record their scores here.
                     </p>
-                    <a href="{{ route('teacher.implementations.create') }}" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 shadow-xs transition">
+                    <a href="{{ route('teacher.implementations.create') }}" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 shadow-sm transition">
                         Log First Implementation
                     </a>
                 </div>

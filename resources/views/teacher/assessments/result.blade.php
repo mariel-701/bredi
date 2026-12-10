@@ -9,7 +9,7 @@
                 <p class="text-xs text-slate-500 mt-1">{{ $workshop->title }}</p>
             </div>
             <div>
-                <a href="{{ route('teacher.workshops.show', $workshop) }}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-xs">
+                <a href="{{ route('teacher.workshops.show', $workshop) }}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-sm">
                     <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                     </svg>
@@ -26,7 +26,7 @@
         @endphp
 
         <!-- Main Results Banner -->
-        <div class="bg-white rounded-2xl border p-8 shadow-xs text-center space-y-4 {{ $isPassed ? 'border-emerald-200' : 'border-rose-200' }}">
+        <div class="bg-white rounded-2xl border p-8 shadow-sm text-center space-y-4 {{ $isPassed ? 'border-emerald-200' : 'border-rose-200' }}">
             <!-- Icon -->
             <div class="mx-auto h-16 w-16 rounded-full flex items-center justify-center {{ $isPassed ? 'bg-emerald-100 text-emerald-600' : 'bg-rose-100 text-rose-600' }}">
                 @if ($isPassed)
@@ -66,7 +66,7 @@
             <div class="pt-4 flex flex-wrap justify-center gap-3">
                 @if ($isPassed)
                     <a href="{{ route('teacher.assessments.certificate', $workshop) }}" target="_blank"
-                       class="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs px-5 py-2.5 shadow-xs transition-colors">
+                       class="inline-flex items-center gap-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs px-5 py-2.5 shadow-sm transition-colors">
                         <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138z"/>
                         </svg>
@@ -75,7 +75,7 @@
 
                     @if ($workshop->classroomPackage && $certification)
                         <a href="{{ route('teacher.packages.show', $workshop->classroomPackage) }}"
-                           class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5 py-2.5 shadow-xs transition-colors">
+                           class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5 py-2.5 shadow-sm transition-colors">
                             Open Workshop Repository &rarr;
                         </a>
                     @endif
@@ -83,12 +83,12 @@
                     @if ($attemptsLeft > 0)
                         @if ($attempt->assessment->module_id)
                             <a href="{{ route('teacher.learning.module', [$workshop, $attempt->assessment->module_id]) }}"
-                               class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5 py-2.5 shadow-xs transition-colors">
+                               class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5 py-2.5 shadow-sm transition-colors">
                                 Retake Quiz ({{ $attemptsLeft }} {{ Str::plural('attempt', $attemptsLeft) }} left)
                             </a>
                         @else
                             <a href="{{ route('teacher.assessments.final', $workshop) }}"
-                               class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5 py-2.5 shadow-xs transition-colors">
+                               class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-5 py-2.5 shadow-sm transition-colors">
                                 Retake Final Exam ({{ $attemptsLeft }} {{ Str::plural('attempt', $attemptsLeft) }} left)
                             </a>
                         @endif

@@ -5,7 +5,8 @@
     <div class="bg-white border-b border-slate-200/80">
         <div class="w-full px-4 py-7 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">System Performance &amp; Impact Analytics</h1>
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Analytics</p>
+                <h1 class="mt-1 text-2xl font-extrabold text-slate-900 tracking-tight">System Performance &amp; Impact Analytics</h1>
                 <p class="text-sm text-slate-500 mt-1">Cross-workshop assessment results, teacher certification throughput, and classroom drill reach.</p>
             </div>
         </div>
@@ -70,7 +71,7 @@
         <!-- Recent Attempts & Certifications -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start" id="assessments-log">
             <!-- Certifications Log -->
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <h3 class="text-base font-bold text-slate-900">Recent Certifications</h3>
                     <a href="{{ route('admin.certificates.index') }}" class="text-xs font-bold text-indigo-600 hover:underline">
@@ -99,7 +100,7 @@
             </div>
 
             <!-- Classroom Implementations Log -->
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6" id="classroom-drills">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6" id="classroom-drills">
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                     <h3 class="text-base font-bold text-slate-900">Classroom Drill Implementations</h3>
                     <span class="text-xs font-bold text-slate-600">{{ $implementations->count() }} conducted</span>

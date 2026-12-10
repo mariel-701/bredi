@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="mb-6 text-center">
         <span class="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-700">Account request</span>
-        <h1 class="mt-3 text-2xl font-extrabold tracking-tight text-slate-950">Request access</h1>
+        <h1 class="mt-3 text-2xl font-extrabold tracking-tight text-slate-950">Request a B-READY Account</h1>
         <p class="mt-1.5 text-sm leading-6 text-slate-500">Submit your details for administrator review.</p>
     </div>
 

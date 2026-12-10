@@ -1,11 +1,12 @@
 <x-dynamic-component component="layouts.teacher">
-    <x-slot name="title">My Workshops — B-READY</x-slot>
+    <x-slot name="title">My Workshops</x-slot>
 
     <!-- Header Banner (Full Width) -->
     <div class="bg-white border-b border-slate-200/80">
         <div class="w-full px-4 py-7 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Learning progress</p>
+                <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                     My Workshops
                 </h1>
                 <p class="text-slate-500 text-sm mt-1">
@@ -40,19 +41,19 @@
         <!-- Tab 1: In Progress Workshops -->
         <div x-show="activeTab === 'active'">
             @if (empty($activeWorkshops))
-                <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center shadow-xs">
+                <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center shadow-sm">
                     <h3 class="text-base font-bold text-slate-900">No active workshops in progress</h3>
                     <p class="mt-1 text-xs text-slate-500 max-w-sm mx-auto">
                         You have finished your active workshops or haven't joined one yet.
                     </p>
-                    <a href="{{ route('teacher.workshops.index') }}" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 shadow-xs transition">
+                    <a href="{{ route('teacher.workshops.index') }}" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 shadow-sm transition">
                         Discover Workshops
                     </a>
                 </div>
             @else
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     @foreach ($activeWorkshops as $item)
-                        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs flex flex-col justify-between hover:border-emerald-200 transition-all">
+                        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm flex flex-col justify-between hover:border-emerald-200 transition-all">
                             <div>
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="inline-block text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/70 rounded-md px-2.5 py-0.5">
@@ -96,18 +97,18 @@
 
                                 @if ($item->next_module)
                                     <a href="{{ route('teacher.learning.module', [$item->workshop, $item->next_module]) }}"
-                                       class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-xl transition-colors shadow-xs">
+                                       class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-xl transition-colors shadow-sm">
                                         {{ $item->completed_modules === 0 ? 'Start Module ' . $item->next_module_sequence : 'Resume Module ' . $item->next_module_sequence }} &rarr;
                                     </a>
                                 @else
                                     @if ($item->workshop->assessment?->module_id)
                                         <a href="{{ route('teacher.learning.module', [$item->workshop, $item->workshop->assessment->module_id]) }}"
-                                           class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-xl transition-colors shadow-xs">
+                                           class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-xl transition-colors shadow-sm">
                                             Continue to Module Quiz &rarr;
                                         </a>
                                     @else
                                         <a href="{{ route('teacher.workshops.show', $item->workshop) }}"
-                                           class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-xl transition-colors shadow-xs">
+                                           class="inline-flex items-center gap-1.5 text-xs font-semibold text-white bg-emerald-600 hover:bg-emerald-700 px-4 py-2 rounded-xl transition-colors shadow-sm">
                                             View Modules &rarr;
                                         </a>
                                     @endif
@@ -122,7 +123,7 @@
         <!-- Tab 2: Completed & Certified Workshops -->
         <div x-show="activeTab === 'completed'" style="display: none;">
             @if (empty($completedWorkshops))
-                <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center shadow-xs">
+                <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center shadow-sm">
                     <h3 class="text-base font-bold text-slate-900">No completed workshops yet</h3>
                     <p class="mt-1 text-xs text-slate-500 max-w-sm mx-auto">
                         Complete all modules and pass the module quizzes in your registered workshops to unlock official certifications.
@@ -131,7 +132,7 @@
             @else
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     @foreach ($completedWorkshops as $item)
-                        <div class="bg-white rounded-2xl border border-emerald-200/80 p-6 shadow-xs flex flex-col justify-between hover:shadow-md transition-all">
+                        <div class="bg-white rounded-2xl border border-emerald-200/80 p-6 shadow-sm flex flex-col justify-between hover:shadow-md transition-all">
                             <div>
                                 <div class="flex items-center justify-between gap-2">
                                     <span class="inline-block text-[11px] font-semibold text-emerald-800 bg-emerald-100 border border-emerald-200 rounded-md px-2.5 py-0.5">
@@ -161,12 +162,12 @@
 
                             <div class="mt-5 pt-4 border-t border-slate-100 flex items-center gap-2">
                                 <a href="{{ route('teacher.assessments.certificate', $item->workshop) }}" target="_blank"
-                                   class="flex-1 text-center py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-xs font-semibold text-white transition-colors shadow-xs">
+                                   class="flex-1 text-center py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-xs font-semibold text-white transition-colors shadow-sm">
                                     Certificate
                                 </a>
                                 @if ($item->workshop->classroomPackage)
                                     <a href="{{ route('teacher.packages.show', $item->workshop->classroomPackage) }}"
-                                       class="flex-1 text-center py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-semibold text-white transition-colors shadow-xs">
+                                       class="flex-1 text-center py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-semibold text-white transition-colors shadow-sm">
                                         Workshop Repository
                                     </a>
                                 @endif

@@ -1,31 +1,35 @@
 <x-guest-layout>
-    <div class="mb-4 text-sm text-gray-600">
-        {{ __('Thanks for signing up! Before getting started, could you verify your email address by clicking on the link we just emailed to you? If you didn\'t receive the email, we will gladly send you another.') }}
+    <div class="mb-7 text-center">
+        <span class="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-emerald-700">Email verification</span>
+        <h1 class="mt-3 text-2xl font-extrabold tracking-tight text-slate-950">Verify your email address</h1>
+        <p class="mt-1.5 text-sm leading-6 text-slate-500">
+            {{ __('Thanks for signing up! Before getting started, please verify your email address by clicking the link we just emailed to you.') }}
+        </p>
     </div>
 
     @if (session('status') == 'verification-link-sent')
-        <div class="mb-4 font-medium text-sm text-green-600">
-            {{ __('A new verification link has been sent to the email address you provided during registration.') }}
-        </div>
+        <x-auth-session-status class="mb-5" :status="__('A new verification link has been sent to the email address you provided during registration.')" />
     @endif
 
-    <div class="mt-4 flex items-center justify-between">
+    <div class="space-y-3">
         <form method="POST" action="{{ route('verification.send') }}">
             @csrf
 
-            <div>
-                <x-primary-button>
-                    {{ __('Resend Verification Email') }}
-                </x-primary-button>
-            </div>
+            <x-primary-button class="w-full justify-center px-6 py-3">
+                {{ __('Resend verification email') }}
+            </x-primary-button>
         </form>
 
         <form method="POST" action="{{ route('logout') }}">
             @csrf
 
-            <button type="submit" class="underline text-sm text-gray-600 hover:text-gray-900 rounded-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                {{ __('Log Out') }}
-            </button>
+            <x-secondary-button class="w-full justify-center px-6 py-3" type="submit">
+                {{ __('Sign out') }}
+            </x-secondary-button>
         </form>
     </div>
+
+    <p class="mt-5 border-t border-slate-200 pt-5 text-center text-xs leading-5 text-slate-500">
+        {{ __("Didn't receive the email? Check your spam folder before requesting a new link.") }}
+    </p>
 </x-guest-layout>

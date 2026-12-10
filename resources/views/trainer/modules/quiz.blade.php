@@ -10,7 +10,7 @@
             ? route('trainer.workshops.show', $workshop)
             : route('trainer.courses.show', $courseRoute);
     @endphp
-    <x-slot name="title">Module Quiz — B-READY</x-slot>
+    <x-slot name="title">Module Quiz</x-slot>
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
@@ -78,15 +78,6 @@
                 </div>
             @endif
 
-            @if (session('success'))
-                <div class="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-emerald-900 text-sm font-medium shadow-sm flex items-center gap-3">
-                    <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span>{{ session('success') }}</span>
-                </div>
-            @endif
-
             <section class="space-y-4 rounded-2xl border border-emerald-200/80 bg-emerald-50/40 p-6 shadow-sm">
                 <div>
                     <h3 class="text-base font-bold text-slate-900">Import a complete quiz</h3>
@@ -135,9 +126,9 @@
                 @endif
 
                 <!-- Quiz Settings Card -->
-                <section class="space-y-5 rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-xs">
+                <section class="space-y-5 rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-sm">
                     <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
-                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shadow-xs">
+                        <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shadow-sm">
                             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -152,13 +143,13 @@
                     <div>
                         <label for="title" class="block text-sm font-semibold text-slate-800 mb-1.5">Quiz title <span class="text-red-500">*</span></label>
                         <input id="title" name="title" value="{{ old('title', $quiz->title) }}" required maxlength="255"
-                            class="block w-full rounded-xl border-slate-300 shadow-xs text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5">
+                            class="block w-full rounded-xl border-slate-300 shadow-sm text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5">
                     </div>
 
                     <div>
                         <label for="description" class="block text-sm font-semibold text-slate-800 mb-1.5">Instructions</label>
                         <textarea id="description" name="description" rows="2"
-                            class="block w-full rounded-xl border-slate-300 shadow-xs text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5">{{ old('description', $quiz->description) }}</textarea>
+                            class="block w-full rounded-xl border-slate-300 shadow-sm text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5">{{ old('description', $quiz->description) }}</textarea>
                     </div>
 
                     <div class="grid gap-5 sm:grid-cols-3">
@@ -166,28 +157,28 @@
                             <label for="passing_score" class="block text-sm font-semibold text-slate-800 mb-1.5">Passing score (%)</label>
                             <input id="passing_score" type="number" name="passing_score" min="1" max="100" required
                                 value="{{ old('passing_score', $quiz->passing_score) }}"
-                                class="block w-full rounded-xl border-slate-300 shadow-xs text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5">
+                                class="block w-full rounded-xl border-slate-300 shadow-sm text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5">
                         </div>
                         <div>
                             <label for="time_limit" class="block text-sm font-semibold text-slate-800 mb-1.5">Time limit (minutes)</label>
                             <input id="time_limit" type="number" name="time_limit" min="1" required
                                 value="{{ old('time_limit', $quiz->time_limit) }}"
-                                class="block w-full rounded-xl border-slate-300 shadow-xs text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5">
+                                class="block w-full rounded-xl border-slate-300 shadow-sm text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5">
                         </div>
                         <div>
                             <label for="max_attempts" class="block text-sm font-semibold text-slate-800 mb-1.5">Maximum attempts</label>
                             <input id="max_attempts" type="number" name="max_attempts" min="1" required
                                 value="{{ old('max_attempts', $quiz->max_attempts) }}"
-                                class="block w-full rounded-xl border-slate-300 shadow-xs text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5">
+                                class="block w-full rounded-xl border-slate-300 shadow-sm text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5">
                         </div>
                     </div>
                 </section>
 
                 <!-- Quiz Questions Builder -->
-                <section class="space-y-5 rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-xs">
+                <section class="space-y-5 rounded-2xl border border-slate-200/80 bg-white p-6 sm:p-7 shadow-sm">
                     <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-100">
                         <div class="flex items-center gap-3">
-                            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shadow-xs">
+                            <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center shadow-sm">
                                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                                 </svg>
@@ -210,7 +201,7 @@
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <div>
                                         <label class="block text-xs font-semibold text-slate-700 mb-1">Question type</label>
-                                        <select name="questions[{{ $questionIndex }}][type]" class="question-type block w-full rounded-xl border-slate-300 bg-white shadow-xs text-sm focus:border-emerald-500 focus:ring-emerald-500/20">
+                                        <select name="questions[{{ $questionIndex }}][type]" class="question-type block w-full rounded-xl border-slate-300 bg-white shadow-sm text-sm focus:border-emerald-500 focus:ring-emerald-500/20">
                                             <option value="multiple_choice" @selected(($question['type'] ?? 'multiple_choice') === 'multiple_choice')>Multiple choice</option>
                                             <option value="true_false" @selected(($question['type'] ?? '') === 'true_false')>True / False</option>
                                             <option value="fill_blank" @selected(($question['type'] ?? '') === 'fill_blank')>Fill in the blank</option>
@@ -220,14 +211,14 @@
                                     <div>
                                         <label class="block text-xs font-semibold text-slate-700 mb-1">Points</label>
                                         <input type="number" name="questions[{{ $questionIndex }}][points]" min="1" required value="{{ $question['points'] ?? 1 }}"
-                                            class="block w-full rounded-xl border-slate-300 bg-white shadow-xs text-sm focus:border-emerald-500 focus:ring-emerald-500/20">
+                                            class="block w-full rounded-xl border-slate-300 bg-white shadow-sm text-sm focus:border-emerald-500 focus:ring-emerald-500/20">
                                     </div>
                                 </div>
 
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-700 mb-1">Question text</label>
                                     <textarea name="questions[{{ $questionIndex }}][question_text]" rows="2" required
-                                        class="block w-full rounded-xl border-slate-300 bg-white shadow-xs text-sm focus:border-emerald-500 focus:ring-emerald-500/20">{{ $question['question_text'] ?? '' }}</textarea>
+                                        class="block w-full rounded-xl border-slate-300 bg-white shadow-sm text-sm focus:border-emerald-500 focus:ring-emerald-500/20">{{ $question['question_text'] ?? '' }}</textarea>
                                 </div>
 
                                 <div data-question-type="multiple_choice" class="question-type-fields grid gap-3 sm:grid-cols-2">
@@ -248,7 +239,7 @@
 
                                 <div data-question-type="true_false" class="question-type-fields">
                                     <label class="block text-xs font-semibold text-slate-700 mb-1">Correct answer</label>
-                                    <select name="questions[{{ $questionIndex }}][true_false_answer]" class="block w-full max-w-xs rounded-xl border-slate-300 bg-white shadow-xs text-sm focus:border-emerald-500">
+                                    <select name="questions[{{ $questionIndex }}][true_false_answer]" class="block w-full max-w-xs rounded-xl border-slate-300 bg-white shadow-sm text-sm focus:border-emerald-500">
                                         <option value="True" @selected(($question['true_false_answer'] ?? 'True') === 'True')>True</option>
                                         <option value="False" @selected(($question['true_false_answer'] ?? 'True') === 'False')>False</option>
                                     </select>
@@ -257,7 +248,7 @@
                                 <div data-question-type="fill_blank" class="question-type-fields">
                                     <label class="block text-xs font-semibold text-slate-700 mb-1">Accepted answers</label>
                                     <textarea name="questions[{{ $questionIndex }}][accepted_answers]" rows="3" placeholder="One accepted answer per line"
-                                        class="block w-full rounded-xl border-slate-300 bg-white shadow-xs text-sm focus:border-emerald-500">{{ $question['accepted_answers'] ?? '' }}</textarea>
+                                        class="block w-full rounded-xl border-slate-300 bg-white shadow-sm text-sm focus:border-emerald-500">{{ $question['accepted_answers'] ?? '' }}</textarea>
                                     <p class="mt-1 text-xs text-slate-500">Learner answers ignore case and extra spaces. Add alternate correct spellings on separate lines.</p>
                                 </div>
                             </fieldset>
@@ -271,10 +262,10 @@
                     </div>
                 </section>
 
-                <section class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+                <section class="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
                     <label class="flex items-center gap-2.5 text-sm font-semibold text-slate-800 cursor-pointer">
                         <input type="checkbox" name="is_published" value="1" {{ old('is_published', $quiz->is_published) ? 'checked' : '' }}
-                            class="rounded border-slate-300 text-emerald-600 shadow-xs focus:ring-emerald-500">
+                            class="rounded border-slate-300 text-emerald-600 shadow-sm focus:ring-emerald-500">
                         Publish quiz (required before publishing the course)
                     </label>
 
@@ -294,7 +285,7 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Question type</label>
-                            <select name="questions[__QUESTION__][type]" class="question-type block w-full rounded-xl border-slate-300 bg-white shadow-xs text-sm focus:border-emerald-500 focus:ring-emerald-500/20">
+                            <select name="questions[__QUESTION__][type]" class="question-type block w-full rounded-xl border-slate-300 bg-white shadow-sm text-sm focus:border-emerald-500 focus:ring-emerald-500/20">
                                 <option value="multiple_choice">Multiple choice</option>
                                 <option value="true_false">True / False</option>
                                 <option value="fill_blank">Fill in the blank</option>
@@ -302,12 +293,12 @@
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Points</label>
-                            <input type="number" name="questions[__QUESTION__][points]" min="1" required value="1" class="block w-full rounded-xl border-slate-300 bg-white shadow-xs text-sm focus:border-emerald-500 focus:ring-emerald-500/20">
+                            <input type="number" name="questions[__QUESTION__][points]" min="1" required value="1" class="block w-full rounded-xl border-slate-300 bg-white shadow-sm text-sm focus:border-emerald-500 focus:ring-emerald-500/20">
                         </div>
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Question text</label>
-                        <textarea name="questions[__QUESTION__][question_text]" rows="2" required class="block w-full rounded-xl border-slate-300 bg-white shadow-xs text-sm focus:border-emerald-500 focus:ring-emerald-500/20"></textarea>
+                        <textarea name="questions[__QUESTION__][question_text]" rows="2" required class="block w-full rounded-xl border-slate-300 bg-white shadow-sm text-sm focus:border-emerald-500 focus:ring-emerald-500/20"></textarea>
                     </div>
                     <div data-question-type="multiple_choice" class="question-type-fields grid gap-3 sm:grid-cols-2">
                         @foreach (range(0, 3) as $choiceIndex)
@@ -319,14 +310,14 @@
                     </div>
                     <div data-question-type="true_false" class="question-type-fields hidden">
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Correct answer</label>
-                        <select name="questions[__QUESTION__][true_false_answer]" disabled class="block w-full max-w-xs rounded-xl border-slate-300 bg-white shadow-xs text-sm focus:border-emerald-500">
+                        <select name="questions[__QUESTION__][true_false_answer]" disabled class="block w-full max-w-xs rounded-xl border-slate-300 bg-white shadow-sm text-sm focus:border-emerald-500">
                             <option value="True">True</option>
                             <option value="False">False</option>
                         </select>
                     </div>
                     <div data-question-type="fill_blank" class="question-type-fields hidden">
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Accepted answers</label>
-                        <textarea name="questions[__QUESTION__][accepted_answers]" rows="3" disabled placeholder="One accepted answer per line" class="block w-full rounded-xl border-slate-300 bg-white shadow-xs text-sm focus:border-emerald-500"></textarea>
+                        <textarea name="questions[__QUESTION__][accepted_answers]" rows="3" disabled placeholder="One accepted answer per line" class="block w-full rounded-xl border-slate-300 bg-white shadow-sm text-sm focus:border-emerald-500"></textarea>
                         <p class="mt-1 text-xs text-slate-500">Add alternate correct answers on separate lines.</p>
                     </div>
                 </fieldset>

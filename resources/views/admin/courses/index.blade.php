@@ -5,14 +5,15 @@
     <div class="bg-white border-b border-slate-200/80">
         <div class="w-full px-4 py-7 sm:px-6 lg:px-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
-                <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">Courses &amp; Modules Oversight</h1>
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Curriculum oversight</p>
+                <h1 class="mt-1 text-2xl font-extrabold text-slate-900 tracking-tight">Courses &amp; Modules Oversight</h1>
                 <p class="text-sm text-slate-500 mt-1">Review DRR master curricula, sequence of modules, downloadable materials, and quizzes.</p>
             </div>
         </div>
     </div>
 
     <div class="w-full px-4 sm:px-6 lg:px-8 mt-6">
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
@@ -52,7 +53,7 @@
                                 </td>
                                 <td class="py-3.5 px-4 text-right">
                                     <a href="{{ route('admin.courses.show', $c) }}" 
-                                       class="inline-flex items-center px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs shadow-2xs transition">
+                                       class="inline-flex items-center px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs shadow-sm transition">
                                         Inspect
                                     </a>
                                 </td>

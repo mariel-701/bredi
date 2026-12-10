@@ -1,5 +1,5 @@
 <x-layouts.trainer>
-    <x-slot name="title">{{ $course->title }} — B-READY</x-slot>
+    <x-slot name="title">{{ $course->title }}</x-slot>
     @php
         $courseRoute = ['id' => $course->id];
         $moduleCreateRoute = ['courseId' => $course->id];
@@ -126,12 +126,6 @@
                 </div>
             @endif
 
-            @if (session('success'))
-                <div class="rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-medium text-emerald-900 shadow-sm">
-                    {{ session('success') }}
-                </div>
-            @endif
-
             @if (! $workshop && $course->status === 'published' && $course->workshops->whereIn('status', ['published', 'ongoing'])->isEmpty())
                 @php
                     $draftWorkshop = $course->workshops->firstWhere('status', 'draft');
@@ -219,7 +213,7 @@
             <!-- Modules Section -->
             <div class="space-y-5">
                 @if ($course->status === 'published')
-                    <div class="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 text-xs text-emerald-950 flex items-start gap-3 shadow-xs">
+                    <div class="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4 text-xs text-emerald-950 flex items-start gap-3 shadow-sm">
                         <div class="h-8 w-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
@@ -431,7 +425,7 @@
                 <div class="flex flex-col-reverse gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
                     <form method="POST" action="{{ route('trainer.courses.save', $courseRoute) }}">
                         @csrf
-                        <button type="submit" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-xs transition hover:bg-slate-50">
+                        <button type="submit" class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:bg-slate-50">
                             Save
                         </button>
                     </form>

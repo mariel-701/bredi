@@ -9,7 +9,7 @@
             $materialRoute['workshop_id'] = $workshop->id;
         }
     @endphp
-    <x-slot name="title">Edit Material — B-READY</x-slot>
+    <x-slot name="title">Edit Material</x-slot>
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
@@ -60,7 +60,7 @@
                 <div class="lg:col-span-2 space-y-6">
 
                     @if ($errors->any())
-                        <div class="rounded-2xl bg-red-50 border border-red-200 p-4 shadow-xs">
+                        <div class="rounded-2xl bg-red-50 border border-red-200 p-4 shadow-sm">
                             <h3 class="text-sm font-bold text-red-900 mb-1">Please fix the following errors:</h3>
                             <ul class="list-disc list-inside text-xs text-red-700 space-y-1">
                                 @foreach ($errors->all() as $error)
@@ -78,9 +78,9 @@
                         @endif
 
                         <!-- Card 1: Material Details -->
-                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-7 space-y-6">
+                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-7 space-y-6">
                             <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shadow-xs">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shadow-sm">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                                     </svg>
@@ -102,7 +102,7 @@
                                         name="title"
                                         value="{{ old('title', $material->title) }}"
                                         required
-                                        class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
+                                        class="block w-full rounded-xl border-slate-300 shadow-sm text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
                                     >
                                 </div>
 
@@ -114,7 +114,7 @@
                                         id="type"
                                         name="type"
                                         required
-                                        class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
+                                        class="block w-full rounded-xl border-slate-300 shadow-sm text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
                                     >
                                         <option value="pdf" {{ old('type', $material->type) === 'pdf' ? 'selected' : '' }}>PDF Document</option>
                                         <option value="presentation" {{ old('type', $material->type) === 'presentation' ? 'selected' : '' }}>Presentation / Slides</option>
@@ -133,15 +133,15 @@
                                     id="description"
                                     name="description"
                                     rows="3"
-                                    class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
+                                    class="block w-full rounded-xl border-slate-300 shadow-sm text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
                                 >{{ old('description', $material->description) }}</textarea>
                             </div>
                         </div>
 
                         <!-- Card 2: Replace File or URL -->
-                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-7 space-y-6">
+                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-7 space-y-6">
                             <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
-                                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shadow-xs">
+                                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shadow-sm">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
                                     </svg>
@@ -192,13 +192,13 @@
                                     name="external_url"
                                     value="{{ old('external_url', $material->external_url) }}"
                                     placeholder="https://example.com/resource"
-                                    class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
+                                    class="block w-full rounded-xl border-slate-300 shadow-sm text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
                                 >
                             </div>
                         </div>
 
                         <div class="flex items-center justify-between gap-4 pt-2">
-                            <a href="{{ $workshop ? route('trainer.workshops.materials.index', $workshop) : route('trainer.courses.show', $course->id) }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-xs">
+                            <a href="{{ $workshop ? route('trainer.workshops.materials.index', $workshop) : route('trainer.courses.show', $course->id) }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-sm">
                                 Cancel &amp; Return
                             </a>
                             <button type="submit" class="inline-flex items-center gap-2 px-6 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700 shadow-sm transition">
@@ -211,7 +211,7 @@
 
                 <!-- Right Sidebar -->
                 <div class="space-y-6">
-                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-3">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-3">
                         <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-700">Module Context</h4>
                         <div>
                             <span class="text-xs text-slate-400">Course</span>

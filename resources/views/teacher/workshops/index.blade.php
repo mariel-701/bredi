@@ -1,11 +1,12 @@
 <x-dynamic-component component="layouts.teacher">
-    <x-slot name="title">Discover Workshops — B-READY</x-slot>
+    <x-slot name="title">Discover Workshops</x-slot>
 
     <!-- Header Banner (Full Width) -->
     <div class="bg-white border-b border-slate-200/80">
         <div class="w-full px-4 py-7 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Workshop catalog</p>
+                <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                     Discover Workshops
                 </h1>
                 <p class="text-slate-500 text-sm mt-1">
@@ -18,7 +19,7 @@
     <div class="w-full px-4 sm:px-6 lg:px-8 mt-6 space-y-6">
 
         <!-- Search & Filter Card -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
             <div class="w-full sm:w-auto">
                 <h2 class="text-base font-bold text-slate-900">Available Workshops</h2>
                 <p class="text-xs text-slate-500">Browse published workshops and modules from Disaster Risk Reduction trainers.</p>
@@ -35,9 +36,9 @@
                            name="search"
                            value="{{ request('search') }}"
                            placeholder="Search workshops, courses, or modules..."
-                           class="block w-full rounded-xl border border-slate-300 bg-white pl-9 pr-4 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-hidden focus:ring-1 focus:ring-emerald-500">
+                           class="block w-full rounded-xl border border-slate-300 bg-white pl-9 pr-4 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none focus:ring-1 focus:ring-emerald-500">
                 </div>
-                <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shrink-0 transition-colors shadow-xs">
+                <button type="submit" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shrink-0 transition-colors shadow-sm">
                     Search
                 </button>
                 @if (request('search'))
@@ -50,7 +51,7 @@
 
         <!-- Workshops Grid -->
         @if ($workshops->isEmpty())
-            <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center shadow-xs">
+            <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center shadow-sm">
                 <h3 class="text-base font-bold text-slate-900">No published workshops found</h3>
                 <p class="mt-1 text-xs text-slate-500 max-w-md mx-auto">
                     {{ request('search') ? 'No workshops or modules matched your search keyword. Try another term.' : 'There are currently no active published workshops available for registration.' }}
@@ -71,7 +72,7 @@
                         $modulesCount = $modules->count();
                     @endphp
 
-                    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs flex flex-col justify-between hover:shadow-md hover:border-emerald-200 transition-all">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm flex flex-col justify-between hover:shadow-md hover:border-emerald-200 transition-all">
                         <div>
                             <!-- Header tags -->
                             <div class="flex items-start justify-between gap-2">
@@ -162,7 +163,7 @@
 
                             @if ($isEnrolled)
                                 <a href="{{ route('teacher.workshops.show', $workshop) }}"
-                                   class="flex-1 text-center py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-semibold text-white transition-colors shadow-xs">
+                                   class="flex-1 text-center py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-semibold text-white transition-colors shadow-sm">
                                     Go to Course &rarr;
                                 </a>
                             @elseif ($deadlinePassed)
@@ -174,7 +175,7 @@
                                 <form method="POST" action="{{ route('teacher.workshops.register', $workshop) }}" class="flex-1">
                                     @csrf
                                     <button type="submit"
-                                            class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-semibold text-white transition-colors shadow-xs">
+                                            class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-semibold text-white transition-colors shadow-sm">
                                         Enroll Now
                                     </button>
                                 </form>

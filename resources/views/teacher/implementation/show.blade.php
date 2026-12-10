@@ -16,7 +16,7 @@
                 <p class="text-xs text-slate-500 mt-1">Conducted on <strong class="text-slate-700">{{ $implementation->implementation_date->format('F d, Y') }}</strong></p>
             </div>
             <div>
-                <a href="{{ route('teacher.implementations.index') }}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-xs">
+                <a href="{{ route('teacher.implementations.index') }}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-sm">
                     <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                     </svg>
@@ -29,7 +29,7 @@
     <div class="w-full px-4 sm:px-6 lg:px-8 mt-6 space-y-6">
 
         <!-- Implementation Overview Header Card -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
                 <div>
                     <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-md px-2.5 py-1">
@@ -69,14 +69,14 @@
             <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-3">Automated Performance Aggregates</h3>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
                 <!-- Students Reached -->
-                <div class="bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs">
+                <div class="bg-white rounded-xl p-5 border border-slate-200/80 shadow-sm">
                     <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Students Reached</span>
                     <div class="mt-2 text-3xl font-extrabold text-slate-900">{{ $analytics['total_students'] }}</div>
                     <span class="text-[11px] text-slate-500 mt-1 block">Participated in drill</span>
                 </div>
 
                 <!-- Passing Rate % -->
-                <div class="bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs">
+                <div class="bg-white rounded-xl p-5 border border-slate-200/80 shadow-sm">
                     <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Passing Rate</span>
                     <div class="mt-2 text-3xl font-extrabold text-emerald-600">{{ $analytics['passing_rate'] }}%</div>
                     <span class="text-[11px] text-emerald-700 font-medium mt-1 block">
@@ -85,14 +85,14 @@
                 </div>
 
                 <!-- Class Average -->
-                <div class="bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs">
+                <div class="bg-white rounded-xl p-5 border border-slate-200/80 shadow-sm">
                     <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Class Average</span>
                     <div class="mt-2 text-3xl font-extrabold text-emerald-600">{{ $analytics['average_percentage'] }}%</div>
                     <span class="text-[11px] text-slate-500 mt-1 block">Mean score: {{ $analytics['average_score'] }}</span>
                 </div>
 
                 <!-- High / Low Scores -->
-                <div class="bg-white rounded-xl p-5 border border-slate-200/80 shadow-xs">
+                <div class="bg-white rounded-xl p-5 border border-slate-200/80 shadow-sm">
                     <span class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider block">Score Spread</span>
                     <div class="mt-2 text-2xl font-extrabold text-slate-900">
                         {{ $analytics['highest_score'] }} <span class="text-xs font-normal text-slate-400">high</span> &bull; {{ $analytics['lowest_score'] }} <span class="text-xs font-normal text-slate-400">low</span>
@@ -103,7 +103,7 @@
         </div>
 
         <!-- Qualitative Reflection & Supporting Record -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-4">
             <h3 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-3">
                 Teacher Reflection &amp; Field Notes
             </h3>
@@ -141,7 +141,7 @@
         </div>
 
         <!-- Student Results Breakdown Table -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
             <div class="p-6 border-b border-slate-100 flex items-center justify-between">
                 <div>
                     <h3 class="text-base font-bold text-slate-900">Student Results Matrix</h3>

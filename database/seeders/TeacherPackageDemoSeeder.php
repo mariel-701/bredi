@@ -124,7 +124,7 @@ class TeacherPackageDemoSeeder extends Seeder
 
         // 3. Seed demo teacher accounts so Maria Santos (and active teacher accounts) see both Unlocked & Locked packages
         $demoTeachers = User::where('role', 'teacher')
-            ->whereIn('email', ['teacher@example.com', 'mvillarosa709@gmail.com', 'm00850555@gmail.com'])
+            ->whereIn('email', ['teacher@example.com', 'teacherbready@gmail.com', 'mvillarosa709@gmail.com', 'm00850555@gmail.com'])
             ->get();
 
         $unlockedWorkshop = Workshop::whereIn('status', ['published', 'ongoing'])

@@ -1,9 +1,10 @@
 <x-layouts.trainer>
-    <x-slot name="title">Trainer Reports — B-READY</x-slot>
+    <x-slot name="title">Trainer Reports</x-slot>
 
     <div class="border-b border-slate-200/80 bg-white">
         <div class="w-full px-4 py-7 sm:px-6 lg:px-8">
-            <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Trainer Reports</h1>
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Reporting</p>
+            <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">Trainer Reports</h1>
             <p class="mt-1 text-sm text-slate-500">Eight reports based on your authorized workshop and training records.</p>
         </div>
     </div>
@@ -40,14 +41,14 @@
                 'student-outcomes' => 'Student Learning Outcomes',
             ] as $type => $label)
                 <a href="{{ route('trainer.reports.show', $type) }}"
-                   class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs transition hover:border-emerald-300 hover:bg-emerald-50/30">
+                   class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50/30">
                     <p class="font-bold text-slate-900">{{ $label }}</p>
                     <p class="mt-1 text-xs font-semibold text-emerald-700">Open report →</p>
                 </a>
             @endforeach
         </div>
 
-        <section id="module-quiz-results" class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
+        <section id="module-quiz-results" class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             <div class="border-b border-slate-100 px-6 py-5">
                 <h2 class="text-lg font-bold text-slate-900">Module Quiz Submissions</h2>
             </div>

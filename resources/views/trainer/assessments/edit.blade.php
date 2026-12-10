@@ -1,5 +1,5 @@
 <x-layouts.trainer>
-    <x-slot name="title">Final Assessment — B-READY</x-slot>
+    <x-slot name="title">Final Assessment</x-slot>
 
     <div class="border-b border-slate-200/80 bg-white">
         <div class="w-full px-4 py-7 sm:px-6 lg:px-8">
@@ -39,7 +39,7 @@
             @csrf
             @method('PUT')
 
-            <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+            <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
                 <div class="grid gap-5 sm:grid-cols-2">
                     <div class="sm:col-span-2">
                         <label class="mb-1.5 block text-sm font-semibold text-slate-800">Assessment Title</label>
@@ -79,7 +79,7 @@
 
             <div class="space-y-4">
                 <template x-for="(question, questionIndex) in questions" :key="questionIndex">
-                    <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+                    <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm">
                         <div class="mb-4 flex items-center justify-between">
                             <h2 class="font-bold text-slate-900" x-text="'Question ' + (questionIndex + 1)"></h2>
                             <button type="button" x-show="questions.length > 1" @click="questions.splice(questionIndex, 1)"

@@ -16,7 +16,7 @@
 
     <div class="w-full px-4 sm:px-6 lg:px-8 mt-6 max-w-5xl">
         @if ($errors->any())
-            <div class="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs shadow-xs">
+            <div class="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs shadow-sm">
                 <p class="font-bold mb-1">Please correct the following errors:</p>
                 <ul class="list-disc pl-5 space-y-1">
                     @foreach ($errors->all() as $error)
@@ -30,7 +30,7 @@
             @csrf
 
             <!-- Account Credentials & Identity -->
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-5">
                 <h2 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-3">1. Account Credentials & Identity</h2>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -67,7 +67,7 @@
             </div>
 
             <!-- Role Selection -->
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-5">
                 <h2 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-3">2. Primary System Role</h2>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -104,7 +104,7 @@
             </div>
 
             <!-- Section 3: Portal Login Link & Email Dispatch -->
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-4">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
                 <h2 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-3 flex items-center gap-2">
                     <svg class="w-5 h-5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>

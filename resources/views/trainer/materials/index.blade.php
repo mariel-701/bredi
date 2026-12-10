@@ -1,5 +1,5 @@
 <x-layouts.trainer>
-    <x-slot name="title">{{ $workshop->title }} Materials — B-READY</x-slot>
+    <x-slot name="title">{{ $workshop->title }} Materials</x-slot>
     <x-slot name="header">
         <div class="space-y-3">
             <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-xs text-slate-500">

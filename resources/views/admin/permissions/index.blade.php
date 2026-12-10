@@ -25,7 +25,7 @@
 
     <div class="w-full px-4 sm:px-6 lg:px-8 mt-6 space-y-6">
         <!-- Matrix Card -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
             <div class="p-5 border-b border-slate-100">
                 <h2 class="text-base font-bold text-slate-900">Standard Role Capability Matrix</h2>
                 <p class="text-xs text-slate-500">Default access level assigned to each account type upon creation.</p>
@@ -102,7 +102,7 @@
         </div>
 
         <!-- Custom User Overrides Section -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
             <div class="p-5 border-b border-slate-100 flex items-center justify-between">
                 <div>
                     <h2 class="text-base font-bold text-slate-900">Customized User Permission Overrides</h2>
@@ -142,7 +142,7 @@
                                     </div>
                                 </td>
                                 <td class="py-3.5 px-4 text-right">
-                                    <a href="{{ route('admin.users.edit', $u) }}" class="px-3 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-[11px] shadow-2xs transition">
+                                    <a href="{{ route('admin.users.edit', $u) }}" class="px-3 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-[11px] shadow-sm transition">
                                         Modify
                                     </a>
                                 </td>

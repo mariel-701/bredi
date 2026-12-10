@@ -1,5 +1,5 @@
 <x-layouts.trainer>
-    <x-slot name="title">{{ $workshop->title }} — B-READY</x-slot>
+    <x-slot name="title">{{ $workshop->title }}</x-slot>
 
     <!-- Header Banner -->
     <div class="bg-white border-b border-slate-200/80">
@@ -108,7 +108,7 @@
 
         <!-- Overview Cards -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
                 <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Workshop Schedule</span>
                 <div class="mt-2 text-base font-bold text-slate-900">
                     {{ $workshop->start_date->format('M d, Y') }} – {{ $workshop->end_date->format('M d, Y') }}
@@ -118,7 +118,7 @@
                 </div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
                 <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Enrolled Teachers</span>
                 <div class="mt-2 flex items-baseline gap-2">
                     <span class="text-3xl font-extrabold text-slate-900">{{ $workshop->workshopTeachers->count() }}</span>
@@ -126,7 +126,7 @@
                 </div>
             </div>
 
-            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
                 <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Course Curriculum</span>
                 <div class="mt-2 flex items-baseline gap-2">
                     <span class="text-3xl font-extrabold text-slate-900">{{ $modules->count() }}</span>
@@ -141,7 +141,7 @@
             <div class="lg:col-span-2 space-y-6">
 
                 <!-- Course & Modules Section -->
-                <div id="course-content" class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+                <div id="course-content" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                     <div class="px-6 py-5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <h2 class="text-base font-bold text-slate-900">Attached Course &amp; Modules</h2>
@@ -313,7 +313,7 @@
                 </div>
 
                 <!-- Enrolled Teachers Roster -->
-                <div id="participants" class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+                <div id="participants" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                     <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between">
                         <div>
                             <h2 class="text-base font-bold text-slate-900">Registered Teachers</h2>
@@ -396,7 +396,7 @@
 
             <!-- Right 1 col: Readiness & Quick Edit -->
             <div class="space-y-6">
-                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
                     <h3 class="text-sm font-bold text-slate-900">Publication Readiness</h3>
 
                     @if (in_array($workshop->status, ['published', 'ongoing'], true))

@@ -22,7 +22,7 @@
 
     <div class="w-full px-4 sm:px-6 lg:px-8 mt-6 max-w-5xl">
         @if ($errors->any())
-            <div class="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs shadow-xs">
+            <div class="mb-6 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs shadow-sm">
                 <p class="font-bold mb-1">Please fix the following validation errors:</p>
                 <ul class="list-disc pl-5 space-y-1">
                     @foreach ($errors->all() as $error)
@@ -37,7 +37,7 @@
             @method('PUT')
 
             <!-- Account Credentials -->
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-5">
                 <h2 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-3">1. Account Details</h2>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
@@ -77,7 +77,7 @@
             </div>
 
             <!-- Role Selection -->
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-5">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-5">
                 <h2 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-3">2. Assigned Role</h2>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">

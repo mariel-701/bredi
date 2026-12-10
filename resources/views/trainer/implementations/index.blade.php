@@ -1,9 +1,10 @@
 <x-layouts.trainer>
-    <x-slot name="title">Classroom Implementations — B-READY</x-slot>
+    <x-slot name="title">Classroom Implementations</x-slot>
 
     <div class="border-b border-slate-200/80 bg-white">
         <div class="w-full px-4 py-7 sm:px-6 lg:px-8">
-            <h1 class="text-2xl font-extrabold tracking-tight text-slate-900">Classroom Implementations</h1>
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Classroom program</p>
+            <h1 class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900">Classroom Implementations</h1>
             <p class="mt-1 text-sm text-slate-500">Review certified teachers’ classroom submissions and student outcomes.</p>
         </div>
     </div>
@@ -20,7 +21,7 @@
             </div>
         </div>
 
-        <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
+        <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             @if ($implementations->isEmpty())
                 <div class="p-10 text-center text-sm text-slate-500">No classroom implementation records have been submitted.</div>
             @else

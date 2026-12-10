@@ -1,11 +1,12 @@
 <x-dynamic-component component="layouts.teacher">
-    <x-slot name="title">Personal Reports — B-READY</x-slot>
+    <x-slot name="title">Personal Reports</x-slot>
 
     <!-- Header Banner (Full Width) -->
     <div class="bg-white border-b border-slate-200/80">
         <div class="w-full px-4 py-7 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2 tracking-tight">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Personal reports</p>
+                <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                     Personal Reports
                 </h1>
                 <p class="text-slate-500 text-sm mt-1">
@@ -20,22 +21,22 @@
 
         <!-- Aggregate Stats Row (Matches Trainer Side) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
                 <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Workshops Joined</span>
                 <div class="mt-3 text-3xl font-extrabold text-slate-900">{{ $trainingProgress->count() }}</div>
                 <div class="mt-1 text-xs text-slate-400">Active &amp; completed cohorts</div>
             </div>
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
                 <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Certificates</span>
                 <div class="mt-3 text-3xl font-extrabold text-amber-600">{{ $certifications->count() }}</div>
                 <div class="mt-1 text-xs text-slate-400">Accreditation credentials</div>
             </div>
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
                 <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Students Reached</span>
                 <div class="mt-3 text-3xl font-extrabold text-slate-900">{{ number_format($totalStudentsReached) }}</div>
                 <div class="mt-1 text-xs text-emerald-600 font-semibold">Classroom deployments</div>
             </div>
-            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs">
+            <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-sm">
                 <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Class Average</span>
                 <div class="mt-3 text-3xl font-extrabold text-emerald-600">{{ $overallClassAverage }}%</div>
                 <div class="mt-1 text-xs text-slate-400">Student assessment score</div>
@@ -93,7 +94,7 @@
                 <div class="bg-white rounded-2xl border border-dashed border-slate-300 p-8 text-center text-xs text-slate-500">
                     You have not registered for any disaster risk reduction workshops yet.
                     <div class="mt-3">
-                        <a href="{{ route('teacher.workshops.index') }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs shadow-xs hover:bg-emerald-700">
+                        <a href="{{ route('teacher.workshops.index') }}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 text-white font-bold text-xs shadow-sm hover:bg-emerald-700">
                             Discover Workshops
                         </a>
                     </div>
@@ -101,7 +102,7 @@
             @else
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     @foreach ($trainingProgress as $item)
-                        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs flex flex-col justify-between hover:border-emerald-300 transition-all">
+                        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm flex flex-col justify-between hover:border-emerald-300 transition-all">
                             <div>
                                 <div class="flex items-start justify-between gap-3">
                                     <div>
@@ -147,12 +148,12 @@
 
                                 @if ($item->next_module)
                                     <a href="{{ route('teacher.learning.module', [$item->workshop, $item->next_module]) }}"
-                                       class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-colors">
+                                       class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-colors">
                                         Resume Module {{ $item->next_module_sequence }} &rarr;
                                     </a>
                                 @else
                                     <a href="{{ route('teacher.workshops.show', $item->workshop) }}"
-                                       class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-colors">
+                                       class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-colors">
                                         Review Course &bull; 100%
                                     </a>
                                 @endif
@@ -183,7 +184,7 @@
                     No assessment attempts recorded yet. Finish all required modules in your workshops to unlock the final examination.
                 </div>
             @else
-                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                     <div class="overflow-x-auto">
                         <table class="w-full text-left text-xs">
                             <thead class="bg-slate-50 text-slate-600 font-bold uppercase tracking-wider border-b border-slate-200">
@@ -228,7 +229,7 @@
                                         <td class="p-4 text-right">
                                             @if ($att->assessment && ($att->workshop || $att->assessment->workshop))
                                                 <a href="{{ route('teacher.assessments.result', [$att->workshop ?? $att->assessment->workshop, $att]) }}"
-                                                   class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-emerald-600 hover:bg-slate-50 shadow-2xs transition-colors">
+                                                   class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-emerald-600 hover:bg-slate-50 shadow-sm transition-colors">
                                                     View Feedback
                                                 </a>
                                             @endif
@@ -314,13 +315,13 @@
 
                             <div class="mt-5 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
                                 <a href="{{ route('teacher.assessments.certificate', $cert->workshop) }}" target="_blank"
-                                   class="flex-1 text-center py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-xs transition-colors">
+                                   class="flex-1 text-center py-2 px-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-sm transition-colors">
                                     View / Print &rarr;
                                 </a>
 
                                 @if ($cert->workshop->classroomPackage)
                                     <a href="{{ route('teacher.packages.show', $cert->workshop->classroomPackage) }}"
-                                       class="py-2 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-emerald-700 font-bold text-xs transition-colors shadow-2xs">
+                                       class="py-2 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-emerald-700 font-bold text-xs transition-colors shadow-sm">
                                         Repository
                                     </a>
                                 @endif
@@ -352,17 +353,17 @@
 
             <!-- Aggregate Performance Summary Cards -->
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
                     <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Total Sessions</span>
                     <div class="mt-2 text-3xl font-black text-slate-900">{{ $totalImplementations }}</div>
                     <span class="text-[11px] text-slate-500 mt-1 block">Completed rollouts</span>
                 </div>
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
                     <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Total Students Reached</span>
                     <div class="mt-2 text-3xl font-black text-emerald-600">{{ number_format($totalStudentsReached) }}</div>
                     <span class="text-[11px] text-slate-500 mt-1 block">Anonymously evaluated</span>
                 </div>
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
                     <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Students Passed / Failed</span>
                     <div class="mt-2 text-2xl font-black text-emerald-600">
                         {{ $totalPassedStudents }} <span class="text-xs font-semibold text-slate-400">pass</span> &bull; 
@@ -370,7 +371,7 @@
                     </div>
                     <span class="text-[11px] text-slate-500 mt-1 block">70% passing standard</span>
                 </div>
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
                     <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Dynamically Computed Average</span>
                     <div class="mt-2 text-3xl font-black text-sky-600">{{ $overallClassAverage }}%</div>
                     <span class="text-[11px] text-slate-500 mt-1 block">Database AVG aggregation</span>
@@ -387,7 +388,7 @@
                         @php
                             $sessionAverage = round((float) $imp->studentResults->avg('percentage'), 1);
                         @endphp
-                        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-xs space-y-4 hover:border-slate-300 transition-all">
+                        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 shadow-sm space-y-4 hover:border-slate-300 transition-all">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                                 <div>
                                     <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded">
@@ -403,7 +404,7 @@
                                         Conducted: <strong class="text-slate-800">{{ $imp->implementation_date->format('M d, Y') }}</strong>
                                     </span>
                                     <a href="{{ route('teacher.implementations.show', $imp) }}" 
-                                       class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-2xs transition-colors">
+                                       class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 shadow-sm transition-colors">
                                         Detailed Analytics &rarr;
                                     </a>
                                 </div>

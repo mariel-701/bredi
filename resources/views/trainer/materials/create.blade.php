@@ -1,5 +1,5 @@
 <x-layouts.trainer>
-    <x-slot name="title">Add Material — B-READY</x-slot>
+    <x-slot name="title">Add Material</x-slot>
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
@@ -55,7 +55,7 @@
                 <div class="lg:col-span-2 space-y-6">
 
                     @if ($errors->any())
-                        <div class="rounded-2xl bg-red-50 border border-red-200 p-4 shadow-xs">
+                        <div class="rounded-2xl bg-red-50 border border-red-200 p-4 shadow-sm">
                             <div class="flex items-start gap-3">
                                 <div class="shrink-0 p-1 bg-red-100 rounded-lg text-red-600">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -81,9 +81,9 @@
                         @endif
 
                         <!-- Card 1: Material Details -->
-                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-7 space-y-6">
+                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-7 space-y-6">
                             <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shadow-xs">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shadow-sm">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
                                     </svg>
@@ -106,7 +106,7 @@
                                         value="{{ old('title') }}"
                                         required
                                         placeholder="e.g. Disaster Preparedness Field Guide"
-                                        class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 placeholder:text-slate-400 transition"
+                                        class="block w-full rounded-xl border-slate-300 shadow-sm text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 placeholder:text-slate-400 transition"
                                     >
                                 </div>
 
@@ -118,7 +118,7 @@
                                         id="type"
                                         name="type"
                                         required
-                                        class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
+                                        class="block w-full rounded-xl border-slate-300 shadow-sm text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
                                     >
                                         <option value="">Select material type</option>
                                         <option value="pdf" {{ old('type') === 'pdf' ? 'selected' : '' }}>PDF Document</option>
@@ -139,15 +139,15 @@
                                     name="description"
                                     rows="3"
                                     placeholder="Briefly explain what teachers should read or review in this resource."
-                                    class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 placeholder:text-slate-400 transition"
+                                    class="block w-full rounded-xl border-slate-300 shadow-sm text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 placeholder:text-slate-400 transition"
                                 >{{ old('description') }}</textarea>
                             </div>
                         </div>
 
                         <!-- Card 2: File Upload or Link -->
-                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-7 space-y-6">
+                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-7 space-y-6">
                             <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
-                                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shadow-xs">
+                                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center shadow-sm">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
                                     </svg>
@@ -199,7 +199,7 @@
                                     name="external_url"
                                     value="{{ old('external_url') }}"
                                     placeholder="https://www.youtube.com/watch?v=... or Google Drive link"
-                                    class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 placeholder:text-slate-400 transition"
+                                    class="block w-full rounded-xl border-slate-300 shadow-sm text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 placeholder:text-slate-400 transition"
                                 >
                                 <p class="mt-1.5 text-xs text-slate-500">
                                     Great for YouTube training videos, Google Drive folders, or DepEd DRRM portal references.
@@ -211,7 +211,7 @@
                         <div class="flex items-center justify-between gap-4 pt-2">
                             <a
                                 href="{{ $workshop ? route('trainer.workshops.materials.index', $workshop) : route('trainer.courses.show', $course->id) }}"
-                                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-xs"
+                                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-sm"
                             >
                                 <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />

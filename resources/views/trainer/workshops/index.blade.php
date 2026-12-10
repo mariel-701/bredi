@@ -1,5 +1,5 @@
 <x-layouts.trainer>
-    <x-slot name="title">Workshops — B-READY</x-slot>
+    <x-slot name="title">Workshops</x-slot>
 
     <div class="bready-page-header">
         <div class="bready-page-shell flex flex-col justify-between gap-5 py-7 sm:flex-row sm:items-end">
@@ -18,13 +18,6 @@
     </div>
 
     <div class="bready-page-shell mt-6 space-y-6">
-        @if (session('success'))
-            <div class="flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm font-medium text-emerald-800" role="alert">
-                <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                {{ session('success') }}
-            </div>
-        @endif
-
         @if ($errors->has('workshop'))
             <div class="rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm font-medium text-rose-800" role="alert">{{ $errors->first('workshop') }}</div>
         @endif
@@ -114,7 +107,7 @@
 
                         <div class="flex items-center justify-end border-t border-slate-100 px-5 py-3.5">
                             <a href="{{ route('trainer.workshops.show', $workshop) }}" class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 transition hover:text-emerald-900">
-                                Open workshop <span aria-hidden="true">→</span>
+                                Open workspace <span aria-hidden="true">→</span>
                             </a>
                         </div>
                     </article>

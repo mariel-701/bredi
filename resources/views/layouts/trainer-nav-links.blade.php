@@ -9,7 +9,7 @@
         || (request()->routeIs('trainer.reports.show') && ! $progressActive);
     $implementationsActive = request()->routeIs('trainer.implementations.*');
     $certificatesActive = request()->routeIs('trainer.certificates.*');
-    $linkClasses = 'flex min-h-9 items-center gap-2 rounded-md px-2 py-1.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600';
+    $linkClasses = 'flex min-h-[2.25rem] items-center gap-2 rounded-md px-2 py-1.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600';
     $activeClasses = 'bg-emerald-50 text-emerald-800';
     $inactiveClasses = 'text-slate-600 hover:bg-slate-100 hover:text-slate-900';
     $treeButtonClasses = 'flex h-7 w-7 shrink-0 items-center justify-center rounded text-slate-500 hover:bg-slate-200 hover:text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600';
@@ -44,7 +44,7 @@
             </button>
             <a href="{{ route('trainer.workshops.index') }}"
                aria-current="{{ request()->routeIs('trainer.workshops.index') ? 'page' : 'false' }}"
-               class="flex min-h-9 min-w-0 flex-1 items-center gap-2 rounded-md px-1.5 py-1.5 text-sm font-semibold transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 {{ $workshopsActive ? 'text-emerald-800' : 'text-slate-700' }}">
+               class="flex min-h-[2.25rem] min-w-0 flex-1 items-center gap-2 rounded-md px-1.5 py-1.5 text-sm font-semibold transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 {{ $workshopsActive ? 'text-emerald-800' : 'text-slate-700' }}">
                 <svg class="h-4 w-4 shrink-0 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 7.5A1.5 1.5 0 0 1 4.5 6H10l2 2h7.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-10z"/>
                 </svg>
@@ -60,7 +60,7 @@
                     <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5h16M4 10h16M4 15h10M4 20h10"/>
                     </svg>
-                    <span class="truncate">Workshops</span>
+                    <span class="truncate">All Workshops</span>
                 </a>
             </li>
 
@@ -103,7 +103,7 @@
                         </button>
                         <a href="{{ route('trainer.workshops.show', $workshop) }}"
                            aria-current="{{ $overviewIsActive ? 'page' : 'false' }}"
-                           class="flex min-h-9 min-w-0 flex-1 items-center gap-2 rounded-md px-1.5 py-1.5 text-sm font-semibold transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 {{ $overviewIsActive ? $activeClasses : 'text-slate-700' }}">
+                           class="flex min-h-[2.25rem] min-w-0 flex-1 items-center gap-2 rounded-md px-1.5 py-1.5 text-sm font-semibold transition-colors hover:bg-slate-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-emerald-600 {{ $overviewIsActive ? $activeClasses : 'text-slate-700' }}">
                             <svg class="h-4 w-4 shrink-0 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 7.5A1.5 1.5 0 0 1 4.5 6H10l2 2h7.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-10z"/>
                             </svg>
@@ -134,7 +134,7 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/>
                                     </svg>
                                 </button>
-                                <span class="flex min-h-9 min-w-0 flex-1 items-center gap-2 px-1.5 text-sm font-medium text-slate-600">
+                                <span class="flex min-h-[2.25rem] min-w-0 flex-1 items-center gap-2 px-1.5 text-sm font-medium text-slate-600">
                                     <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5h16M4 10h16M4 15h10M4 20h10"/>
                                     </svg>
@@ -169,7 +169,7 @@
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/>
                                     </svg>
                                 </button>
-                                <span class="flex min-h-9 min-w-0 flex-1 items-center gap-2 px-1.5 text-sm font-medium text-slate-600">
+                                <span class="flex min-h-[2.25rem] min-w-0 flex-1 items-center gap-2 px-1.5 text-sm font-medium text-slate-600">
                                     <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5h16M4 10h16M4 15h10M4 20h10"/>
                                     </svg>
@@ -246,7 +246,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/>
             </svg>
         </button>
-        <span class="flex min-h-9 min-w-0 flex-1 items-center gap-2 px-1.5 text-sm font-semibold text-slate-700">
+        <span class="flex min-h-[2.25rem] min-w-0 flex-1 items-center gap-2 px-1.5 text-sm font-semibold text-slate-700">
             <svg class="h-4 w-4 shrink-0 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 7.5A1.5 1.5 0 0 1 4.5 6H10l2 2h7.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-10z"/>
             </svg>
@@ -264,11 +264,11 @@
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/>
                     </svg>
                 </button>
-                <span class="flex min-h-9 min-w-0 flex-1 items-center gap-2 px-1.5 text-sm font-medium text-slate-600">
+                <span class="flex min-h-[2.25rem] min-w-0 flex-1 items-center gap-2 px-1.5 text-sm font-medium text-slate-600">
                     <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 5h16M4 10h16M4 15h10M4 20h10"/>
                     </svg>
-                    <span class="truncate">Classroom Packages</span>
+                    <span class="truncate">Classroom Implementation Packages</span>
                 </span>
             </div>
             <ul id="{{ ($sidebarInstance ?? 'trainer') }}-packages-tree" x-show="open" x-cloak class="ml-3 border-l border-slate-200 pl-2">
@@ -299,7 +299,7 @@
                 <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 9h.01M15 9h.01"/>
                 </svg>
-                <span class="truncate">Implementation Monitoring</span>
+                <span class="truncate">Classroom Implementation Monitoring</span>
             </a>
         </li>
     </ul>
@@ -316,7 +316,7 @@
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/>
             </svg>
         </button>
-        <span class="flex min-h-9 min-w-0 flex-1 items-center gap-2 px-1.5 text-sm font-semibold text-slate-700">
+        <span class="flex min-h-[2.25rem] min-w-0 flex-1 items-center gap-2 px-1.5 text-sm font-semibold text-slate-700">
             <svg class="h-4 w-4 shrink-0 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M3 7.5A1.5 1.5 0 0 1 4.5 6H10l2 2h7.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-10z"/>
             </svg>
@@ -331,7 +331,7 @@
                 <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M4 19V5m0 14h16M8 15v-4m4 4V7m4 8v-6"/>
                 </svg>
-                <span class="truncate">Progress</span>
+                <span class="truncate">Teacher Training Progress</span>
             </a>
         </li>
         <li>
@@ -341,7 +341,7 @@
                 <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M8 4h8M8 8h8M8 12h8m-8 4h5M5 3h14v18H5V3z"/>
                 </svg>
-                <span class="truncate">Assessment Results</span>
+                <span class="truncate">Teacher Assessment Results</span>
             </a>
         </li>
         <li>
@@ -351,7 +351,7 @@
                 <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="m9 12 2 2 4-4m5 2a8 8 0 1 1-16 0 8 8 0 0 1 16 0z"/>
                 </svg>
-                <span class="truncate">Certificates</span>
+                <span class="truncate">Teacher Certifications</span>
             </a>
         </li>
         <li>
@@ -361,7 +361,7 @@
                 <svg class="h-4 w-4 shrink-0 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 20V10m7 10V4m7 16v-7"/>
                 </svg>
-                <span class="truncate">Reports</span>
+                <span class="truncate">DRR Trainer Reports</span>
             </a>
         </li>
     </ul>

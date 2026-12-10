@@ -21,7 +21,7 @@
 
     <div class="w-full px-4 sm:px-6 lg:px-8 mt-6 space-y-6">
         <!-- 1. Course Curriculum Overview Card (Full Width) -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
             <h2 class="text-base font-bold text-slate-900 border-b border-slate-100 pb-3">Course Curriculum Overview</h2>
             <p class="text-sm text-slate-600 leading-relaxed">{{ $course->description ?? 'No detailed description provided.' }}</p>
 
@@ -42,7 +42,7 @@
         </div>
 
         <!-- 2. Curriculum Modules & Materials (Full Width) -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-5">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div>
                     <h2 class="text-base font-bold text-slate-900">Curriculum Modules &amp; Materials</h2>
@@ -118,7 +118,7 @@
         </div>
 
         <!-- 3. Active Workshops Linked (Moved to BOTTOM, Full Width) -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div>
                     <h3 class="text-base font-bold text-slate-900">Active Workshops Linked</h3>

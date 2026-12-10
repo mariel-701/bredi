@@ -1,5 +1,5 @@
 <x-layouts.trainer>
-    <x-slot name="title">Create Workshop — B-READY</x-slot>
+    <x-slot name="title">Create Workshop</x-slot>
 
     <div class="bready-page-header">
         <div class="bready-page-shell flex flex-col justify-between gap-5 py-7 sm:flex-row sm:items-end">

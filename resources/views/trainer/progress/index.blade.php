@@ -1,5 +1,5 @@
 <x-layouts.trainer>
-    <x-slot name="title">Teacher Training Progress — B-READY</x-slot>
+    <x-slot name="title">Teacher Training Progress</x-slot>
 
     <div class="border-b border-slate-200/80 bg-white">
         <div class="w-full px-4 py-7 sm:px-6 lg:px-8">
@@ -23,7 +23,7 @@
     @include('trainer.workshops._navigation', ['workshop' => $workshop, 'activeTab' => 'progress'])
 
     <div class="w-full px-4 sm:px-6 lg:px-8 mt-6">
-        <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
+        <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
             @if ($participants->isEmpty())
                 <div class="p-10 text-center text-sm text-slate-500">No participants are registered or invited for this workshop.</div>
             @else

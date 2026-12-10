@@ -5,12 +5,13 @@
     <div class="bg-white border-b border-slate-200/80">
         <div class="w-full px-4 py-7 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-                <h1 class="text-2xl font-extrabold text-slate-900 tracking-tight">System User Directory</h1>
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">User administration</p>
+                <h1 class="mt-1 text-2xl font-extrabold text-slate-900 tracking-tight">System User Directory</h1>
                 <p class="text-sm text-slate-500 mt-1">Manage Teacher and Trainer accounts and send login credentials directly to their Gmail.</p>
             </div>
             <div class="flex items-center gap-3">
                 <a href="{{ route('admin.users.create') }}" 
-                   class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm shadow-emerald-600/30 transition">
+                   class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z" />
                     </svg>
@@ -37,7 +38,7 @@
                 );
                 $gmailComposeUrl = "https://mail.google.com/mail/?view=cm&fs=1&to=" . rawurlencode($prov['email']) . "&su={$gmailSubject}&body={$gmailBody}";
             @endphp
-            <div class="bg-emerald-50/90 border-2 border-emerald-300 rounded-2xl p-5 shadow-xs space-y-3">
+            <div class="bg-emerald-50/90 border-2 border-emerald-300 rounded-2xl p-5 shadow-sm space-y-3">
                 <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                     <div>
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-[11px] font-bold bg-emerald-600 text-white">
@@ -52,7 +53,7 @@
                     </div>
                     <div class="flex flex-wrap items-center gap-2 shrink-0">
                         <a href="{{ $gmailComposeUrl }}" target="_blank"
-                           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-xs transition">
+                           class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                             </svg>
@@ -75,34 +76,34 @@
 
         <!-- Stats Pill Counters -->
         <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            <a href="{{ route('admin.users.index') }}" class="p-3.5 rounded-xl border {{ !request('role') && !request('status') ? 'bg-emerald-50/80 border-emerald-300 ring-1 ring-emerald-300 shadow-2xs' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
+            <a href="{{ route('admin.users.index') }}" class="p-3.5 rounded-xl border {{ !request('role') && !request('status') ? 'bg-emerald-50/80 border-emerald-300 ring-1 ring-emerald-300 shadow-sm' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
                 <span class="text-[11px] font-bold text-slate-500 uppercase">All Users</span>
                 <p class="text-xl font-black text-slate-900 mt-1">{{ $stats['total'] }}</p>
             </a>
-            <a href="{{ route('admin.users.index', ['role' => 'admin']) }}" class="p-3.5 rounded-xl border {{ request('role') === 'admin' ? 'bg-indigo-50/80 border-indigo-300 ring-1 ring-indigo-300 shadow-2xs' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
+            <a href="{{ route('admin.users.index', ['role' => 'admin']) }}" class="p-3.5 rounded-xl border {{ request('role') === 'admin' ? 'bg-indigo-50/80 border-indigo-300 ring-1 ring-indigo-300 shadow-sm' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
                 <span class="text-[11px] font-bold text-indigo-700 uppercase">Super Admins</span>
                 <p class="text-xl font-black text-slate-900 mt-1">{{ $stats['admins'] }}</p>
             </a>
-            <a href="{{ route('admin.users.index', ['role' => 'trainer']) }}" class="p-3.5 rounded-xl border {{ request('role') === 'trainer' ? 'bg-emerald-50/80 border-emerald-300 ring-1 ring-emerald-300 shadow-2xs' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
+            <a href="{{ route('admin.users.index', ['role' => 'trainer']) }}" class="p-3.5 rounded-xl border {{ request('role') === 'trainer' ? 'bg-emerald-50/80 border-emerald-300 ring-1 ring-emerald-300 shadow-sm' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
                 <span class="text-[11px] font-bold text-emerald-700 uppercase">Trainers</span>
                 <p class="text-xl font-black text-slate-900 mt-1">{{ $stats['trainers'] }}</p>
             </a>
-            <a href="{{ route('admin.users.index', ['role' => 'teacher']) }}" class="p-3.5 rounded-xl border {{ request('role') === 'teacher' ? 'bg-sky-50/80 border-sky-300 ring-1 ring-sky-300 shadow-2xs' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
+            <a href="{{ route('admin.users.index', ['role' => 'teacher']) }}" class="p-3.5 rounded-xl border {{ request('role') === 'teacher' ? 'bg-sky-50/80 border-sky-300 ring-1 ring-sky-300 shadow-sm' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
                 <span class="text-[11px] font-bold text-sky-700 uppercase">Teachers</span>
                 <p class="text-xl font-black text-slate-900 mt-1">{{ $stats['teachers'] }}</p>
             </a>
-            <a href="{{ route('admin.users.index', ['status' => 'active']) }}" class="p-3.5 rounded-xl border {{ request('status') === 'active' ? 'bg-emerald-50/80 border-emerald-300 ring-1 ring-emerald-300 shadow-2xs' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
+            <a href="{{ route('admin.users.index', ['status' => 'active']) }}" class="p-3.5 rounded-xl border {{ request('status') === 'active' ? 'bg-emerald-50/80 border-emerald-300 ring-1 ring-emerald-300 shadow-sm' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
                 <span class="text-[11px] font-bold text-slate-500 uppercase">Active</span>
                 <p class="text-xl font-black text-emerald-600 mt-1">{{ $stats['active'] }}</p>
             </a>
-            <a href="{{ route('admin.users.index', ['status' => 'inactive']) }}" class="p-3.5 rounded-xl border {{ request('status') === 'inactive' ? 'bg-rose-50/80 border-rose-300 ring-1 ring-rose-300 shadow-2xs' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
+            <a href="{{ route('admin.users.index', ['status' => 'inactive']) }}" class="p-3.5 rounded-xl border {{ request('status') === 'inactive' ? 'bg-rose-50/80 border-rose-300 ring-1 ring-rose-300 shadow-sm' : 'bg-white border-slate-200/80 hover:bg-slate-50' }} transition">
                 <span class="text-[11px] font-bold text-slate-500 uppercase">Deactivated</span>
                 <p class="text-xl font-black text-rose-600 mt-1">{{ $stats['inactive'] }}</p>
             </a>
         </div>
 
         <!-- Filters & Search Toolbar -->
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm flex flex-col md:flex-row md:items-center md:justify-between gap-3">
             <form method="GET" action="{{ route('admin.users.index') }}" class="flex flex-1 flex-wrap items-center gap-3">
                 <div class="relative flex-1 min-w-[220px]">
                     <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -129,7 +130,7 @@
                 </select>
 
                 <div class="flex items-center gap-2">
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold transition">
+                    <button type="submit" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
                         Filter
                     </button>
 
@@ -141,7 +142,7 @@
         </div>
 
         <!-- Users Table -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
             <div class="overflow-x-auto">
                 <table class="w-full text-left border-collapse text-xs">
                     <thead>
@@ -225,7 +226,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="py-8 text-center text-slate-400 text-xs">
+                                <td colspan="5" class="py-8 text-center text-xs text-slate-400">
                                     No users found matching your criteria.
                                 </td>
                             </tr>

@@ -1,5 +1,5 @@
 <x-layouts.trainer>
-    <x-slot name="title">Create a Course — B-READY</x-slot>
+    <x-slot name="title">Create a Course</x-slot>
 
     <x-slot name="header">
         <div class="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">

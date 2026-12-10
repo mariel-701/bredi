@@ -10,7 +10,7 @@
             ? route('trainer.workshops.show', $workshop)
             : route('trainer.courses.show', $courseRoute);
     @endphp
-    <x-slot name="title">Edit Module — B-READY</x-slot>
+    <x-slot name="title">Edit Module</x-slot>
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>

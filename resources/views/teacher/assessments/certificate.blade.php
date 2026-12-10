@@ -48,7 +48,7 @@
         </button>
 
         <a href="{{ route('teacher.workshops.show', $workshop) }}" 
-           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50 transition-colors shadow-xs">
+           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 font-semibold text-xs hover:bg-slate-50 transition-colors shadow-sm">
             &larr; Back to Workshop
         </a>
     </div>

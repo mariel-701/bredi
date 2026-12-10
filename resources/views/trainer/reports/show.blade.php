@@ -1,5 +1,5 @@
 <x-layouts.trainer>
-    <x-slot name="title">{{ $title }} — B-READY</x-slot>
+    <x-slot name="title">{{ $title }}</x-slot>
 
     <div class="border-b border-slate-200/80 bg-white">
         <div class="w-full px-4 py-7 sm:px-6 lg:px-8">

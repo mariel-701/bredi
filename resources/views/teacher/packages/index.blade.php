@@ -1,11 +1,12 @@
 <x-dynamic-component component="layouts.teacher">
-    <x-slot name="title">Teaching Package — B-READY</x-slot>
+    <x-slot name="title">Teaching Package</x-slot>
 
     <!-- Header Banner (Full Width) -->
     <div class="bg-white border-b border-slate-200/80">
         <div class="w-full px-4 py-7 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Classroom resources</p>
+                <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
                     Teaching Package
                 </h1>
                 <p class="text-slate-500 text-sm mt-1">
@@ -18,12 +19,12 @@
 
     <div class="w-full px-4 sm:px-6 lg:px-8 mt-6 space-y-6">
         @if ($packages->isEmpty())
-            <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center shadow-xs">
+            <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center shadow-sm">
                 <h3 class="text-base font-bold text-slate-900">No classroom packages unlocked yet</h3>
                 <p class="mt-1 text-xs text-slate-500 max-w-md mx-auto">
                     Enroll in a DRR workshop, complete all modules, and earn your badge &amp; approved certificate. Your unlocked workshop teaching kits will appear here so you can start classroom implementation.
                 </p>
-                <a href="{{ route('teacher.workshops.index') }}" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 shadow-xs transition">
+                <a href="{{ route('teacher.workshops.index') }}" class="mt-5 inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-xs font-semibold text-white hover:bg-emerald-700 shadow-sm transition">
                     Find Workshops
                 </a>
             </div>
@@ -34,7 +35,7 @@
                         $isCertified = in_array($pkg->workshop_id, $certifiedWorkshopIds ?? []);
                         $cert = isset($certificationsByWorkshop) ? $certificationsByWorkshop->get($pkg->workshop_id) : null;
                     @endphp
-                    <div class="bg-white rounded-2xl border {{ $isCertified ? 'border-emerald-200/80' : 'border-slate-200/80' }} p-6 shadow-xs flex flex-col justify-between hover:shadow-md transition-all">
+                    <div class="bg-white rounded-2xl border {{ $isCertified ? 'border-emerald-200/80' : 'border-slate-200/80' }} p-6 shadow-sm flex flex-col justify-between hover:shadow-md transition-all">
                         <div>
                             <div class="flex items-center justify-between gap-2">
                                 <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/70 rounded-md px-2.5 py-0.5 truncate max-w-[60%]">
@@ -85,7 +86,7 @@
                         <div class="mt-5 pt-4 border-t border-slate-100 space-y-2">
                             @if ($isCertified)
                                 <a href="{{ route('teacher.implementations.create') }}"
-                                   class="block w-full text-center py-2.5 px-4 rounded-xl text-xs font-semibold transition-colors bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs">
+                                   class="block w-full text-center py-2.5 px-4 rounded-xl text-xs font-semibold transition-colors bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">
                                     Start Classroom Implementation &rarr;
                                 </a>
                                 <a href="{{ route('teacher.packages.show', $pkg) }}"
@@ -94,7 +95,7 @@
                                 </a>
                             @else
                                 <a href="{{ route('teacher.workshops.show', $pkg->workshop_id) }}"
-                                   class="block w-full text-center py-2.5 px-4 rounded-xl text-xs font-semibold transition-colors bg-slate-800 hover:bg-slate-900 text-white shadow-xs">
+                                   class="block w-full text-center py-2.5 px-4 rounded-xl text-xs font-semibold transition-colors bg-slate-800 hover:bg-slate-900 text-white shadow-sm">
                                     Complete Workshop to Unlock &rarr;
                                 </a>
                             @endif

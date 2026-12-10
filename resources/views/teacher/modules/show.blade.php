@@ -15,7 +15,7 @@
                 <h1 class="text-2xl font-bold text-slate-900 tracking-tight">Module {{ $currentModuleSequence }}: {{ $module->title }}</h1>
             </div>
             <div>
-                <a href="{{ route('teacher.workshops.show', $workshop) }}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-xs">
+                <a href="{{ route('teacher.workshops.show', $workshop) }}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-sm">
                     <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                     </svg>
@@ -49,7 +49,7 @@
         <!-- Full-Width Layout -->
         <div class="w-full space-y-6">
             <!-- Top Horizontal Module Sequence Navigator -->
-            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+            <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
                 <div class="mb-3 pb-3 border-b border-slate-100 flex items-center justify-between">
                     <div>
                         <h3 class="text-sm font-bold text-slate-900">Module Sequence</h3>
@@ -65,7 +65,7 @@
                         @if ($item->is_unlocked)
                             <a href="{{ route('teacher.learning.module', [$workshop, $item->id]) }}"
                                class="flex items-start gap-3 p-3 rounded-xl transition-all {{ $item->is_current ? 'bg-emerald-50/80 border border-emerald-200 text-emerald-900' : 'hover:bg-slate-50 text-slate-700 border border-slate-100' }}">
-                                <div class="h-7 w-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold {{ $item->is_completed ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : ($item->is_current ? 'bg-emerald-600 text-white shadow-2xs' : 'bg-slate-100 text-slate-600') }}">
+                                <div class="h-7 w-7 rounded-lg shrink-0 flex items-center justify-center text-xs font-bold {{ $item->is_completed ? 'bg-emerald-100 text-emerald-800 border border-emerald-200' : ($item->is_current ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600') }}">
                                     @if ($item->is_completed)
                                         <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
@@ -139,7 +139,7 @@
                      }
                  }">
                 <!-- Module Header & Description -->
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-5">
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
                         <div class="flex items-center gap-2">
                             <span class="inline-block text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-100 rounded-md px-2.5 py-1">
@@ -203,7 +203,7 @@
                 </div>
 
                 <!-- Interactive Training Materials Presentation Section -->
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-6">
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-6">
                     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
                         <div>
                             <h3 class="text-base font-bold text-slate-900">Training Materials &amp; Interactive Presentations</h3>
@@ -232,7 +232,7 @@
                         <div class="flex flex-wrap items-center gap-1.5">
                             <button type="button" @click="materialFilter = 'all'"
                                     class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
-                                    :class="materialFilter === 'all' ? 'bg-white text-slate-900 shadow-xs border border-slate-200' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'">
+                                    :class="materialFilter === 'all' ? 'bg-white text-slate-900 shadow-sm border border-slate-200' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-200/60'">
                                 <span>All Materials</span>
                                 <span class="px-1.5 py-0.5 rounded-full text-[10px] bg-slate-200 text-slate-700 font-mono">{{ $module->materials->count() }}</span>
                             </button>
@@ -240,7 +240,7 @@
                             @if ($videoCount > 0)
                                 <button type="button" @click="materialFilter = 'video'"
                                         class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
-                                        :class="materialFilter === 'video' ? 'bg-sky-600 text-white shadow-xs' : 'text-slate-600 hover:text-sky-700 hover:bg-sky-50'">
+                                        :class="materialFilter === 'video' ? 'bg-sky-600 text-white shadow-sm' : 'text-slate-600 hover:text-sky-700 hover:bg-sky-50'">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                     <span>Video Demonstration</span>
                                     <span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono" :class="materialFilter === 'video' ? 'bg-sky-500 text-white' : 'bg-slate-200 text-slate-700'">{{ $videoCount }}</span>
@@ -250,7 +250,7 @@
                             @if ($pptxCount > 0)
                                 <button type="button" @click="materialFilter = 'presentation'"
                                         class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
-                                        :class="materialFilter === 'presentation' ? 'bg-orange-600 text-white shadow-xs' : 'text-slate-600 hover:text-orange-700 hover:bg-orange-50'">
+                                        :class="materialFilter === 'presentation' ? 'bg-orange-600 text-white shadow-sm' : 'text-slate-600 hover:text-orange-700 hover:bg-orange-50'">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
                                     <span>PowerPoint Deck (.pptx)</span>
                                     <span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono" :class="materialFilter === 'presentation' ? 'bg-orange-500 text-white' : 'bg-orange-100 text-orange-800'">{{ $pptxCount }}</span>
@@ -260,7 +260,7 @@
                             @if ($docCount > 0)
                                 <button type="button" @click="materialFilter = 'document'"
                                         class="px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer"
-                                        :class="materialFilter === 'document' ? 'bg-rose-600 text-white shadow-xs' : 'text-slate-600 hover:text-rose-700 hover:bg-rose-50'">
+                                        :class="materialFilter === 'document' ? 'bg-rose-600 text-white shadow-sm' : 'text-slate-600 hover:text-rose-700 hover:bg-rose-50'">
                                     <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                                     <span>Documents &amp; Checklists</span>
                                     <span class="px-1.5 py-0.5 rounded-full text-[10px] font-mono" :class="materialFilter === 'document' ? 'bg-rose-500 text-white' : 'bg-slate-200 text-slate-700'">{{ $docCount }}</span>
@@ -296,7 +296,7 @@
 
                                 @if ($type === 'video')
                                     <!-- INTERACTIVE VIDEO PLAYER WITH VISUAL ANIMATION, EMBED, & MID-VIDEO QUIZ -->
-                                    <div class="rounded-2xl border border-slate-200/90 bg-slate-50/40 overflow-hidden shadow-xs"
+                                    <div class="rounded-2xl border border-slate-200/90 bg-slate-50/40 overflow-hidden shadow-sm"
                                          x-show="materialFilter === 'all' || materialFilter === 'video'"
                                          x-data="{
                                              playing: false,
@@ -413,12 +413,12 @@
                                                 <div class="flex items-center rounded-xl bg-slate-100 p-0.5 border border-slate-200 text-xs">
                                                     <button type="button" @click="viewMode = 'visual'"
                                                             class="px-2.5 py-1 rounded-lg font-bold transition cursor-pointer"
-                                                            :class="viewMode === 'visual' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'">
+                                                            :class="viewMode === 'visual' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'">
                                                         🎬 Visual Drill Walk-Through
                                                     </button>
                                                     <button type="button" @click="viewMode = 'video'"
                                                             class="px-2.5 py-1 rounded-lg font-bold transition cursor-pointer"
-                                                            :class="viewMode === 'video' ? 'bg-white text-sky-700 shadow-xs' : 'text-slate-600 hover:text-sky-700'">
+                                                            :class="viewMode === 'video' ? 'bg-white text-sky-700 shadow-sm' : 'text-slate-600 hover:text-sky-700'">
                                                         📺 DepEd Video Stream
                                                     </button>
                                                 </div>
@@ -600,7 +600,7 @@
                                             <!-- MID-VIDEO QUIZ OVERLAY (Pops up at 50% of video!) -->
                                             <div x-show="midQuizOpen"
                                                  style="display: none;"
-                                                 class="absolute inset-0 bg-slate-950/90 backdrop-blur-xs p-5 sm:p-6 flex items-center justify-center z-20">
+                                                 class="absolute inset-0 bg-slate-950/90 backdrop-blur-sm p-5 sm:p-6 flex items-center justify-center z-20">
                                                 <div class="bg-white text-slate-900 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl border border-amber-200 space-y-4">
                                                     <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-3">
                                                         <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-bold bg-amber-100 text-amber-900">
@@ -665,7 +665,7 @@
                                             || str_contains(strtolower($mat->title ?? ''), 'simulation');
                                     @endphp
 
-                                    <div class="rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-xs"
+                                    <div class="rounded-2xl border border-slate-200/90 bg-white overflow-hidden shadow-sm"
                                          x-show="materialFilter === 'all' || (materialFilter === 'presentation' && {{ $isPptx ? 'true' : 'false' }}) || (materialFilter === 'document' && {{ ! $isPptx ? 'true' : 'false' }})"
                                          x-data="{
                                              page: isMaterialCompleted({{ $mat->id }}) ? 8 : 1,
@@ -703,7 +703,7 @@
                                             <!-- Prominent PowerPoint Deck Banner -->
                                             <div class="px-5 py-3.5 bg-gradient-to-r from-orange-600 via-amber-600 to-rose-600 text-white flex flex-wrap items-center justify-between gap-3 shadow-sm">
                                                 <div class="flex items-center gap-2.5">
-                                                    <span class="p-1.5 rounded-xl bg-white/20 backdrop-blur-xs">
+                                                    <span class="p-1.5 rounded-xl bg-white/20 backdrop-blur-sm">
                                                         <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z"/></svg>
                                                     </span>
                                                     <div>
@@ -778,7 +778,7 @@
                                                 <template x-for="s in [1, 2, 3, 4, 5, 6, 7, 8]" :key="s">
                                                     <button type="button" @click="setSlide(s)"
                                                             class="h-7 w-7 rounded-lg text-xs font-bold transition flex items-center justify-center cursor-pointer"
-                                                            :class="page === s ? 'bg-orange-600 text-white shadow-xs' : 'bg-white text-slate-700 hover:bg-slate-200 border border-slate-200'"
+                                                            :class="page === s ? 'bg-orange-600 text-white shadow-sm' : 'bg-white text-slate-700 hover:bg-slate-200 border border-slate-200'"
                                                             x-text="s">
                                                     </button>
                                                 </template>
@@ -799,9 +799,9 @@
                                                         Cardiopulmonary Resuscitation (Chest-Compression-Only CPR) for Teachers, School Responders, and Disaster Focal Persons.
                                                     </p>
                                                     <div class="mt-4 flex flex-wrap items-center gap-3 text-xs font-semibold">
-                                                        <span class="bg-white/20 backdrop-blur-xs px-3 py-1 rounded-full">✓ 100–120 Compressions/Min</span>
-                                                        <span class="bg-white/20 backdrop-blur-xs px-3 py-1 rounded-full">✓ 2–2.4 Inches Depth</span>
-                                                        <span class="bg-white/20 backdrop-blur-xs px-3 py-1 rounded-full">✓ No Mouth-to-Mouth Required</span>
+                                                        <span class="bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full">✓ 100–120 Compressions/Min</span>
+                                                        <span class="bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full">✓ 2–2.4 Inches Depth</span>
+                                                        <span class="bg-white/20 backdrop-blur-sm px-3 py-1 rounded-full">✓ No Mouth-to-Mouth Required</span>
                                                     </div>
                                                 </div>
                                                 <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 text-xs text-slate-600 space-y-1">
@@ -896,32 +896,32 @@
                                                     <h3 class="text-lg font-bold text-slate-900 mt-0.5">Cerebrovascular Disease: B.E. F.A.S.T. for Stroke</h3>
                                                 </div>
                                                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs">
-                                                    <div class="p-3 rounded-xl border border-slate-200 bg-white shadow-2xs space-y-1">
+                                                    <div class="p-3 rounded-xl border border-slate-200 bg-white shadow-sm space-y-1">
                                                         <span class="h-6 w-6 rounded-md bg-orange-100 text-orange-800 font-bold flex items-center justify-center text-xs">B</span>
                                                         <p class="font-bold text-slate-900">Balance</p>
                                                         <p class="text-slate-500">Sudden dizziness, headache, loss of coordination?</p>
                                                     </div>
-                                                    <div class="p-3 rounded-xl border border-slate-200 bg-white shadow-2xs space-y-1">
+                                                    <div class="p-3 rounded-xl border border-slate-200 bg-white shadow-sm space-y-1">
                                                         <span class="h-6 w-6 rounded-md bg-orange-100 text-orange-800 font-bold flex items-center justify-center text-xs">E</span>
                                                         <p class="font-bold text-slate-900">Eyes</p>
                                                         <p class="text-slate-500">Blurry vision, double vision, or uneven pupils?</p>
                                                     </div>
-                                                    <div class="p-3 rounded-xl border border-slate-200 bg-white shadow-2xs space-y-1">
+                                                    <div class="p-3 rounded-xl border border-slate-200 bg-white shadow-sm space-y-1">
                                                         <span class="h-6 w-6 rounded-md bg-orange-100 text-orange-800 font-bold flex items-center justify-center text-xs">F</span>
                                                         <p class="font-bold text-slate-900">Face</p>
                                                         <p class="text-slate-500">Does one side of the face droop? Ask to smile.</p>
                                                     </div>
-                                                    <div class="p-3 rounded-xl border border-slate-200 bg-white shadow-2xs space-y-1">
+                                                    <div class="p-3 rounded-xl border border-slate-200 bg-white shadow-sm space-y-1">
                                                         <span class="h-6 w-6 rounded-md bg-orange-100 text-orange-800 font-bold flex items-center justify-center text-xs">A</span>
                                                         <p class="font-bold text-slate-900">Arms</p>
                                                         <p class="text-slate-500">Can they raise both arms? Is one arm weak/numb?</p>
                                                     </div>
-                                                    <div class="p-3 rounded-xl border border-slate-200 bg-white shadow-2xs space-y-1">
+                                                    <div class="p-3 rounded-xl border border-slate-200 bg-white shadow-sm space-y-1">
                                                         <span class="h-6 w-6 rounded-md bg-orange-100 text-orange-800 font-bold flex items-center justify-center text-xs">S</span>
                                                         <p class="font-bold text-slate-900">Speech</p>
                                                         <p class="text-slate-500">Slurred speech? Ask to repeat a simple sentence.</p>
                                                     </div>
-                                                    <div class="p-3 rounded-xl border border-rose-200 bg-rose-50 shadow-2xs space-y-1">
+                                                    <div class="p-3 rounded-xl border border-rose-200 bg-rose-50 shadow-sm space-y-1">
                                                         <span class="h-6 w-6 rounded-md bg-rose-200 text-rose-800 font-bold flex items-center justify-center text-xs">T</span>
                                                         <p class="font-bold text-rose-900">Time to Call!</p>
                                                         <p class="text-rose-700">Call DRR / 911 immediately. Get to hospital now!</p>
@@ -1011,7 +1011,7 @@
                                                     </div>
                                                     <p x-show="docFeedback" x-text="docFeedback" class="text-xs font-bold text-rose-600"></p>
                                                     <div class="pt-1 flex justify-end">
-                                                        <button type="button" @click="submitSlideQuiz()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs cursor-pointer">
+                                                        <button type="button" @click="submitSlideQuiz()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm cursor-pointer">
                                                             Confirm Checkpoint Answer
                                                         </button>
                                                     </div>
@@ -1044,7 +1044,7 @@
                                                         <span>✓ You have completed the 8 slide lessons from this official deck.</span>
                                                     </div>
                                                     <button type="button" @click="markMaterialCompleted({{ $mat->id }}, '{{ $interactUrl }}'); docQuizPassed = true;"
-                                                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-xs cursor-pointer">
+                                                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold shadow-sm cursor-pointer">
                                                         <span>Mark as Complete</span>
                                                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                                                     </button>
@@ -1059,7 +1059,7 @@
                                                 </button>
 
                                                 <button type="button" x-show="page < totalPages" @click="nextSlide()"
-                                                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold shadow-xs transition cursor-pointer">
+                                                        class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold shadow-sm transition cursor-pointer">
                                                     <span>Next Slide &rarr;</span>
                                                 </button>
 
@@ -1076,7 +1076,7 @@
                 </div>
 
                 @if ($assessment)
-                    <section id="module-quiz" class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-5">
+                    <section id="module-quiz" class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-5">
                         <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
                             <div>
                                 <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-2.5 py-1 rounded-md border border-emerald-100">
@@ -1193,7 +1193,7 @@
                 @endif
 
                 <!-- Bottom Navigation / Complete Module Action Bar -->
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
                     <div>
                         @if ($previousModule)
                             <a href="{{ route('teacher.learning.module', [$workshop, $previousModule]) }}"
@@ -1209,18 +1209,18 @@
                         @if ($currentProgress && $currentProgress->status === 'completed')
                             @if ($nextModule)
                                 <a href="{{ route('teacher.learning.module', [$workshop, $nextModule]) }}"
-                                   class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white px-5 py-2.5 transition-colors shadow-xs">
+                                   class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white px-5 py-2.5 transition-colors shadow-sm">
                                     Next: Module {{ $nextModuleSequence }} &rarr;
                                 </a>
                             @else
                                 <a href="{{ route('teacher.assessments.final', $workshop) }}"
-                                   class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white px-5 py-2.5 transition-colors shadow-xs">
+                                   class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white px-5 py-2.5 transition-colors shadow-sm">
                                     Proceed to Final Examination &rarr;
                                 </a>
                             @endif
                         @elseif ($assessment)
                             <a href="#module-quiz"
-                               class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white px-5 py-2.5 transition-colors shadow-xs">
+                               class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white px-5 py-2.5 transition-colors shadow-sm">
                                 Pass Module Quiz to Continue &darr;
                             </a>
                         @else

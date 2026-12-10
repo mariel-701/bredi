@@ -1,5 +1,5 @@
 <x-dynamic-component component="layouts.teacher">
-    <x-slot name="title">{{ $package->title }} — B-READY</x-slot>
+    <x-slot name="title">{{ $package->title }}</x-slot>
 
     <!-- Header Banner (Full Width) -->
     <div class="bg-white border-b border-slate-200/80">
@@ -16,7 +16,7 @@
                 <p class="text-xs text-slate-500 mt-1">Workshop: <strong class="text-slate-700">{{ $package->workshop->title }}</strong></p>
             </div>
             <div>
-                <a href="{{ route('teacher.packages.index') }}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-xs">
+                <a href="{{ route('teacher.packages.index') }}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-sm">
                     <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                     </svg>
@@ -29,7 +29,7 @@
     <div class="w-full px-4 sm:px-6 lg:px-8 mt-6 space-y-6">
 
         <!-- Repository Overview Card -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div class="max-w-3xl">
                     <div class="flex items-center gap-2">
@@ -37,7 +37,7 @@
                             Workshop Repository
                         </span>
                         @if ($isUnlocked)
-                            <span class="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-300 px-3 py-1 rounded-full shadow-2xs">
+                            <span class="inline-flex items-center gap-1 text-xs font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-300 px-3 py-1 rounded-full shadow-sm">
                                 <svg class="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
                                 </svg>
@@ -71,7 +71,7 @@
                             Now that you hold accreditation for this workshop, execute your classroom teaching session and log student performance metrics.
                         </p>
                         <a href="{{ route('teacher.implementations.create', ['workshop_id' => $package->workshop_id]) }}"
-                           class="block text-center w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-colors">
+                           class="block text-center w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-colors">
                             Log Classroom Implementation &rarr;
                         </a>
                     @else
@@ -79,7 +79,7 @@
                             Pass the workshop final assessment to unlock all materials and enable implementation reporting.
                         </p>
                         <a href="{{ route('teacher.workshops.show', $package->workshop) }}"
-                           class="block text-center w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-colors">
+                           class="block text-center w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-colors">
                             Go to Workshop Modules &rarr;
                         </a>
                     @endif
@@ -89,7 +89,7 @@
 
         @if (! $isUnlocked)
             <!-- Locked Gating Banner -->
-            <div class="rounded-2xl border border-amber-200 bg-amber-50/70 p-6 sm:p-8 text-amber-900 shadow-xs space-y-4">
+            <div class="rounded-2xl border border-amber-200 bg-amber-50/70 p-6 sm:p-8 text-amber-900 shadow-sm space-y-4">
                 <div class="flex items-start gap-4">
                     <div class="p-3 rounded-2xl bg-amber-100 text-amber-800 shrink-0">
                         <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -106,7 +106,7 @@
 
                 <div class="pt-2 flex flex-wrap gap-3">
                     <a href="{{ route('teacher.workshops.show', $package->workshop) }}" 
-                       class="inline-flex items-center gap-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-4 py-2.5 shadow-2xs transition-colors">
+                       class="inline-flex items-center gap-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-bold px-4 py-2.5 shadow-sm transition-colors">
                         Go to Workshop Modules
                     </a>
                 </div>
@@ -114,7 +114,7 @@
         @endif
 
         <!-- Materials List -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-6">
             <div class="flex items-center justify-between border-b border-slate-100 pb-4">
                 <div>
                     <h3 class="text-base font-bold text-slate-900">Included Repository Assets</h3>
@@ -164,7 +164,7 @@
                                 @if ($isUnlocked)
                                     <div class="flex items-center gap-2">
                                         <a href="{{ route('teacher.packages.material.preview', [$package, $mat]) }}" target="_blank"
-                                           class="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 hover:text-emerald-600 bg-white hover:bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 transition-colors shadow-2xs">
+                                           class="inline-flex items-center gap-1 text-xs font-semibold text-slate-700 hover:text-emerald-600 bg-white hover:bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200 transition-colors shadow-sm">
                                             <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
@@ -172,7 +172,7 @@
                                             Preview
                                         </a>
                                         <a href="{{ route('teacher.packages.material.download', [$package, $mat]) }}"
-                                           class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 rounded-lg shadow-2xs transition-colors">
+                                           class="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-700 px-3 py-1.5 rounded-lg shadow-sm transition-colors">
                                             <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
                                             </svg>

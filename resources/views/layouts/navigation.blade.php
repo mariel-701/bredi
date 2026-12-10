@@ -1,5 +1,5 @@
 
-<nav x-data="{ open: false }" class="bg-white border-b border-gray-100">
+<nav x-data="{ open: false }" class="border-b border-slate-200/80 bg-white/95 backdrop-blur-sm">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between h-16">
@@ -7,7 +7,7 @@
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
                     <a href="{{ route('dashboard') }}" class="flex items-center">
-                        <img src="{{ asset('images/b-ready-logo.png') }}" alt="B-READY" class="h-10 max-h-10 w-auto object-contain" />
+                        <img src="{{ asset('images/b-ready-logo.png') }}" alt="B-READY" class="h-10 w-auto object-contain" />
                     </a>
                 </div>
 
@@ -38,7 +38,7 @@
                 <div class="hidden sm:flex sm:items-center sm:ms-6">
                     <x-dropdown align="right" width="48">
                         <x-slot name="trigger">
-                            <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
+                            <button class="inline-flex items-center rounded-lg border border-transparent px-3 py-2 text-sm font-medium leading-4 text-slate-600 transition duration-150 hover:text-slate-900 focus:outline-none">
                                 <div>{{ Auth::user()->name }}</div>
 
                                 <div class="ms-1">
@@ -71,7 +71,7 @@
             <!-- Hamburger -->
             @unless(request()->routeIs('profile.edit', 'trainer.courses.create', 'trainer.courses.edit', 'trainer.courses.show', 'trainer.modules.*', 'trainer.materials.*'))
                 <div class="-me-2 flex items-center sm:hidden">
-                    <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
+                    <button @click="open = ! open" class="inline-flex items-center justify-center rounded-lg p-2 text-slate-400 transition duration-150 hover:bg-slate-100 hover:text-slate-600 focus:bg-slate-100 focus:text-slate-600 focus:outline-none">
                         <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                             <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
                             <path :class="{'hidden': ! open, 'inline-flex': open }" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
@@ -106,10 +106,10 @@
 
         <!-- Responsive Settings Options: Hidden on Profile Page -->
         @unless(request()->routeIs('profile.edit', 'trainer.courses.create', 'trainer.courses.edit', 'trainer.courses.show', 'trainer.modules.*', 'trainer.materials.*'))
-            <div class="pt-4 pb-1 border-t border-gray-200">
+            <div class="border-t border-slate-200 pt-4 pb-1">
                 <div class="px-4">
-                    <div class="font-medium text-base text-gray-800">{{ Auth::user()->name }}</div>
-                    <div class="font-medium text-sm text-gray-500">{{ Auth::user()->email }}</div>
+                    <div class="text-base font-semibold text-slate-800">{{ Auth::user()->name }}</div>
+                    <div class="text-sm font-medium text-slate-500">{{ Auth::user()->email }}</div>
                 </div>
 
                 <div class="mt-3 space-y-1">

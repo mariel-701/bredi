@@ -1,5 +1,5 @@
 <x-dynamic-component component="layouts.teacher">
-    <x-slot name="title">Log Classroom Implementation — B-READY</x-slot>
+    <x-slot name="title">Log Classroom Implementation</x-slot>
 
     <!-- Header Banner (Full Width) -->
     <div class="bg-white border-b border-slate-200/80">
@@ -16,7 +16,7 @@
                 <p class="text-xs text-slate-500 mt-1">Record student reach and assessment outcomes from your classroom DRR session.</p>
             </div>
             <div>
-                <a href="{{ route('teacher.implementations.index') }}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-xs">
+                <a href="{{ route('teacher.implementations.index') }}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-sm">
                     <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                     </svg>
@@ -30,7 +30,7 @@
 
         @if ($noCertifications)
             <!-- Uncertified Alert Banner -->
-            <div class="bg-white rounded-2xl border border-amber-200 p-8 shadow-xs text-center space-y-4">
+            <div class="bg-white rounded-2xl border border-amber-200 p-8 shadow-sm text-center space-y-4">
                 <div class="mx-auto h-12 w-12 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center">
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
@@ -41,7 +41,7 @@
                     To maintain educational fidelity, classroom implementations can only be logged for workshops where you have passed the final assessment and earned official DRR certification.
                 </p>
                 <div class="pt-2">
-                    <a href="{{ route('teacher.workshops.my') }}" class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 shadow-xs transition-colors">
+                    <a href="{{ route('teacher.workshops.my') }}" class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2.5 shadow-sm transition-colors">
                         Go to My Workshops
                     </a>
                 </div>
@@ -56,7 +56,7 @@
                 @csrf
 
                 <!-- Section 1: Workshop & Session Context -->
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-5">
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-5">
                     <div class="border-b border-slate-100 pb-3">
                         <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Section 1</span>
                         <h3 class="text-base font-bold text-slate-900">Implementation Details</h3>
@@ -72,7 +72,7 @@
                             <select id="workshop_id" 
                                     name="workshop_id" 
                                     required
-                                    class="block w-full rounded-xl border border-slate-200 bg-slate-50/50 p-2.5 text-xs text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-emerald-500">
+                                    class="block w-full rounded-xl border border-slate-200 bg-slate-50/50 p-2.5 text-xs text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500">
                                 @foreach ($eligibleWorkshops as $w)
                                     <option value="{{ $w->id }}" {{ old('workshop_id', $selectedWorkshop->id ?? '') == $w->id ? 'selected' : '' }}>
                                         {{ $w->title }} ({{ $w->classroomPackage->title ?? 'Workshop Repository' }})
@@ -96,7 +96,7 @@
                                    value="{{ old('implementation_date', date('Y-m-d')) }}"
                                    max="{{ date('Y-m-d') }}"
                                    required
-                                   class="block w-full rounded-xl border border-slate-200 bg-slate-50/50 p-2.5 text-xs text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-emerald-500">
+                                   class="block w-full rounded-xl border border-slate-200 bg-slate-50/50 p-2.5 text-xs text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500">
                             @error('implementation_date')
                                 <p class="text-xs text-rose-600 mt-1 font-medium">{{ $message }}</p>
                             @enderror
@@ -105,7 +105,7 @@
                 </div>
 
                 <!-- Section 2: Qualitative Remarks & Teacher Reflection -->
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-5">
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-5">
                     <div class="border-b border-slate-100 pb-3">
                         <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Section 2</span>
                         <h3 class="text-base font-bold text-slate-900">Qualitative Reflection & Observations</h3>
@@ -121,7 +121,7 @@
                                       name="teacher_reflection" 
                                       rows="3"
                                       placeholder="Reflect on student engagement, drill execution, understanding of evacuation protocols, etc..."
-                                      class="block w-full rounded-xl border border-slate-200 bg-slate-50/50 p-3 text-xs text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-emerald-500">{{ old('teacher_reflection') }}</textarea>
+                                      class="block w-full rounded-xl border border-slate-200 bg-slate-50/50 p-3 text-xs text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500">{{ old('teacher_reflection') }}</textarea>
                             @error('teacher_reflection')
                                 <p class="text-xs text-rose-600 mt-1 font-medium">{{ $message }}</p>
                             @enderror
@@ -135,7 +135,7 @@
                                       name="remarks" 
                                       rows="2"
                                       placeholder="Any notes for the trainer or school administration..."
-                                      class="block w-full rounded-xl border border-slate-200 bg-slate-50/50 p-3 text-xs text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-hidden focus:ring-1 focus:ring-emerald-500">{{ old('remarks') }}</textarea>
+                                      class="block w-full rounded-xl border border-slate-200 bg-slate-50/50 p-3 text-xs text-slate-900 focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-1 focus:ring-emerald-500">{{ old('remarks') }}</textarea>
                         </div>
 
                         <div>
@@ -156,7 +156,7 @@
                 </div>
 
                 <!-- Section 3: Dynamic Student Results Matrix -->
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-5">
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-5">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
                         <div>
                             <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Section 3</span>
@@ -202,7 +202,7 @@
                                                    x-model="student.student_identifier"
                                                    placeholder="e.g. Student-101 / Anonymous-01"
                                                    required
-                                                   class="block w-full rounded-lg border border-slate-200 p-2 text-xs text-slate-900 focus:border-emerald-500 focus:outline-hidden">
+                                                   class="block w-full rounded-lg border border-slate-200 p-2 text-xs text-slate-900 focus:border-emerald-500 focus:outline-none">
                                         </td>
                                         <td class="p-3">
                                             <input type="number" 
@@ -211,7 +211,7 @@
                                                    step="0.5"
                                                    min="0"
                                                    required
-                                                   class="block w-full rounded-lg border border-slate-200 p-2 text-xs text-slate-900 focus:border-emerald-500 focus:outline-hidden">
+                                                   class="block w-full rounded-lg border border-slate-200 p-2 text-xs text-slate-900 focus:border-emerald-500 focus:outline-none">
                                         </td>
                                         <td class="p-3">
                                             <input type="number" 
@@ -220,7 +220,7 @@
                                                    step="1"
                                                    min="1"
                                                    required
-                                                   class="block w-full rounded-lg border border-slate-200 p-2 text-xs text-slate-900 focus:border-emerald-500 focus:outline-hidden">
+                                                   class="block w-full rounded-lg border border-slate-200 p-2 text-xs text-slate-900 focus:border-emerald-500 focus:outline-none">
                                             <input type="hidden" :name="'students[' + index + '][max_score]'" :value="student.total_questions">
                                         </td>
                                         <td class="p-3 text-center font-bold text-slate-800" x-text="calculatePercentage(student) + '%'"></td>
@@ -273,7 +273,7 @@
                     </a>
 
                     <button type="submit" 
-                            class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-6 py-3 shadow-xs transition-colors">
+                            class="inline-flex items-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs px-6 py-3 shadow-sm transition-colors">
                         Save Implementation &amp; Generate Analytics
                         <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>

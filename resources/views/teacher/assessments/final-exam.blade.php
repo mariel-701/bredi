@@ -15,7 +15,7 @@
                 <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">{{ $assessment->title }}</h1>
             </div>
             <div>
-                <a href="{{ route('teacher.workshops.show', $workshop) }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-xs">
+                <a href="{{ route('teacher.workshops.show', $workshop) }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-sm">
                     <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                     </svg>
@@ -27,7 +27,7 @@
 
     <div class="w-full px-4 sm:px-6 lg:px-8 mt-6 space-y-6">
         <!-- Exam Overview Banner -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div class="space-y-2">
                     <span class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-md px-2.5 py-1">
@@ -72,12 +72,12 @@
                     @if ($certification)
                         <div class="flex flex-wrap gap-2">
                             <a href="{{ route('teacher.assessments.certificate', $workshop) }}" target="_blank"
-                               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition">
+                               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition">
                                 View Official Certificate
                             </a>
                             @if ($workshop->classroomPackage)
                                 <a href="{{ route('teacher.packages.show', $workshop->classroomPackage) }}"
-                                   class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition">
+                                   class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
                                     Open Workshop Repository &rarr;
                                 </a>
                             @endif
@@ -88,7 +88,7 @@
         @endif
 
         @if ($certification || $latestAttempt?->result === 'passed')
-            <div class="bg-white rounded-2xl border border-emerald-200 p-8 text-center space-y-4 shadow-xs">
+            <div class="bg-white rounded-2xl border border-emerald-200 p-8 text-center space-y-4 shadow-sm">
                 <div class="mx-auto h-14 w-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
                     <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
@@ -101,23 +101,23 @@
                 <div class="flex flex-wrap justify-center gap-3 pt-2">
                     @if ($workshop->classroomPackage)
                         <a href="{{ route('teacher.packages.show', $workshop->classroomPackage) }}"
-                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition">
+                           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition">
                             Open Workshop Repository &rarr;
                         </a>
                     @endif
                     <a href="{{ route('teacher.assessments.certificate', $workshop) }}" target="_blank"
-                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-xs transition">
+                       class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow-sm transition">
                         View / Print Certificate
                     </a>
                 </div>
             </div>
         @elseif ($attemptsLeft <= 0)
-            <div class="bg-white rounded-2xl border border-rose-200 p-8 text-center space-y-3 shadow-xs">
+            <div class="bg-white rounded-2xl border border-rose-200 p-8 text-center space-y-3 shadow-sm">
                 <h3 class="text-lg font-bold text-rose-800">No Remaining Attempts</h3>
                 <p class="text-xs text-slate-600">You have used all {{ $assessment->max_attempts }} attempts for this Final Examination. Please contact your trainer for assistance.</p>
             </div>
         @else
-            <form method="POST" action="{{ route('teacher.assessments.final.submit', $workshop) }}" class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-6">
+            <form method="POST" action="{{ route('teacher.assessments.final.submit', $workshop) }}" class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-6">
                 @csrf
 
                 <div class="space-y-5">
@@ -134,7 +134,7 @@
                                 <input type="text" name="answers[{{ $question->id }}]" maxlength="1000" required
                                        value="{{ old('answers.' . $question->id) }}"
                                        placeholder="Type your answer"
-                                       class="mt-3 block w-full rounded-xl border-slate-300 text-sm shadow-2xs focus:border-emerald-500 focus:ring-emerald-500">
+                                       class="mt-3 block w-full rounded-xl border-slate-300 text-sm shadow-sm focus:border-emerald-500 focus:ring-emerald-500">
                             @else
                                 <div class="mt-3 space-y-2.5">
                                     @foreach ($question->choices as $choice)

@@ -5,8 +5,17 @@
     <div class="bg-white border-b border-slate-200/80">
         <div class="w-full px-4 py-7 sm:px-6 lg:px-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">System Administration Overview</h1>
-                <p class="text-sm text-slate-500 mt-1">Configure user accounts, manage system roles, and monitor DRR training delivery across schools.</p>
+                <p class="text-xs font-bold uppercase tracking-wider text-emerald-700">Super Administrator</p>
+                <h1 class="mt-1 text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">System Administration Overview</h1>
+                <p class="mt-2 max-w-2xl text-sm text-slate-600">Configure user accounts, manage system roles, and monitor DRR training delivery across schools.</p>
+            </div>
+            <div class="flex flex-wrap gap-3">
+                <a href="{{ route('admin.users.index') }}" class="inline-flex items-center justify-center rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
+                    Manage users
+                </a>
+                <a href="{{ route('admin.reports.index') }}" class="inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-600">
+                    View reports
+                </a>
             </div>
         </div>
     </div>
@@ -15,7 +24,7 @@
     <div class="w-full px-4 sm:px-6 lg:px-8 mt-6 space-y-6">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <!-- Total Users Card -->
-            <a href="{{ route('admin.users.index') }}" class="group bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:border-emerald-300 hover:shadow-md transition block cursor-pointer">
+            <a href="{{ route('admin.users.index') }}" class="group bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-emerald-300 hover:shadow-md transition block cursor-pointer">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold uppercase tracking-wider text-slate-500 group-hover:text-slate-700">System Users</span>
                     <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600 group-hover:bg-emerald-100 transition">
@@ -36,7 +45,7 @@
             </a>
 
             <!-- Workshops Card -->
-            <a href="{{ route('admin.workshops.index') }}" class="group bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:border-emerald-300 hover:shadow-md transition block cursor-pointer">
+            <a href="{{ route('admin.workshops.index') }}" class="group bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-emerald-300 hover:shadow-md transition block cursor-pointer">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold uppercase tracking-wider text-slate-500 group-hover:text-slate-700">Workshops</span>
                     <span class="p-2 rounded-xl bg-emerald-50 text-emerald-600 group-hover:bg-emerald-100 transition">
@@ -56,7 +65,7 @@
             </a>
 
             <!-- Courses & Curriculum Card -->
-            <a href="{{ route('admin.courses.index') }}" class="group bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:border-amber-300 hover:shadow-md transition block cursor-pointer">
+            <a href="{{ route('admin.courses.index') }}" class="group bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-amber-300 hover:shadow-md transition block cursor-pointer">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold uppercase tracking-wider text-slate-500 group-hover:text-slate-700">Courses Curriculum</span>
                     <span class="p-2 rounded-xl bg-amber-50 text-amber-600 group-hover:bg-amber-100 transition">
@@ -76,7 +85,7 @@
             </a>
 
             <!-- Certifications Card (Auto-Generated upon Passing) -->
-            <a href="{{ route('admin.certificates.index') }}" class="group bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:border-sky-300 hover:shadow-md transition block cursor-pointer">
+            <a href="{{ route('admin.certificates.index') }}" class="group bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-sky-300 hover:shadow-md transition block cursor-pointer">
                 <div class="flex items-center justify-between">
                     <span class="text-xs font-bold uppercase tracking-wider text-slate-500 group-hover:text-slate-700">Certifications</span>
                     <span class="p-2 rounded-xl bg-sky-50 text-sky-600 group-hover:bg-sky-100 transition">
@@ -101,7 +110,7 @@
         <!-- Recent Users & System Overview Table -->
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-start">
             <!-- Recent Users Section -->
-            <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+            <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                 <div class="p-5 border-b border-slate-100 flex items-center justify-between">
                     <div>
                         <h3 class="text-sm font-bold text-slate-900">User Directory & Role Assignments</h3>
@@ -166,7 +175,7 @@
                                     </td>
                                     <td class="py-3 px-4 text-right">
                                         <a href="{{ route('admin.users.edit', $user) }}" 
-                                           class="inline-flex items-center px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-[11px] shadow-2xs transition">
+                                           class="inline-flex items-center px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-[11px] shadow-sm transition">
                                             Edit Role &amp; Perms
                                         </a>
                                     </td>
@@ -179,7 +188,7 @@
 
             <!-- Side Card: Platform Administration Workflow / Steps Guide -->
             <div class="space-y-6">
-                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5">
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
                     <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                         <div class="flex items-center gap-2">
                             <span class="h-2 w-2 rounded-full bg-emerald-500"></span>

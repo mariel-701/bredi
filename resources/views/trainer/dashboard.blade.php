@@ -27,7 +27,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
 
             <!-- Courses Stat -->
-            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:border-emerald-200 transition flex flex-col justify-between">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-emerald-200 transition flex flex-col justify-between">
                 <div class="flex items-start justify-between gap-3">
                     <div>
                         <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Courses</span>
@@ -48,7 +48,7 @@
             </div>
 
             <!-- Workshops Stat -->
-            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:border-blue-200 transition flex flex-col justify-between">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-blue-200 transition flex flex-col justify-between">
                 <div class="flex items-start justify-between gap-3">
                     <div>
                         <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Workshops</span>
@@ -69,7 +69,7 @@
             </div>
 
             <!-- Learning Content Stat -->
-            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:border-amber-200 transition flex flex-col justify-between">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-amber-200 transition flex flex-col justify-between">
                 <div class="flex items-start justify-between gap-3">
                     <div>
                         <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Modules</span>
@@ -90,7 +90,7 @@
             </div>
 
             <!-- Monitoring Stat -->
-            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs hover:border-purple-200 transition flex flex-col justify-between">
+            <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm hover:border-purple-200 transition flex flex-col justify-between">
                 <div class="flex items-start justify-between gap-3">
                     <div>
                         <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">Submissions</span>
@@ -118,7 +118,7 @@
             <div class="lg:col-span-2 space-y-6">
 
                 <!-- Main Courses Table Preview -->
-                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+                <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
                     <div class="px-6 py-5 border-b border-slate-100 flex items-center justify-between gap-4">
                         <div>
                             <h2 class="text-base font-bold text-slate-900">Recent courses</h2>
@@ -185,7 +185,7 @@
                             <p class="text-sm font-bold text-slate-800">No courses created yet.</p>
                             <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Create a course and add its learning modules.</p>
                             <div class="mt-4">
-                                <a href="{{ route('trainer.courses.create') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 shadow-xs transition">
+                                <a href="{{ route('trainer.courses.create') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-700 shadow-sm transition">
                                     Create course
                                 </a>
                             </div>
@@ -193,7 +193,7 @@
                     @endif
                 </div>
 
-                <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs" aria-labelledby="recent-workshops-heading">
+                <section class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm" aria-labelledby="recent-workshops-heading">
                     <div class="flex items-center justify-between gap-4 border-b border-slate-100 px-6 py-5">
                         <div>
                             <h2 id="recent-workshops-heading" class="text-base font-bold text-slate-900">Recent workshops</h2>
@@ -244,7 +244,7 @@
                         <svg class="w-4 h-4 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
                         </svg>
-                        Training workflow
+                        Training overview
                     </div>
 
                     <ol class="mt-3.5 space-y-2.5 text-xs text-slate-700">
@@ -268,7 +268,7 @@
                 </div>
 
                 <!-- Quick Actions Card -->
-                <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
+                <div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm">
                     <h2 class="text-sm font-bold text-slate-900">Quick actions</h2>
                     <p class="mt-0.5 text-xs text-slate-500">Jump straight into your next task.</p>
 
@@ -312,7 +312,7 @@
                 </div>
 
                 <!-- Awaiting Review Card -->
-                <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
+                <div class="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
                     <div class="flex items-center justify-between gap-3 border-b border-slate-100 px-5 py-4">
                         <div class="flex items-center gap-2">
                             <h2 class="text-sm font-bold text-slate-900">Awaiting review</h2>

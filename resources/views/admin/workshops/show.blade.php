@@ -24,7 +24,7 @@
 
     <div class="w-full px-4 sm:px-6 lg:px-8 mt-6 space-y-6">
         <!-- 1. Cohort Description & Schedule (Full Width) -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
             <h2 class="text-base sm:text-lg font-bold text-slate-900 border-b border-slate-100 pb-3">Cohort Description &amp; Schedule</h2>
             <p class="text-sm text-slate-600 leading-relaxed">{{ $workshop->description ?? 'No detailed workshop description provided.' }}</p>
 
@@ -45,7 +45,7 @@
         </div>
 
         <!-- 2. Registered Teachers Table (Full Width) -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
             <div class="p-5 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                 <div>
                     <h2 class="text-base sm:text-lg font-bold text-slate-900">Registered Teachers ({{ $workshop->teachers->count() }})</h2>
@@ -62,7 +62,7 @@
                                     <option value="{{ $t->id }}">{{ $t->name }} ({{ $t->email }})</option>
                                 @endforeach
                             </select>
-                            <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-2xs transition cursor-pointer shrink-0">
+                            <button type="submit" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer shrink-0">
                                 <span>+ Register Teacher</span>
                             </button>
                         </form>
@@ -115,7 +115,7 @@
         </div>
 
         <!-- 3. Linked Classroom Package (Moved to BOTTOM, Full Width, Large Font Size) -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
                 <div>
                     <h3 class="text-base sm:text-lg font-bold text-slate-900">Linked Classroom Package</h3>

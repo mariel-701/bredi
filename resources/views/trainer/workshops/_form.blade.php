@@ -12,7 +12,7 @@
 
         {{-- Validation Errors --}}
         @if ($errors->any())
-            <div class="rounded-2xl bg-red-50 border border-red-200 p-4 shadow-xs">
+            <div class="rounded-2xl bg-red-50 border border-red-200 p-4 shadow-sm">
                 <div class="flex items-start gap-3">
                     <div class="shrink-0 p-1 bg-red-100 rounded-lg text-red-600">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -34,9 +34,9 @@
         @endif
 
         <!-- Card 1: Workshop Essentials (with Green Badge Logo) -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-7 space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-7 space-y-6">
             <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
-                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg shadow-xs">
+                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg shadow-sm">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3M4 11h16M5 5h14a1 1 0 011 1v13a1 1 0 01-1 1H5a1 1 0 01-1-1V6a1 1 0 011-1z" />
                     </svg>
@@ -59,7 +59,7 @@
                     required
                     maxlength="255"
                     placeholder="e.g. School Earthquake Response Drill & Scenario Simulation 2026"
-                    class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 placeholder:text-slate-400 transition"
+                    class="block w-full rounded-xl border-slate-300 shadow-sm text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 placeholder:text-slate-400 transition"
                 >
                 @error('title')<p class="mt-1 text-xs text-rose-600">{{ $message }}</p>@enderror
                 <p class="mt-1.5 text-xs text-slate-500">
@@ -77,16 +77,16 @@
                     rows="3"
                     maxlength="10000"
                     placeholder="Provide details about the workshop venue, logistics, expectations, or pre-requisite preparation."
-                    class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 placeholder:text-slate-400 transition"
+                    class="block w-full rounded-xl border-slate-300 shadow-sm text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 placeholder:text-slate-400 transition"
                 >{{ old('description', $workshop?->description) }}</textarea>
                 @error('description')<p class="mt-1 text-xs text-rose-600">{{ $message }}</p>@enderror
             </div>
         </div>
 
         <!-- Card 2: Curriculum Link (with Blue Badge Logo) -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-7 space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-7 space-y-6">
             <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
-                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg shadow-xs">
+                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg shadow-sm">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                     </svg>
@@ -105,7 +105,7 @@
                     id="course_id"
                     name="course_id"
                     required
-                    class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
+                    class="block w-full rounded-xl border-slate-300 shadow-sm text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
                 >
                     <option value="">Select a course</option>
                     @foreach ($courses as $course)
@@ -147,9 +147,9 @@
         </div>
 
         <!-- Card 3: Schedule & Deadlines (with Amber Badge Logo) -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-7 space-y-6">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-7 space-y-6">
             <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
-                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg shadow-xs">
+                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg shadow-sm">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
@@ -171,7 +171,7 @@
                         name="start_date"
                         value="{{ old('start_date', $workshop?->start_date?->format('Y-m-d\TH:i')) }}"
                         required
-                        class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3 transition"
+                        class="block w-full rounded-xl border-slate-300 shadow-sm text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3 transition"
                     >
                     @error('start_date')<p class="mt-1 text-xs text-rose-600">{{ $message }}</p>@enderror
                 </div>
@@ -186,7 +186,7 @@
                         name="end_date"
                         value="{{ old('end_date', $workshop?->end_date?->format('Y-m-d\TH:i')) }}"
                         required
-                        class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3 transition"
+                        class="block w-full rounded-xl border-slate-300 shadow-sm text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3 transition"
                     >
                     @error('end_date')<p class="mt-1 text-xs text-rose-600">{{ $message }}</p>@enderror
                 </div>
@@ -201,7 +201,7 @@
                         name="registration_deadline"
                         value="{{ old('registration_deadline', $workshop?->registration_deadline?->format('Y-m-d\TH:i')) }}"
                         required
-                        class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3 transition"
+                        class="block w-full rounded-xl border-slate-300 shadow-sm text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3 transition"
                     >
                     @error('registration_deadline')<p class="mt-1 text-xs text-rose-600">{{ $message }}</p>@enderror
                 </div>
@@ -213,9 +213,9 @@
 
         @if ($workshop)
             <!-- Card 4: Publication Status (ONLY shown when Editing an existing workshop) -->
-            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-7 space-y-6">
+            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-7 space-y-6">
                 <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
-                    <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-lg shadow-xs">
+                    <div class="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-lg shadow-sm">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                         </svg>
@@ -234,7 +234,7 @@
                         id="status"
                         name="status"
                         required
-                        class="block max-w-xs w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
+                        class="block max-w-xs w-full rounded-xl border-slate-300 shadow-sm text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
                     >
                         @if ($workshop->status !== 'published' && $workshop->status !== 'ongoing')
                             <option value="draft" @selected(old('status', $workshop?->status ?? 'draft') === 'draft')>Draft (Hidden from Teachers)</option>
@@ -261,7 +261,7 @@
         <div class="flex items-center justify-between gap-4 pt-2">
             <a
                 href="{{ $workshop ? route('trainer.workshops.show', $workshop) : route('trainer.workshops.index') }}"
-                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-400 transition shadow-xs"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-400 transition shadow-sm"
             >
                 <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -287,7 +287,7 @@
     <div class="space-y-6">
         
         <!-- Roadmap Card -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6">
+        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
             <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-700 mb-4 flex items-center gap-2">
                 <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                 Workshop Lifecycle

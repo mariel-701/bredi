@@ -5,7 +5,7 @@
             $courseRoute['workshop_id'] = $workshop->id;
         }
     @endphp
-    <x-slot name="title">Edit Course — B-READY</x-slot>
+    <x-slot name="title">Edit Course</x-slot>
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div>
@@ -66,7 +66,7 @@
 
                     {{-- Validation Errors --}}
                     @if ($errors->any())
-                        <div class="rounded-2xl bg-red-50 border border-red-200 p-4 shadow-xs">
+                        <div class="rounded-2xl bg-red-50 border border-red-200 p-4 shadow-sm">
                             <div class="flex items-start gap-3">
                                 <div class="shrink-0 p-1 bg-red-100 rounded-lg text-red-600">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -95,9 +95,9 @@
                         @endif
 
                         <!-- Card 1: Course Essentials -->
-                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-7 space-y-6 mb-6">
+                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-7 space-y-6 mb-6">
                             <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
-                                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg shadow-xs">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-lg shadow-sm">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                                     </svg>
@@ -120,7 +120,7 @@
                                         name="title"
                                         value="{{ old('title', $course->title) }}"
                                         required
-                                        class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
+                                        class="block w-full rounded-xl border-slate-300 shadow-sm text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
                                     >
                                 </div>
                                 <div>
@@ -133,7 +133,7 @@
                                         name="version"
                                         value="{{ old('version', $course->version ?? '1.0') }}"
                                         placeholder="e.g. 1.0, 2.0"
-                                        class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition font-mono"
+                                        class="block w-full rounded-xl border-slate-300 shadow-sm text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition font-mono"
                                     >
                                     <p class="text-[11px] text-slate-500 mt-1">e.g. 1.0, 2.0</p>
                                 </div>
@@ -149,15 +149,15 @@
                                     name="description"
                                     rows="4"
                                     required
-                                    class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
+                                    class="block w-full rounded-xl border-slate-300 shadow-sm text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
                                 >{{ old('description', $course->description) }}</textarea>
                             </div>
                         </div>
 
                         <!-- Card 2: Learning Objectives & Audience -->
-                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-7 space-y-6 mb-6">
+                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-7 space-y-6 mb-6">
                             <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
-                                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg shadow-xs">
+                                <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-lg shadow-sm">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                                     </svg>
@@ -178,7 +178,7 @@
                                     name="learning_objectives"
                                     rows="4"
                                     required
-                                    class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
+                                    class="block w-full rounded-xl border-slate-300 shadow-sm text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
                                 >{{ old('learning_objectives', $course->learning_objectives) }}</textarea>
                             </div>
 
@@ -192,15 +192,15 @@
                                     name="target_participants"
                                     rows="3"
                                     required
-                                    class="block w-full rounded-xl border-slate-300 shadow-xs text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
+                                    class="block w-full rounded-xl border-slate-300 shadow-sm text-slate-900 text-sm focus:border-emerald-500 focus:ring-emerald-500/20 py-2.5 px-3.5 transition"
                                 >{{ old('target_participants', $course->target_participants) }}</textarea>
                             </div>
                         </div>
 
                         <!-- Card 3: Duration -->
-                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-7 space-y-6 mb-6">
+                        <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6 sm:p-7 space-y-6 mb-6">
                             <div class="flex items-center gap-3 pb-4 border-b border-slate-100">
-                                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg shadow-xs">
+                                <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-lg shadow-sm">
                                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                                     </svg>
@@ -215,7 +215,7 @@
                                 <label for="estimated_duration" class="block text-sm font-semibold text-slate-800 mb-1.5">
                                     Course Duration <span class="text-red-500">*</span>
                                 </label>
-                                <div class="relative max-w-xs flex rounded-xl shadow-xs">
+                                <div class="relative max-w-xs flex rounded-xl shadow-sm">
                                     <input
                                         type="number"
                                         id="estimated_duration"
@@ -236,7 +236,7 @@
                         <div class="flex items-center justify-between gap-4 pt-2">
                             <a
                                 href="{{ route('trainer.courses.show', $courseRoute) }}"
-                                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-400 transition shadow-xs"
+                                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:border-slate-400 transition shadow-sm"
                             >
                                 <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -260,7 +260,7 @@
 
                 <!-- Right Sidebar (Overview) (1 col) -->
                 <div class="space-y-6">
-                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6">
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
                         <h4 class="text-sm font-bold text-slate-900 mb-3 flex items-center gap-2">
                             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
                             Course Structure

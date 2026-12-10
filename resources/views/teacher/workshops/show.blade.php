@@ -1,5 +1,5 @@
 <x-dynamic-component component="layouts.teacher">
-    <x-slot name="title">{{ $workshop->title }} — B-READY</x-slot>
+    <x-slot name="title">{{ $workshop->title }}</x-slot>
 
     <!-- Header Banner (Full Width) -->
     <div class="bg-white border-b border-slate-200/80">
@@ -15,7 +15,7 @@
                 <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Workshop Overview</h1>
             </div>
             <div>
-                <a href="{{ route('teacher.workshops.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-xs">
+                <a href="{{ route('teacher.workshops.index') }}" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 hover:bg-slate-50 transition shadow-sm">
                     <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
                     </svg>
@@ -28,7 +28,7 @@
     <div class="w-full px-4 sm:px-6 lg:px-8 mt-6 space-y-6">
 
         <!-- Top Workshop Header Card -->
-        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs">
+        <div class="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm">
             <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                 <div class="flex-1">
                     <div class="flex items-center gap-2">
@@ -87,7 +87,7 @@
                         @if ($isEnrolled)
                             @if ($allRequiredCompleted && $assessmentPublished && ! $certification)
                                 <a href="{{ route('teacher.assessments.final', $workshop) }}"
-                                   class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white shadow-xs transition-colors flex items-center justify-center gap-1.5">
+                                   class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white shadow-sm transition-colors flex items-center justify-center gap-1.5">
                                     <span>Take Final Examination</span>
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
@@ -95,7 +95,7 @@
                                 </a>
                             @elseif ($certification && $package)
                                 <a href="{{ route('teacher.packages.show', $package) }}"
-                                   class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white shadow-xs transition-colors flex items-center justify-center gap-1.5">
+                                   class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white shadow-sm transition-colors flex items-center justify-center gap-1.5">
                                     <span>Open Workshop Repository</span>
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
@@ -107,7 +107,7 @@
                                 </span>
                             @elseif ($firstUnlockedModule)
                                 <a href="{{ route('teacher.learning.module', [$workshop, $firstUnlockedModule]) }}"
-                                   class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white shadow-xs transition-colors flex items-center justify-center gap-1.5">
+                                   class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white shadow-sm transition-colors flex items-center justify-center gap-1.5">
                                     <span>{{ (int) $firstUnlockedSequence === 1 ? 'Start Course (Module 1)' : 'Continue to Module ' . $firstUnlockedSequence }}</span>
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
@@ -121,7 +121,7 @@
                         @else
                             <form method="POST" action="{{ route('teacher.workshops.register', $workshop) }}">
                                 @csrf
-                                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white shadow-xs transition-colors flex items-center justify-center gap-2">
+                                <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white shadow-sm transition-colors flex items-center justify-center gap-2">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
                                     </svg>
@@ -160,7 +160,7 @@
                         </div>
                         <form method="POST" action="{{ route('teacher.workshops.register', $workshop) }}" class="shrink-0">
                             @csrf
-                            <button type="submit" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-xs transition-colors flex items-center justify-center gap-1.5">
+                            <button type="submit" class="w-full sm:w-auto px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition-colors flex items-center justify-center gap-1.5">
                                 <span>Register Now &rarr;</span>
                             </button>
                         </form>
@@ -178,7 +178,7 @@
                                 $mod = $item->module;
                             @endphp
 
-                            <div class="rounded-2xl border p-5 transition-all {{ $item->is_unlocked ? 'bg-white border-slate-200/90 shadow-2xs hover:border-emerald-300' : 'bg-slate-50 border-slate-200 opacity-60 cursor-not-allowed' }}">
+                            <div class="rounded-2xl border p-5 transition-all {{ $item->is_unlocked ? 'bg-white border-slate-200/90 shadow-sm hover:border-emerald-300' : 'bg-slate-50 border-slate-200 opacity-60 cursor-not-allowed' }}">
                                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                                     <div class="flex items-start gap-4">
                                         <!-- Sequence Icon Badge -->
@@ -240,12 +240,12 @@
                                             </form>
                                         @elseif ($item->is_completed)
                                             <a href="{{ route('teacher.learning.module', [$workshop, $mod]) }}"
-                                               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors shadow-2xs">
+                                               class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold text-slate-700 hover:bg-slate-50 transition-colors shadow-sm">
                                                 Review Module
                                             </a>
                                         @elseif ($item->is_unlocked)
                                             <a href="{{ route('teacher.learning.module', [$workshop, $mod]) }}"
-                                               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white transition-colors shadow-xs">
+                                               class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-xs font-bold text-white transition-colors shadow-sm">
                                                 {{ $item->is_in_progress ? 'Continue' : 'Start Module' }} &rarr;
                                             </a>
                                         @else
@@ -264,7 +264,7 @@
             <!-- Right Col: Gating Blocks (Assessment & Classroom Packages) -->
             <div class="space-y-6">
                 <!-- 1. Final Examination Card -->
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-emerald-700 uppercase tracking-wider">Final Examination</span>
                         @if ($certification)
@@ -300,7 +300,7 @@
                                 <div class="text-[11px] text-emerald-700 mt-0.5">Certificate #{{ $certification->certificate_number }}</div>
                             </div>
                             <a href="{{ route('teacher.assessments.certificate', $workshop) }}" target="_blank"
-                               class="mt-3 block w-full text-center py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-2xs transition-colors">
+                               class="mt-3 block w-full text-center py-2.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs shadow-sm transition-colors">
                                 View / Print Official Certificate
                             </a>
                         @elseif (! $assessmentPublished)
@@ -315,7 +315,7 @@
                                 @endif
                             </div>
                             <a href="{{ route('teacher.assessments.final', $workshop) }}"
-                               class="block w-full text-center py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition-colors">
+                               class="block w-full text-center py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-colors">
                                 {{ $latestAttempt ? 'Retake Final Examination' : 'Take Final Examination' }} &rarr;
                             </a>
                         @else
@@ -331,7 +331,7 @@
                 </div>
 
                 <!-- 2. Workshop Repository Card -->
-                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-xs">
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 shadow-sm">
                     <div class="flex items-center justify-between">
                         <span class="text-xs font-bold text-sky-700 uppercase tracking-wider">Workshop Repository</span>
                         @if ($isPackageUnlocked)
@@ -357,7 +357,7 @@
                             </div>
                             @if ($package)
                                 <a href="{{ route('teacher.packages.show', $package) }}"
-                                   class="block w-full text-center py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-2xs transition-colors">
+                                   class="block w-full text-center py-2 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-sm transition-colors">
                                     Open Workshop Repository
                                 </a>
                             @endif

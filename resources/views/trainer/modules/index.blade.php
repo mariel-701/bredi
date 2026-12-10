@@ -1,5 +1,5 @@
 <x-layouts.trainer>
-    <x-slot name="title">Manage Modules — B-READY</x-slot>
+    <x-slot name="title">Manage Modules</x-slot>
 
     <div class="bg-white border-b border-slate-200/80">
         <div class="w-full px-4 py-7 sm:px-6 lg:px-8">
